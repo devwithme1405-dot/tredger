@@ -12,10 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="Tredger">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
   :root{
     --bg:#F3F5F9; --bg2:#E9EDF4; --card:#FFFFFF; --card2:#F6F8FC;
     --ink:#141821; --muted:#5B6474; --faint:#949BAA;
@@ -215,6 +217,25 @@
   .authlink a{color:var(--acc);font-weight:700;cursor:pointer;text-decoration:none}
   .forgot{text-align:right;font-size:12.5px;color:var(--acc);font-weight:600;cursor:pointer;margin:-8px 0 16px}
   .localnote{text-align:center;font-size:12px;color:var(--faint);margin-top:18px;line-height:1.5}
+  /* new login screen */
+  .auth{position:relative;overflow:hidden}
+  .authinner{position:relative;z-index:2;width:100%}
+  .authwave{position:absolute;top:0;left:0;width:100%;height:150px;z-index:1;pointer-events:none;opacity:.9}
+  .authchart{position:absolute;bottom:0;left:0;width:100%;height:150px;z-index:1;pointer-events:none}
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
+  .brandrow .lg{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--acc2),var(--acc-d));display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.35)}
+  .brandrow .lg svg{width:26px;height:26px;stroke-width:2.2}
+  .brandrow h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.02em}
+  .authseg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:5px;gap:5px;margin:0 0 18px;box-shadow:var(--sh-sm)}
+  .authseg button{flex:1;border:none;background:none;padding:12px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;transition:.15s}
+  .authseg button.on{background:linear-gradient(135deg,var(--acc2),var(--acc-d));color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+  .ifield{position:relative;margin-bottom:13px}
+  .ifield .ii{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint);width:19px;height:19px;pointer-events:none}
+  .ifield .ii svg{width:19px;height:19px;stroke-width:2}
+  .ifield input{height:54px;border-radius:14px;padding:0 46px;font-size:15px;font-weight:500}
+  .ifield .eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--faint);cursor:pointer;width:20px;height:20px}
+  .ifield .eye svg{width:20px;height:20px;stroke-width:2}
+  .auth .forgot{text-align:right;font-size:13px;color:var(--acc);font-weight:700;cursor:pointer;margin:2px 2px 16px}
 
   nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;max-width:440px;margin:0 auto;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
   nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--faint);cursor:pointer;font-size:11px;font-weight:700;padding:3px}
@@ -233,12 +254,12 @@
     box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(4px);
     animation:tileIn .6s cubic-bezier(.2,.9,.3,1.3) both}
   .splash .tile svg{width:52px;height:52px}
-  .splash .tile .draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .8s ease .25s forwards}
-  .splash .tile .arrow{opacity:0;animation:pop .35s ease .95s forwards}
-  .splash .tile .base{opacity:0;animation:fadein .4s ease 1.05s forwards}
-  .splash .word{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:22px;opacity:0;transform:translateY(10px);animation:rise .5s ease 1.1s forwards}
-  .splash .tag{font-size:13.5px;font-weight:500;opacity:0;color:rgba(255,255,255,.85);margin-top:6px;animation:fadein .5s ease 1.4s forwards}
-  .splash .load{position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));width:64px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;animation:fadein .4s ease 1.5s forwards}
+  .splash .tile .draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .55s ease .15s forwards}
+  .splash .tile .arrow{opacity:0;animation:pop .3s ease .6s forwards}
+  .splash .tile .base{opacity:0;animation:fadein .3s ease .7s forwards}
+  .splash .word{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:22px;opacity:0;transform:translateY(10px);animation:rise .4s ease .7s forwards}
+  .splash .tag{font-size:13.5px;font-weight:500;opacity:0;color:rgba(255,255,255,.85);margin-top:6px;animation:fadein .4s ease .9s forwards}
+  .splash .load{position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));width:64px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;animation:fadein .3s ease 1s forwards}
   .splash .load::after{content:"";position:absolute;inset:0;width:40%;background:#fff;border-radius:3px;animation:slide 1s ease-in-out .8s infinite}
   @keyframes tileIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
   @keyframes draw{to{stroke-dashoffset:0}}
@@ -267,23 +288,35 @@
 
 <!-- ============ AUTH ============ -->
 <div class="auth hide" id="authView">
-  <div class="brand">
-    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1>Tredger</h1><p>Your trades, saved & synced.</p>
+  <svg class="authwave" viewBox="0 0 440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 70 Q110 28 220 58 T440 48 V0 H0 Z" fill="var(--acc)" opacity="0.07"/><path d="M0 92 Q130 50 260 78 T440 66 V0 H0 Z" fill="var(--acc)" opacity="0.05"/></svg>
+  <svg class="authchart" viewBox="0 0 440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 112 Q120 82 240 96 T440 66 V150 H0 Z" fill="var(--acc)" opacity="0.08"/>
+    <g fill="var(--acc)" opacity="0.38"><rect x="250" y="112" width="7" height="24" rx="2"/><rect x="266" y="104" width="7" height="26" rx="2"/><rect x="282" y="108" width="7" height="20" rx="2"/><rect x="298" y="96" width="7" height="28" rx="2"/><rect x="314" y="100" width="7" height="22" rx="2"/><rect x="330" y="86" width="7" height="30" rx="2"/><rect x="346" y="92" width="7" height="24" rx="2"/><rect x="362" y="76" width="7" height="30" rx="2"/><rect x="378" y="68" width="7" height="34" rx="2"/><rect x="394" y="58" width="7" height="30" rx="2"/></g>
+    <circle cx="411" cy="54" r="5" fill="var(--acc)"/>
+  </svg>
+  <div class="authinner">
+    <div class="brand">
+      <div class="brandrow"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Tredger</h1></div>
+      <p>Track Trades. Manage Stake. Grow Your Gains.</p>
+    </div>
+    <div class="authseg">
+      <button id="segLogin" class="on" onclick="authMode('login')">Login</button>
+      <button id="segSignup" onclick="authMode('signup')">Sign Up</button>
+    </div>
+    <div class="authcard">
+      <div class="ttl" id="authTtl">Welcome Back</div>
+      <div class="hint" id="authHint">Login to continue tracking your trades.</div>
+      <div class="err" id="authErr"></div>
+      <div class="ok" id="authOk"></div>
+      <div id="fName" class="ifield hide"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></span><input id="aName" type="text" placeholder="Full name"></div>
+      <div id="fEmail" class="ifield"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></span><input id="aEmail" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div id="fPass" class="ifield"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></span><input id="aPass" type="password" placeholder="Password" autocomplete="current-password"><span class="eye" onclick="togglePw('aPass',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+      <div id="fPass2" class="ifield hide"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></span><input id="aPass2" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePw('aPass2',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+      <div class="forgot" id="forgotLink" onclick="forgotInfo()">Forgot Password?</div>
+      <button class="btn b-acc" id="authBtn" onclick="authSubmit()">Login</button>
+      <div class="authlink hide" id="authSwitch">Already have an account? <a onclick="authMode('login')">Login</a></div>
+    </div>
   </div>
-  <div class="authcard">
-    <div class="ttl" id="authTtl">Welcome back</div>
-    <div class="hint" id="authHint">Login to continue</div>
-    <div class="err" id="authErr"></div>
-    <div class="ok" id="authOk"></div>
-    <div id="fName" class="field hide"><label>Full name</label><input id="aName" type="text" placeholder="Sachin"></div>
-    <div id="fEmail" class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
-    <div id="fPass" class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-    <div class="forgot" id="forgotLink" onclick="authMode('forgot')">Forgot password?</div>
-    <button class="btn b-acc" id="authBtn" onclick="authSubmit()">Login</button>
-    <div class="authlink" id="authSwitch">New here? <a onclick="authMode('signup')">Create account</a></div>
-  </div>
-  <div class="localnote" id="localNote"></div>
 </div>
 
 <!-- ============ APP ============ -->
@@ -424,6 +457,7 @@
     <div class="list">
       <div class="set" onclick="exportCSV()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M8 13h8M8 17h5"/><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">Export History (CSV)</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
       <div class="set" onclick="resetAll()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a2 2 0 002 2h8a2 2 0 002-2l1-13M9 7V4h6v3"/></svg></div><div class="sl"><div class="n" style="color:var(--loss)">Reset Everything</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set hide" id="changePwRow" onclick="openChangePw()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></div><div class="sl"><div class="n">Change Password</div><div class="d">Logged-in rehte hue, bina email</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
       <div class="set hide" id="logoutRow" onclick="logout()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n" style="color:var(--loss)">Log out</div></div></div>
     </div>
   </div>
@@ -492,8 +526,9 @@ function savePrefs(){localStorage.setItem('gr_cfg',JSON.stringify(cfg));}
 /* ---------- data layer (cloud or local) ---------- */
 async function dataLoad(){
   if(CLOUD && user){
-    const {data,error}=await sb.from('entries').select('*').order('created_at',{ascending:true});
-    if(error){toast('Load error: '+error.message);entries=[];return;}
+    let data,error;
+    try{({data,error}=await sb.from('entries').select('*').order('created_at',{ascending:true}));}catch(e){error=e;}
+    if(error){try{entries=JSON.parse(localStorage.getItem('gr_cache')||'[]');}catch(e){entries=[];}setTimeout(()=>toast('Offline — saved data dikha raha'),800);return;}
     entries=(data||[]).map(r=>({id:r.id,type:r.type,amount:+r.amount,note:r.note||'',ts:new Date(r.created_at).getTime()}));
     localStorage.setItem('gr_cache',JSON.stringify(entries));
   }else{
@@ -579,7 +614,7 @@ function render(){
   $('cBase').textContent=F(cfg.base);$('cRed').textContent=F(cfg.red);
   const initials=(profile.name||'U').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'U';
   $('pAv').textContent=initials;$('dashAv').textContent=initials;
-  $('pName').textContent=profile.name||'User';$('pEmail').textContent=profile.email||'';
+  $('pName').textContent=profile.name||'User';$('pEmail').textContent=profile.username?('@'+profile.username):'local account';
   $('stakeHint').innerHTML='Suggested stake: <b>'+F(suggestStake())+'</b>';
 }
 function renderHistory(){
@@ -658,8 +693,8 @@ function exportCSV(){
 /* ---------- profile ---------- */
 function openProfile(){
   $('sheet').innerHTML=`<h2>Edit Profile</h2>
+    ${profile.username?`<div class="field"><label>Username</label><input type="text" value="@${profile.username.replace(/"/g,'&quot;')}" disabled style="opacity:.6"></div>`:''}
     <div class="field"><label>Full name</label><input id="pfName" type="text" value="${(profile.name||'').replace(/"/g,'&quot;')}"></div>
-    ${CLOUD?`<div class="field"><label>Email</label><input id="pfEmail" type="email" value="${(profile.email||'').replace(/"/g,'&quot;')}"></div>`:''}
     <div class="field"><label>Phone (optional)</label><input id="pfPhone" type="tel" value="${(profile.phone||'').replace(/"/g,'&quot;')}"></div>
     <div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="pfBtn" onclick="saveProfile()">Save</button></div>`;
   openSheet();
@@ -669,26 +704,46 @@ async function saveProfile(){
   profile.name=name||profile.name;profile.phone=phone;
   if(CLOUD && user){
     $('pfBtn').innerHTML='<span class="spinner"></span>';
-    const email=$('pfEmail')?$('pfEmail').value.trim():profile.email;
-    const upd={data:{full_name:profile.name,phone}};if(email&&email!==profile.email)upd.email=email;
-    const {error}=await sb.auth.updateUser(upd);
+    const {error}=await sb.auth.updateUser({data:{full_name:profile.name,username:profile.username,phone}});
     if(error){$('pfBtn').innerHTML='Save';toast(error.message);return;}
-    profile.email=email;
   }else{localStorage.setItem('gr_profile',JSON.stringify(profile));}
-  closeSheet();render();toast(CLOUD&&$('pfEmail')? 'Saved — email change needs confirmation':'Profile saved');
+  closeSheet();render();toast('Profile saved');
+}
+function openChangePw(){
+  $('sheet').innerHTML=`<h2>Change Password</h2>
+    <div class="field"><label>New password</label><input id="cpNew" type="password" placeholder="••••••••"></div>
+    <div class="field"><label>Confirm password</label><input id="cpNew2" type="password" placeholder="••••••••"></div>
+    <div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="cpBtn" onclick="saveNewPw()">Update</button></div>`;
+  openSheet();setTimeout(()=>$('cpNew').focus(),250);
+}
+async function saveNewPw(){
+  const a=$('cpNew').value,b=$('cpNew2').value;
+  if(!a||a.length<6){toast('Password 6+ characters ka ho');return;}
+  if(a!==b){toast('Dono password match nahi karte');return;}
+  $('cpBtn').innerHTML='<span class="spinner"></span>';
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error){$('cpBtn').textContent='Update';toast(error.message);return;}
+  closeSheet();toast('Password update ho gaya');
 }
 
 /* ---------- auth ---------- */
 function authMode(m){
   authM=m;$('authErr').style.display='none';$('authOk').style.display='none';
-  const t={login:['Welcome back','Login to continue','Login'],signup:['Create account','Shuru karne ke liye account bana','Create account'],forgot:['Reset password','Email daal, reset link bhej denge','Send reset link'],reset:['Set new password','Apna naya password daal','Update password']}[m];
+  const t={login:['Welcome Back','Login to continue tracking your trades.','Login'],signup:['Create Your Account','Start tracking your trades in seconds.','Sign Up'],reset:['Set New Password','Apna naya password daal','Update password']}[m];
   $('authTtl').textContent=t[0];$('authHint').textContent=t[1];$('authBtn').textContent=t[2];
+  $('segLogin').classList.toggle('on',m==='login');
+  $('segSignup').classList.toggle('on',m==='signup');
+  document.querySelector('.authseg').style.display=m==='reset'?'none':'flex';
   $('fName').classList.toggle('hide',m!=='signup');
+  $('fPass2').classList.toggle('hide',m!=='signup');
   $('fEmail').classList.toggle('hide',m==='reset');
-  $('fPass').classList.toggle('hide',m==='forgot');
   $('forgotLink').classList.toggle('hide',m!=='login');
-  $('authSwitch').classList.toggle('hide',m==='reset');
-  $('authSwitch').innerHTML=m==='login'?'New here? <a onclick="authMode(\'signup\')">Create account</a>':'Already have an account? <a onclick="authMode(\'login\')">Login</a>';
+  $('authSwitch').classList.toggle('hide',m!=='signup');
+}
+function togglePw(id,el){const i=$(id);i.type=i.type==='password'?'text':'password';el.style.color=i.type==='text'?'var(--acc)':'var(--faint)';}
+function forgotInfo(){
+  $('sheet').innerHTML=`<h2>Forgot Password?</h2><p style="font-size:14px;color:var(--muted);line-height:1.6;text-align:center;margin:2px 0 18px">Login email-free hai, isliye email reset-link abhi off hai.<br><br>Agar login ho pa raha hai → <b>Settings › Change Password</b> se badal le.<br><br>Bilkul locked out ho to recovery-code setup chahiye.</p><button class="btn b-acc" onclick="closeSheet()">Got it</button>`;
+  openSheet();
 }
 async function updatePassword(){
   const p=$('aPass').value,err=$('authErr');err.style.display='none';
@@ -703,45 +758,46 @@ async function updatePassword(){
 }
 async function authSubmit(){
   if(authM==='reset')return updatePassword();
-  const email=$('aEmail').value.trim(),pass=$('aPass').value,name=$('aName').value.trim();
+  const uname=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value,name=$('aName').value.trim();
   const err=$('authErr'),ok=$('authOk');err.style.display='none';ok.style.display='none';
-  if(!email){err.textContent='Email daal';err.style.display='block';return;}
-  const btn=$('authBtn');const label=btn.textContent;btn.innerHTML='<span class="spinner"></span>';
+  if(!/^[a-z0-9_.]{3,}$/.test(uname)){err.textContent='Username: 3+ characters, sirf a-z 0-9 _ .';err.style.display='block';return;}
+  const email=uname+'@tredger.app';
+  const btn=$('authBtn'),label=btn.textContent;btn.innerHTML='<span class="spinner"></span>';
   try{
-    if(authM==='forgot'){
-      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
-      if(error)throw error;ok.textContent='Reset link bhej diya — email check kar.';ok.style.display='block';
-    }else if(authM==='signup'){
+    if(authM==='signup'){
       if(pass.length<6)throw{message:'Password kam se kam 6 characters ka ho'};
-      const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name}}});
+      if(pass!==$('aPass2').value)throw{message:'Dono password match nahi karte'};
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name||uname,username:uname}}});
       if(error)throw error;
       if(data.session){await onLogin(data.user);return;}
-      ok.textContent='Account ban gaya! Email confirm karke login kar.';ok.style.display='block';authMode('login');
+      ok.textContent='Account ban gaya! Ab login kar.';ok.style.display='block';authMode('login');
     }else{
       const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
       if(error)throw error;await onLogin(data.user);return;
     }
-  }catch(e){err.textContent=e.message||'Kuch galat hua';err.style.display='block';}
+  }catch(e){let m=e.message||'Kuch galat hua';if(/already registered|already exists/i.test(m))m='Ye username already liya hua hai';else if(/Invalid login/i.test(m))m='Username ya password galat';err.textContent=m;err.style.display='block';}
   btn.textContent=label;
 }
 async function onLogin(u){
   user=u;const m=u.user_metadata||{};
-  profile={name:m.full_name||(u.email||'').split('@')[0],email:u.email,phone:m.phone||''};
-  $('authView').classList.add('hide');$('appView').classList.remove('hide');$('logoutRow').classList.remove('hide');
+  const uname=m.username||(u.email||'').split('@')[0];
+  profile={name:m.full_name||uname,username:uname,phone:m.phone||''};
+  $('authView').classList.add('hide');$('appView').classList.remove('hide');
+  $('logoutRow').classList.remove('hide');$('changePwRow').classList.remove('hide');
   await dataLoad();go('today');
 }
 async function logout(){if(!confirm('Log out karun?'))return;await sb.auth.signOut();location.reload();}
 
 /* ---------- boot ---------- */
 const splashStart=Date.now();
-function hideSplash(){const wait=Math.max(0,1950-(Date.now()-splashStart));setTimeout(()=>{const s=$('splash');if(!s)return;s.classList.add('gone');setTimeout(()=>s.remove(),560);},wait);}
+function hideSplash(){const wait=Math.max(0,1050-(Date.now()-splashStart));setTimeout(()=>{const s=$('splash');if(!s)return;s.classList.add('gone');setTimeout(()=>s.remove(),500);},wait);}
 
 async function boot(){
   applyTheme();loadPrefs();
   const isRecovery=/type=recovery/.test(location.hash+location.search);
   try{
     if(CLOUD){
-      await new Promise(res=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=res;s.onerror=res;document.head.appendChild(s);});
+      await new Promise(res=>{const s=document.createElement('script');s.src='supabase.js';s.onload=res;s.onerror=res;document.head.appendChild(s);});
       if(!window.supabase){await localRun('Cloud library load nahi hui — local mode mein.');return;}
       sb=window.supabase.createClient(SB_URL,SB_ANON);
       sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('appView').classList.add('hide');$('authView').classList.remove('hide');authMode('reset');}});
