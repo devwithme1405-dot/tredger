@@ -21,14 +21,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Bubblewrap CLI
         run: npm install -g @bubblewrap/cli
 
       - name: Decode signing keystore
         run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > tredger.keystore
+
+      - name: Accept Android SDK licenses
+        run: |
+          SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
 
       - name: Point Bubblewrap at JDK & Android SDK
         run: |
@@ -57,5 +59,4 @@ jobs:
         with:
           tag_name: apk-latest
           name: Tredger APK (latest)
-          body: "Latest Tredger Android APK. Download the .apk below and install on your phone."
           files: app-release-signed.apk
