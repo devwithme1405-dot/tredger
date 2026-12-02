@@ -1,0 +1,43 @@
+{
+  "packageId": "com.tredger.app",
+  "host": "tredger.vercel.app",
+  "name": "Tredger",
+  "launcherName": "Tredger",
+  "display": "standalone",
+  "themeColor": "#2563EB",
+  "themeColorDark": "#0B0C0F",
+  "navigationColor": "#0B0C0F",
+  "navigationColorDark": "#0B0C0F",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#0B0C0F",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://tredger.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://tredger.vercel.app/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./tredger.keystore",
+    "alias": "tredger"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://tredger.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://tredger.vercel.app/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

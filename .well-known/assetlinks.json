@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.tredger.app",
+    "sha256_cert_fingerprints": [
+      "3C:C5:86:80:C3:C6:2E:1C:80:67:FF:51:1B:CF:B4:37:D4:13:98:C3:FB:02:E3:F3:05:93:86:A6:14:A4:84:3D"
+    ]
+  }
+}]

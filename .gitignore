@@ -3,3 +3,7 @@ node_modules/
 *.log
 .vercel
 .env
+# signing — never commit
+tredger.keystore
+*.keystore
+*.b64
