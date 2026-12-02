@@ -36,7 +36,8 @@ jobs:
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
 
       - name: Bump version code to build number
-        run: sed -i "s/\"appVersionCode\": *[0-9]*/\"appVersionCode\": ${{ github.run_number }}/" twa-manifest.json
+        run: |
+          sed -i 's/"appVersionCode": *[0-9]*/"appVersionCode": ${{ github.run_number }}/' twa-manifest.json
 
       - name: Build APK
         env:
