@@ -453,8 +453,8 @@
    cloud login + database sync. Leave BOTH empty to run in
    local-only mode (no login, data saved on this device).
    ============================================================ */
-const SB_URL = "";      // e.g. https://xxxx.supabase.co
-const SB_ANON = "";     // your anon public key
+const SB_URL  = "https://vhhulikcjbwyotxsuvjc.supabase.co";      // e.g. https://xxxx.supabase.co
+const SB_ANON = "sb_publishable_wqVXTPhQ2M_xtaelZ7G6Fg_7bLuAmYH";     // your anon public key
 const CLOUD = !!(SB_URL && SB_ANON);
 
 const F=n=>(n<0?'−₹':'₹')+Math.abs(Math.round(n*100)/100).toLocaleString('en-IN');
