@@ -277,7 +277,7 @@
     <div class="err" id="authErr"></div>
     <div class="ok" id="authOk"></div>
     <div id="fName" class="field hide"><label>Full name</label><input id="aName" type="text" placeholder="Sachin"></div>
-    <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
+    <div id="fEmail" class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
     <div id="fPass" class="field"><label>Password</label><input id="aPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
     <div class="forgot" id="forgotLink" onclick="authMode('forgot')">Forgot password?</div>
     <button class="btn b-acc" id="authBtn" onclick="authSubmit()">Login</button>
@@ -430,10 +430,23 @@
   <div class="grp">
     <div class="gt">App Info</div>
     <div class="list">
-      <div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Version</div></div><div class="sv">v1.0.0 (Beta)</div></div>
+      <div class="set" onclick="go('updates')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a2 2 0 002 2h10a2 2 0 002-2" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Updates <span id="updDot" style="display:none;width:8px;height:8px;border-radius:50%;background:var(--loss);margin-left:3px;vertical-align:middle"></span></div><div class="d">Changelog & check for updates</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Version</div></div><div class="sv" id="verLbl">v1.0.0</div></div>
       <div class="set" onclick="toast('Tredger — simple, honest trade tracker.')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">About Tredger</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
     </div>
   </div>
+</section>
+
+<!-- UPDATES -->
+<section class="scr" id="s-updates">
+  <div class="hdr c"><div class="back" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Updates</h1><div style="width:38px"></div></div>
+  <div id="updBanner"></div>
+  <div class="card pad" style="text-align:center;margin-bottom:16px">
+    <div style="font-size:13px;color:var(--muted)">Current version</div>
+    <div style="font-size:28px;font-weight:800;margin:4px 0">v<span id="updVer">1.0.0</span></div>
+    <button class="btn b-ghost" id="updCheck" onclick="checkUpdate()" style="margin-top:6px">Check for updates</button>
+  </div>
+  <div class="grp"><div class="gt">What's new</div><div id="changelog"></div></div>
 </section>
 
 <nav>
@@ -595,8 +608,9 @@ function go(v){
     tw='win';$('twWin').classList.add('on');$('twLoss').classList.remove('on');$('tAmt').value='';$('tNote').value='';
     const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('tWhen').value=d.toISOString().slice(0,16);updHint();}
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s-'+v).classList.add('on');
-  const nav={today:'today',dash:'dash',history:'history',settings:'settings',addtrade:backTo};
+  const nav={today:'today',dash:'dash',history:'history',settings:'settings',updates:'settings',addtrade:backTo};
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));const nid='n-'+(nav[v]||'today');if($(nid))$(nid).classList.add('on');
+  if(v==='updates')renderChangelog();
   window.scrollTo(0,0);render();
 }
 function back(){go(backTo);}
@@ -667,14 +681,28 @@ async function saveProfile(){
 /* ---------- auth ---------- */
 function authMode(m){
   authM=m;$('authErr').style.display='none';$('authOk').style.display='none';
-  const t={login:['Welcome back','Login to continue','Login','Login?','fit'],signup:['Create account','Shuru karne ke liye account bana','Create account'],forgot:['Reset password','Email daal, reset link bhej denge','Send reset link']}[m];
+  const t={login:['Welcome back','Login to continue','Login'],signup:['Create account','Shuru karne ke liye account bana','Create account'],forgot:['Reset password','Email daal, reset link bhej denge','Send reset link'],reset:['Set new password','Apna naya password daal','Update password']}[m];
   $('authTtl').textContent=t[0];$('authHint').textContent=t[1];$('authBtn').textContent=t[2];
   $('fName').classList.toggle('hide',m!=='signup');
+  $('fEmail').classList.toggle('hide',m==='reset');
   $('fPass').classList.toggle('hide',m==='forgot');
   $('forgotLink').classList.toggle('hide',m!=='login');
+  $('authSwitch').classList.toggle('hide',m==='reset');
   $('authSwitch').innerHTML=m==='login'?'New here? <a onclick="authMode(\'signup\')">Create account</a>':'Already have an account? <a onclick="authMode(\'login\')">Login</a>';
 }
+async function updatePassword(){
+  const p=$('aPass').value,err=$('authErr');err.style.display='none';
+  if(!p||p.length<6){err.textContent='Password kam se kam 6 characters ka ho';err.style.display='block';return;}
+  const btn=$('authBtn');btn.innerHTML='<span class="spinner"></span>';
+  const {error}=await sb.auth.updateUser({password:p});
+  if(error){err.textContent=error.message;err.style.display='block';btn.textContent='Update password';return;}
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  const {data}=await sb.auth.getSession();
+  if(data.session){await onLogin(data.session.user);toast('Password updated — ab login ho gaye');}
+  else{authMode('login');$('authOk').textContent='Password badal gaya! Ab login kar.';$('authOk').style.display='block';}
+}
 async function authSubmit(){
+  if(authM==='reset')return updatePassword();
   const email=$('aEmail').value.trim(),pass=$('aPass').value,name=$('aName').value.trim();
   const err=$('authErr'),ok=$('authOk');err.style.display='none';ok.style.display='none';
   if(!email){err.textContent='Email daal';err.style.display='block';return;}
@@ -710,13 +738,16 @@ function hideSplash(){const wait=Math.max(0,1950-(Date.now()-splashStart));setTi
 
 async function boot(){
   applyTheme();loadPrefs();
+  const isRecovery=/type=recovery/.test(location.hash+location.search);
   try{
     if(CLOUD){
       await new Promise(res=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=res;s.onerror=res;document.head.appendChild(s);});
       if(!window.supabase){await localRun('Cloud library load nahi hui — local mode mein.');return;}
       sb=window.supabase.createClient(SB_URL,SB_ANON);
+      sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('appView').classList.add('hide');$('authView').classList.remove('hide');authMode('reset');}});
       const {data}=await sb.auth.getSession();
-      if(data.session){await onLogin(data.session.user);}
+      if(isRecovery){$('authView').classList.remove('hide');authMode('reset');}
+      else if(data.session){await onLogin(data.session.user);}
       else{$('authView').classList.remove('hide');authMode('login');}
     }else{
       await localRun('Local mode — data is saved on this device. Add Supabase keys for login & sync.');
@@ -731,8 +762,52 @@ async function localRun(note){
 }
 let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400);}
 
+/* ---------- updates / changelog ---------- */
+const APP_VERSION='1.0.0';
+const CHANGELOG=[
+  {v:'1.0.0',date:'2 Dec 2026',notes:[
+    'Pehla release — Today, Dashboard, History & Settings',
+    'Login, signup & forgot-password (Supabase sync)',
+    'Light & dark theme with switch',
+    'Add trade / deposit / withdraw, history filters & sort',
+    'Installable PWA + opening animation'
+  ]}
+];
+let swReg=null, updateReady=false;
+function renderChangelog(){
+  $('updVer').textContent=APP_VERSION;
+  $('changelog').innerHTML=CHANGELOG.map(c=>
+    `<div class="card pad" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:800">v${c.v}</div><div style="font-size:12px;color:var(--faint)">${c.date}</div></div><ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.7">${c.notes.map(n=>'<li>'+n.replace(/</g,'&lt;')+'</li>').join('')}</ul></div>`).join('');
+  renderUpd();
+}
+function renderUpd(){
+  const b=$('updBanner');
+  if(b)b.innerHTML=updateReady
+    ?'<div style="background:var(--win-soft);border:1px solid var(--win-bg);border-radius:14px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px"><div style="flex:1;font-size:13.5px;font-weight:700;color:var(--win)">Naya version ready hai</div><button class="btn b-acc" style="width:auto;padding:11px 16px" onclick="applyUpdate()">Update now</button></div>':'';
+  const dot=$('updDot');if(dot)dot.style.display=updateReady?'inline-block':'none';
+}
+function applyUpdate(){if(swReg&&swReg.waiting){swReg.waiting.postMessage('skipWaiting');}else location.reload();}
+async function checkUpdate(){const btn=$('updCheck');btn.textContent='Checking…';try{if(swReg)await swReg.update();}catch(e){}
+  setTimeout(()=>{btn.textContent=updateReady?'Update ready — tap Update now':"You're up to date";setTimeout(()=>btn.textContent='Check for updates',2200);},1200);}
+
 boot();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',async()=>{
+    try{
+      swReg=await navigator.serviceWorker.register('sw.js');
+      if(swReg.waiting&&navigator.serviceWorker.controller){updateReady=true;renderUpd();}
+      swReg.addEventListener('updatefound',()=>{
+        const nw=swReg.installing;
+        if(nw)nw.addEventListener('statechange',()=>{
+          if(nw.state==='installed'&&navigator.serviceWorker.controller){updateReady=true;renderUpd();toast('Naya update available — Settings › Updates');}
+        });
+      });
+      let refreshing=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});
+    }catch(e){}
+  });
+}
 </script>
 </body>
 </html>
