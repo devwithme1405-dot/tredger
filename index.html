@@ -104,6 +104,11 @@
   .mini .v{font-size:17px;font-weight:800}
   .mini .k{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
 
+  .balbar{display:flex;align-items:center;justify-content:space-between;background:var(--acc-soft2);border:1px solid var(--acc-soft);border-radius:16px;padding:14px 18px;margin-bottom:14px;box-shadow:var(--sh-sm)}
+  .balbar .bl{font-size:13px;font-weight:700;color:var(--muted)}
+  .balbar .bl small{display:block;font-size:11px;font-weight:500;color:var(--faint);margin-top:1px}
+  .balbar .bv{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+  .balbar .bv.r{color:var(--loss)}
   .statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
   .statcard .c{padding:15px 8px;text-align:center}
   .statcard .c + .c{border-left:1px solid var(--line)}
@@ -343,6 +348,7 @@
     <div class="mini"><div class="chipic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14" stroke-linecap="round"/></svg></div><div class="v" id="tdWd">₹0</div><div class="k">Withdraw</div></div>
     <div class="mini"><div class="chipic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div class="v" id="tdTrades">0</div><div class="k">Trades</div></div>
   </div>
+  <div class="balbar"><div class="bl">Balance left<small>Abhi account mein bacha</small></div><div class="bv" id="tdBal">₹0</div></div>
   <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add Trade</button>
   <div class="sectionh"><div class="t">Today's activity</div></div>
   <div id="todayList"></div>
@@ -513,7 +519,7 @@ let tw='win', filter='all', sort='new', backTo='today', sb=null, user=null, auth
 /* ---------- theme ---------- */
 function setTheme(t){localStorage.setItem('gr_theme',t);applyTheme();}
 function applyTheme(){
-  const t=localStorage.getItem('gr_theme')||'system';
+  const t=localStorage.getItem('gr_theme')||'light';
   if(t==='system')document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',t);
   document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -591,6 +597,7 @@ function render(){
   $('todayDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   const tn=$('tdNet');tn.textContent=F(tt.net);tn.className='big '+(tt.net>0?'g':tt.net<0?'r':'n');
   $('tdDep').textContent=F(tt.dep);$('tdWd').textContent=F(tt.wd);$('tdTrades').textContent=trades(tl).length;
+  const bb=$('tdBal');bb.textContent=F(all.bal);bb.className='bv'+(all.bal<0?' r':'');
   $('todayList').innerHTML=tl.length?('<div class="led">'+[...tl].reverse().map(e=>row(e,true)).join('')+'</div>'):'<div class="empty">Aaj abhi kuch nahi.<br>Deposit ya trade add kar.</div>';
 
   // dashboard
