@@ -133,6 +133,20 @@
   .led .rchev{width:16px;height:16px;color:var(--faint);stroke-width:2;flex:0 0 auto}
   .rmatch{font-size:11px;font-weight:600;color:var(--acc);background:var(--acc-soft2);padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
   .led .item{cursor:pointer}
+  .daysel{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:14px;box-shadow:var(--sh-sm);position:relative}
+  .daysel .dnav{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;flex:0 0 auto;line-height:1}
+  .daysel .dnav:disabled{opacity:.3;cursor:default}
+  .daysel .dmid{flex:1;text-align:center;cursor:pointer}
+  .daysel .dlabel{font-size:15px;font-weight:800}
+  .daysel .dsub{font-size:11.5px;color:var(--faint);margin-top:1px}
+  .dhidden{position:absolute;opacity:0;width:1px;height:1px;bottom:0;left:50%;pointer-events:none}
+  .addrow{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;font-size:13px;color:var(--muted)}
+  .addrow b{color:var(--ink);font-weight:800}
+  .addrow .ar-ch{border:none;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:13px;padding:7px 14px;border-radius:10px;cursor:pointer}
+  .led .dot.adjust{background:var(--acc-soft2);color:var(--acc)}
+  .led .amt.adjust{color:var(--acc)}
+  .balbar{cursor:pointer}
+  .balbar .bedit{font-size:11px;font-weight:700;color:var(--acc);margin-top:3px}
   .statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
   .statcard .c{padding:15px 8px;text-align:center}
   .statcard .c + .c{border-left:1px solid var(--line)}
@@ -359,28 +373,30 @@
     <button class="chip dep" onclick="openMoney('deposit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Dep</button>
     <button class="chip wd" onclick="openMoney('withdraw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14" stroke-linecap="round"/></svg>W/D</button>
   </div>
-  <div class="pagetitle">Today</div>
-  <div class="pagesub" id="todayDate"></div>
-  <div class="matchbar" onclick="openMatchPicker()">
-    <div><div class="mb-k">Current match</div><div class="mb-n" id="tdMatchName">General</div></div>
-    <div class="mb-change">Change ›</div>
+  <div class="pagetitle" style="margin-bottom:12px">Overview</div>
+  <div class="daysel">
+    <button class="dnav" onclick="shiftDay(-1)">‹</button>
+    <div class="dmid" onclick="pickDay()"><div class="dlabel" id="dayLabel">Today</div><div class="dsub" id="daySub"></div></div>
+    <button class="dnav" id="dnext" onclick="shiftDay(1)">›</button>
+    <input type="date" id="dayInput" class="dhidden" onchange="setViewDay(this.value)">
   </div>
   <div class="hero">
     <svg class="wave" viewBox="0 0 440 70" preserveAspectRatio="none"><path d="M0 40 Q110 10 220 36 T440 30 V70 H0 Z" fill="var(--acc)" opacity="0.08"/><path d="M0 48 Q120 22 240 44 T440 40 V70 H0 Z" fill="var(--acc)" opacity="0.07"/></svg>
-    <div class="lbl">Match P&amp;L</div>
+    <div class="lbl">Total — <span id="dayWord">today</span></div>
     <div class="big n" id="tdNet">₹0</div>
-    <div class="sub" id="tdSub">Is match ka won − lost</div>
+    <div class="sub" id="tdSub">Is din ka poora P&amp;L — saare match</div>
   </div>
   <div class="statcard">
     <div class="c"><div class="k">Won</div><div class="v g" id="tdWon">0</div></div>
     <div class="c"><div class="k">Lost</div><div class="v r" id="tdLost">0</div></div>
     <div class="c"><div class="k">Win Rate</div><div class="v" id="tdRate">0%</div></div>
   </div>
-  <div class="balbar"><div class="bl">Balance left<small>Abhi account mein bacha</small></div><div class="bv" id="tdBal">₹0</div></div>
-  <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add Trade</button>
-  <div class="sectionh"><div class="t">Today's matches</div></div>
+  <div class="balbar" onclick="openBalanceEdit()"><div class="bl">Balance left<small>Abhi account mein bacha</small><div class="bedit">Tap to correct ›</div></div><div class="bv" id="tdBal">₹0</div></div>
+  <div class="sectionh"><div class="t">Matches</div></div>
   <div id="todayMatches"></div>
-  <div class="sectionh"><div class="t">Match activity</div></div>
+  <div class="addrow"><div>Adding to: <b id="atNow">General</b></div><button class="ar-ch" onclick="openMatchPicker()">Change</button></div>
+  <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add Trade</button>
+  <div class="sectionh"><div class="t">Activity</div></div>
   <div id="todayList"></div>
 </section>
 
@@ -553,7 +569,14 @@ const $=id=>document.getElementById(id);
 const DEF={base:500,red:300};
 let entries=[], cfg={...DEF}, profile={name:'Sachin',email:'local account'};
 let tw='win', filter='all', sort='new', backTo='today', sb=null, user=null, authM='login';
-let activeMatch=null, hview='match';
+let activeMatch=null, hview='match', viewDay=null;
+function tsDay(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function eDay(e){return e.mdate||tsDay(e.ts);}
+function yesterStr(){const d=new Date();d.setDate(d.getDate()-1);return tsDay(d.getTime());}
+function dayFriendly(s){if(s===todayStr())return'Today';if(s===yesterStr())return'Yesterday';return dispDate(s);}
+function shiftDay(n){const p=(viewDay||todayStr()).split('-');const d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);const ns=tsDay(d.getTime());if(ns>todayStr())return;viewDay=ns;render();}
+function setViewDay(s){if(!s)return;if(s>todayStr())s=todayStr();viewDay=s;render();}
+function pickDay(){const i=$('dayInput');i.value=viewDay||todayStr();i.max=todayStr();if(i.showPicker){try{i.showPicker();}catch(e){i.click();}}else i.click();}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function dispDate(s){if(!s)return'';const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
 function mName(e){return e.match||'(no match)';}
@@ -564,7 +587,7 @@ function matchList(){const seen={},arr=[];for(let i=entries.length-1;i>=0;i--){c
 function matchEntries(name,mdate){return entries.filter(e=>(e.type==='win'||e.type==='loss')&&mName(e)===name&&mMdate(e)===mdate);}
 function matchNet(list){return list.reduce((a,e)=>a+(e.type==='win'?e.amount:-e.amount),0);}
 function pickMatch(enc,mdate){activeMatch={name:decodeURIComponent(enc),mdate};saveActive();closeSheet();render();updateAtMatch();toast('Match: '+activeMatch.name);}
-function updateAtMatch(){const n=activeMatch?activeMatch.name:'General';if($('atMatchName'))$('atMatchName').textContent=n;if($('tdMatchName'))$('tdMatchName').textContent=n;}
+function updateAtMatch(){const n=activeMatch?activeMatch.name:'General';if($('atMatchName'))$('atMatchName').textContent=n;if($('atNow'))$('atNow').textContent=n;}
 function openMatchPicker(){
   const ms=matchList();
   const items=ms.map(m=>{const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="mpick" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mpn">${m.name.replace(/</g,'&lt;')}</div><div class="mpd">${dispDate(m.mdate)||'—'}</div></div>${act?'<span class="mpok">✓ active</span>':''}</div>`;}).join('');
@@ -634,7 +657,7 @@ async function dataClear(){
 
 /* ---------- computed ---------- */
 function startOfToday(){const d=new Date();d.setHours(0,0,0,0);return d.getTime();}
-function totals(list){list=list||entries;let dep=0,wd=0,tn=0;for(const e of list){if(e.type==='deposit')dep+=e.amount;else if(e.type==='withdraw')wd+=e.amount;else if(e.type==='win')tn+=e.amount;else if(e.type==='loss')tn-=e.amount;}return{dep,wd,bal:dep-wd+tn,net:tn};}
+function totals(list){list=list||entries;let dep=0,wd=0,tn=0,adj=0;for(const e of list){if(e.type==='deposit')dep+=e.amount;else if(e.type==='withdraw')wd+=e.amount;else if(e.type==='win')tn+=e.amount;else if(e.type==='loss')tn-=e.amount;else if(e.type==='adjust')adj+=e.amount;}return{dep,wd,bal:dep-wd+tn+adj,net:tn,adj};}
 const trades=list=>(list||entries).filter(e=>e.type==='win'||e.type==='loss');
 const lastTrade=()=>{for(let i=entries.length-1;i>=0;i--){if(entries[i].type==='win'||entries[i].type==='loss')return entries[i];}return null;};
 function suggestStake(){const l=lastTrade(),t=totals();let s=(l&&l.type==='loss')?cfg.red:cfg.base;if(t.bal>0)s=Math.min(s,t.bal);return s;}
@@ -652,28 +675,35 @@ function chart(el,series){
 }
 
 /* ---------- render ---------- */
-const TITLES={win:'Trade Won',loss:'Trade Lost',deposit:'Deposit',withdraw:'Withdraw'};
-const SYM={win:'🏆',loss:'✕',deposit:'₹',withdraw:'↑'};
-const SGN={win:'+',loss:'−',deposit:'+',withdraw:'−'};
+const TITLES={win:'Trade Won',loss:'Trade Lost',deposit:'Deposit',withdraw:'Withdraw',adjust:'Balance adjusted'};
+const SYM={win:'🏆',loss:'✕',deposit:'₹',withdraw:'↑',adjust:'⚖'};
+const SGN={win:'+',loss:'−',deposit:'+',withdraw:'−',adjust:'+'};
 function timeStr(ts){return new Date(ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
 function row(e){const t=e.type;const tag=(t==='win'||t==='loss')&&e.match?` <span class="rmatch">${e.match.replace(/</g,'&lt;')}</span>`:'';
-  return `<div class="item" onclick="openEdit('${e.id}')"><div class="dot ${t}">${SYM[t]}</div><div class="mid"><div class="tt">${TITLES[t]}${tag}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t}">${SGN[t]}${F(e.amount)}</div><svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>`;}
+  const sgn=t==='adjust'?(e.amount>=0?'+':'−'):SGN[t];
+  const amt=t==='adjust'?F(Math.abs(e.amount)):F(e.amount);
+  return `<div class="item" onclick="openEdit('${e.id}')"><div class="dot ${t}">${SYM[t]}</div><div class="mid"><div class="tt">${TITLES[t]}${tag}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t}">${sgn}${amt}</div><svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>`;}
 
 function render(){
   const all=totals();
-  // today (match-wise)
+  // day view (match-wise + whole-day total, any day)
   if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};
-  $('todayDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  if(!viewDay)viewDay=todayStr();
+  const vd=viewDay;
+  $('dayLabel').textContent=dayFriendly(vd);
+  $('daySub').textContent=dispDate(vd)+', '+vd.slice(0,4);
+  $('dayWord').textContent=dayFriendly(vd).toLowerCase();
+  $('dnext').disabled=(vd>=todayStr());
   updateAtMatch();
-  const am=activeMatch, amT=matchEntries(am.name,am.mdate);
-  const amNet=matchNet(amT), amW=amT.filter(e=>e.type==='win').length, amL=amT.length-amW;
-  const tn=$('tdNet');tn.textContent=F(amNet);tn.className='big '+(amNet>0?'g':amNet<0?'r':'n');
-  $('tdSub').textContent=am.name+' · '+(dispDate(am.mdate)||'today');
-  $('tdWon').textContent=amW;$('tdLost').textContent=amL;$('tdRate').textContent=(amT.length?Math.round(amW/amT.length*100):0)+'%';
+  const dayTr=entries.filter(e=>(e.type==='win'||e.type==='loss')&&eDay(e)===vd);
+  const dNet=matchNet(dayTr), dW=dayTr.filter(e=>e.type==='win').length, dL=dayTr.length-dW;
+  const tn=$('tdNet');tn.textContent=F(dNet);tn.className='big '+(dNet>0?'g':dNet<0?'r':'n');
+  $('tdWon').textContent=dW;$('tdLost').textContent=dL;$('tdRate').textContent=(dayTr.length?Math.round(dW/dayTr.length*100):0)+'%';
   const bb=$('tdBal');bb.textContent=F(all.bal);bb.className='bv'+(all.bal<0?' r':'');
-  const tstr=todayStr(), tms=matchList().filter(m=>m.mdate===tstr);
-  $('todayMatches').innerHTML=tms.length?tms.map(m=>{const me=matchEntries(m.name,m.mdate),net=matchNet(me),act=am.name===m.name&&am.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">live</span>':''}</div><div class="mr-d">${me.length} trades</div></div><div class="mr-net ${net<0?'r':'g'}">${F(net)}</div></div>`;}).join(''):'<div class="empty" style="padding:16px">Aaj koi match nahi. Upar "Change" se naya match bana.</div>';
-  $('todayList').innerHTML=amT.length?('<div class="led">'+[...amT].reverse().map(e=>row(e,true)).join('')+'</div>'):'<div class="empty">Is match mein abhi koi trade nahi.</div>';
+  const dms=matchList().filter(m=>m.mdate===vd);
+  $('todayMatches').innerHTML=dms.length?dms.map(m=>{const me=matchEntries(m.name,m.mdate),net=matchNet(me),act=activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">live</span>':''}</div><div class="mr-d">${me.length} trades</div></div><div class="mr-net ${net<0?'r':'g'}">${F(net)}</div></div>`;}).join(''):'<div class="empty" style="padding:16px">Is din koi match nahi.</div>';
+  const dayAll=entries.filter(e=>eDay(e)===vd);
+  $('todayList').innerHTML=dayAll.length?('<div class="led">'+[...dayAll].sort((a,b)=>b.ts-a.ts).map(e=>row(e)).join('')+'</div>'):'<div class="empty">Is din koi activity nahi.</div>';
 
   // dashboard
   const dn=$('dashNet');dn.textContent=F(all.net);dn.className='big '+(all.net>0?'g':all.net<0?'r':'n');
@@ -737,6 +767,7 @@ function go(v){
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));const nid='n-'+(nav[v]||'today');if($(nid))$(nid).classList.add('on');
   if(v==='updates')renderChangelog();
   if(v==='history')setHView(hview);
+  if(v==='today')viewDay=todayStr();
   window.scrollTo(0,0);render();
 }
 function back(){go(backTo);}
@@ -768,6 +799,19 @@ async function saveMoney(type){
   if(ok){closeSheet();render();toast(type==='deposit'?'Deposit saved':'Withdraw saved');}
 }
 async function delEntry(id){if(!confirm('Ye entry delete karun?'))return;await dataDel(id);closeSheet();render();toast('Deleted');}
+function openBalanceEdit(){
+  const cur=totals().bal;
+  $('sheet').innerHTML=`<h2>Correct Balance</h2><p style="font-size:13px;color:var(--muted);text-align:center;margin:0 0 16px;line-height:1.5">Calculated: <b>${F(cur)}</b>.<br>Apna actual balance daal — difference ek adjustment entry ban jayegi (ledger sahi rahega).</p><div class="field"><label>Actual balance (₹)</label><input id="balAmt" type="number" inputmode="decimal" value="${Math.round(cur*100)/100}"></div><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="balBtn" onclick="setBalance()">Set balance</button></div>`;
+  openSheet();setTimeout(()=>{const i=$('balAmt');if(i){i.focus();i.select();}},250);
+}
+async function setBalance(){
+  const target=parseFloat($('balAmt').value);if(isNaN(target)){toast('Number daal');return;}
+  const cur=totals().bal, delta=Math.round((target-cur)*100)/100;
+  if(delta===0){closeSheet();toast('Already correct');return;}
+  $('balBtn').innerHTML='<span class="spinner"></span>';
+  const ok=await dataAdd({type:'adjust',amount:delta,note:'manual correction',ts:Date.now(),match:'',mdate:todayStr()});
+  if(ok){closeSheet();render();toast('Balance set: '+F(target));}else $('balBtn').innerHTML='Set balance';
+}
 let edType='win';
 function edTW(x){edType=x;const w=(x==='win'||x==='deposit');$('edWin').classList.toggle('on',w);$('edLoss').classList.toggle('on',!w);}
 function openEdit(id){
@@ -783,6 +827,9 @@ function openEdit(id){
       <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>
       <div class="pair"><div class="field" style="margin:0"><label>Match name</label><input id="edMatch" type="text" value="${esc(e.match)}"></div><div class="field" style="margin:0"><label>Match date</label><input id="edMdate" type="date" value="${e.mdate||''}"></div></div>
       <div class="field"><label>Note</label><input id="edNote" type="text" value="${esc(e.note)}"></div>`;
+  }else if(e.type==='adjust'){
+    body=`<div class="field"><label>Adjustment (₹ — + ya − dono chalega)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
+      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
   }else{
     body=`<div class="wl"><button class="win${e.type==='deposit'?' on':''}" id="edWin" onclick="edTW('deposit')">Deposit</button><button class="loss${e.type==='withdraw'?' on':''}" id="edLoss" onclick="edTW('withdraw')">Withdraw</button></div>
       <div class="field"><label>Amount (₹)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
@@ -793,11 +840,14 @@ function openEdit(id){
 }
 async function saveEdit(id){
   const e=entries.find(x=>String(x.id)===String(id));if(!e)return;
-  const amt=parseFloat($('edAmt').value);if(!amt||amt<=0){toast('Sahi amount daal');return;}
+  const raw=parseFloat($('edAmt').value);
+  let amt;
+  if(edType==='adjust'){if(isNaN(raw)||raw===0){toast('Non-zero number daal');return;}amt=raw;}
+  else{if(!raw||raw<=0){toast('Sahi amount daal');return;}amt=Math.abs(raw);}
   const ts=$('edWhen').value?new Date($('edWhen').value).getTime():e.ts;
-  const patch={type:edType,amount:Math.abs(amt),ts};
+  const patch={type:edType,amount:amt,ts};
   if(edType==='win'||edType==='loss'){patch.match=$('edMatch')?$('edMatch').value.trim():(e.match||'');patch.mdate=$('edMdate')?$('edMdate').value||'':(e.mdate||'');patch.note=$('edNote')?$('edNote').value.trim():'';}
-  else{patch.match='';patch.note='';}
+  else{patch.match='';patch.note=(edType==='adjust'?(e.note||''):'');}
   const ok=await dataUpdate(id,patch);
   if(ok){closeSheet();render();toast('Updated');}
 }
