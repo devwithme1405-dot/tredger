@@ -130,6 +130,9 @@
   .mpick .mpn{font-size:14px;font-weight:700} .mpick .mpd{font-size:12px;color:var(--faint);margin-top:1px}
   .mpick .mpok{font-size:12px;font-weight:700;color:var(--acc);flex:0 0 auto}
   .hr2{height:1px;background:var(--line);margin:16px 0}
+  .led .rchev{width:16px;height:16px;color:var(--faint);stroke-width:2;flex:0 0 auto}
+  .rmatch{font-size:11px;font-weight:600;color:var(--acc);background:var(--acc-soft2);padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
+  .led .item{cursor:pointer}
   .statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
   .statcard .c{padding:15px 8px;text-align:center}
   .statcard .c + .c{border-left:1px solid var(--line)}
@@ -611,6 +614,18 @@ async function dataDel(id){
   if(CLOUD && user){await sb.from('entries').delete().eq('id',id);localStorage.setItem('gr_cache',JSON.stringify(entries));}
   else localStorage.setItem('gr_local',JSON.stringify(entries));
 }
+async function dataUpdate(id,patch){
+  const e=entries.find(x=>String(x.id)===String(id));if(!e)return false;
+  if(CLOUD && user){
+    const upd={type:patch.type,amount:patch.amount,note:(patch.note!==undefined?patch.note:e.note)||'',created_at:new Date(patch.ts).toISOString(),match:(patch.match!==undefined?patch.match:e.match)||'',mdate:((patch.mdate!==undefined?patch.mdate:e.mdate)||null)};
+    const {error}=await sb.from('entries').update(upd).eq('id',id);
+    if(error){toast('Update error: '+error.message);return false;}
+  }
+  Object.assign(e,patch);
+  entries.sort((a,b)=>a.ts-b.ts);
+  localStorage.setItem(CLOUD?'gr_cache':'gr_local',JSON.stringify(entries));
+  return true;
+}
 async function dataClear(){
   if(CLOUD && user){await sb.from('entries').delete().eq('user_id',user.id);localStorage.removeItem('gr_cache');}
   else localStorage.removeItem('gr_local');
@@ -641,8 +656,8 @@ const TITLES={win:'Trade Won',loss:'Trade Lost',deposit:'Deposit',withdraw:'With
 const SYM={win:'🏆',loss:'✕',deposit:'₹',withdraw:'↑'};
 const SGN={win:'+',loss:'−',deposit:'+',withdraw:'−'};
 function timeStr(ts){return new Date(ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
-function row(e,withDel){const t=e.type;
-  return `<div class="item"><div class="dot ${t}">${SYM[t]}</div><div class="mid"><div class="tt">${TITLES[t]}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t}">${SGN[t]}${F(e.amount)}</div>${withDel?`<div class="del" onclick="delEntry('${e.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}</div></div>`;}
+function row(e){const t=e.type;const tag=(t==='win'||t==='loss')&&e.match?` <span class="rmatch">${e.match.replace(/</g,'&lt;')}</span>`:'';
+  return `<div class="item" onclick="openEdit('${e.id}')"><div class="dot ${t}">${SYM[t]}</div><div class="mid"><div class="tt">${TITLES[t]}${tag}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t}">${SGN[t]}${F(e.amount)}</div><svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>`;}
 
 function render(){
   const all=totals();
@@ -752,7 +767,40 @@ async function saveMoney(type){
   const ok=await dataAdd({type,amount:Math.abs(v),note:'',ts:Date.now(),match:'',mdate:todayStr()});
   if(ok){closeSheet();render();toast(type==='deposit'?'Deposit saved':'Withdraw saved');}
 }
-async function delEntry(id){if(!confirm('Ye entry delete karun?'))return;await dataDel(id);render();toast('Deleted');}
+async function delEntry(id){if(!confirm('Ye entry delete karun?'))return;await dataDel(id);closeSheet();render();toast('Deleted');}
+let edType='win';
+function edTW(x){edType=x;const w=(x==='win'||x==='deposit');$('edWin').classList.toggle('on',w);$('edLoss').classList.toggle('on',!w);}
+function openEdit(id){
+  const e=entries.find(x=>String(x.id)===String(id));if(!e)return;
+  edType=e.type;
+  const isTrade=(e.type==='win'||e.type==='loss');
+  const dt=new Date(e.ts);dt.setMinutes(dt.getMinutes()-dt.getTimezoneOffset());const dtv=dt.toISOString().slice(0,16);
+  const esc=v=>(v||'').replace(/"/g,'&quot;');
+  let body;
+  if(isTrade){
+    body=`<div class="wl"><button class="win${e.type==='win'?' on':''}" id="edWin" onclick="edTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4v4h2M18 9h2v4h-2M8 4h8v5a4 4 0 01-8 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button><button class="loss${e.type==='loss'?' on':''}" id="edLoss" onclick="edTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round"/></svg>Lost</button></div>
+      <div class="field"><label>Amount (₹)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
+      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>
+      <div class="pair"><div class="field" style="margin:0"><label>Match name</label><input id="edMatch" type="text" value="${esc(e.match)}"></div><div class="field" style="margin:0"><label>Match date</label><input id="edMdate" type="date" value="${e.mdate||''}"></div></div>
+      <div class="field"><label>Note</label><input id="edNote" type="text" value="${esc(e.note)}"></div>`;
+  }else{
+    body=`<div class="wl"><button class="win${e.type==='deposit'?' on':''}" id="edWin" onclick="edTW('deposit')">Deposit</button><button class="loss${e.type==='withdraw'?' on':''}" id="edLoss" onclick="edTW('withdraw')">Withdraw</button></div>
+      <div class="field"><label>Amount (₹)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
+      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
+  }
+  $('sheet').innerHTML=`<h2>Edit entry</h2>${body}<div class="pair" style="margin:4px 0 0"><button class="btn b-ghost" style="color:var(--loss)" onclick="delEntry('${e.id}')">Delete</button><button class="btn b-acc" onclick="saveEdit('${e.id}')">Save</button></div>`;
+  openSheet();
+}
+async function saveEdit(id){
+  const e=entries.find(x=>String(x.id)===String(id));if(!e)return;
+  const amt=parseFloat($('edAmt').value);if(!amt||amt<=0){toast('Sahi amount daal');return;}
+  const ts=$('edWhen').value?new Date($('edWhen').value).getTime():e.ts;
+  const patch={type:edType,amount:Math.abs(amt),ts};
+  if(edType==='win'||edType==='loss'){patch.match=$('edMatch')?$('edMatch').value.trim():(e.match||'');patch.mdate=$('edMdate')?$('edMdate').value||'':(e.mdate||'');patch.note=$('edNote')?$('edNote').value.trim():'';}
+  else{patch.match='';patch.note='';}
+  const ok=await dataUpdate(id,patch);
+  if(ok){closeSheet();render();toast('Updated');}
+}
 function openSheet(){$('overlay').classList.add('on');document.body.style.overflow='hidden';}
 function closeSheet(){$('overlay').classList.remove('on');document.body.style.overflow='';}
 
