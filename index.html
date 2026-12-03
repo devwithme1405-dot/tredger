@@ -109,6 +109,27 @@
   .balbar .bl small{display:block;font-size:11px;font-weight:500;color:var(--faint);margin-top:1px}
   .balbar .bv{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
   .balbar .bv.r{color:var(--loss)}
+  .matchbar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:14px;box-shadow:var(--sh-sm);cursor:pointer}
+  .matchbar .mb-k{font-size:11px;font-weight:600;color:var(--faint)}
+  .matchbar .mb-n{font-size:16px;font-weight:800;margin-top:1px}
+  .matchbar .mb-change{font-size:13px;font-weight:700;color:var(--acc);flex:0 0 auto}
+  .matchrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px;box-shadow:var(--sh-sm);cursor:pointer}
+  .matchrow.act{border-color:var(--acc);background:var(--acc-soft2)}
+  .matchrow .mr-n{font-size:14px;font-weight:700}
+  .matchrow .mr-live{font-size:10px;font-weight:700;color:#fff;background:var(--acc);padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
+  .matchrow .mr-d{font-size:11px;color:var(--faint);margin-top:1px}
+  .matchrow .mr-net{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .matchrow .mr-net.g{color:var(--win)} .matchrow .mr-net.r{color:var(--loss)}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm);margin-bottom:12px;overflow:hidden}
+  .mcard .mc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .mcard .mc-n{font-size:15px;font-weight:800}
+  .mcard .mc-d{font-size:12px;color:var(--faint);margin-top:2px}
+  .mcard .mc-net{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .mcard .mc-net.g{color:var(--win)} .mcard .mc-net.r{color:var(--loss)}
+  .mpick{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid var(--line2);border-radius:12px;margin-bottom:8px;cursor:pointer}
+  .mpick .mpn{font-size:14px;font-weight:700} .mpick .mpd{font-size:12px;color:var(--faint);margin-top:1px}
+  .mpick .mpok{font-size:12px;font-weight:700;color:var(--acc);flex:0 0 auto}
+  .hr2{height:1px;background:var(--line);margin:16px 0}
   .statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
   .statcard .c{padding:15px 8px;text-align:center}
   .statcard .c + .c{border-left:1px solid var(--line)}
@@ -337,20 +358,26 @@
   </div>
   <div class="pagetitle">Today</div>
   <div class="pagesub" id="todayDate"></div>
+  <div class="matchbar" onclick="openMatchPicker()">
+    <div><div class="mb-k">Current match</div><div class="mb-n" id="tdMatchName">General</div></div>
+    <div class="mb-change">Change ›</div>
+  </div>
   <div class="hero">
     <svg class="wave" viewBox="0 0 440 70" preserveAspectRatio="none"><path d="M0 40 Q110 10 220 36 T440 30 V70 H0 Z" fill="var(--acc)" opacity="0.08"/><path d="M0 48 Q120 22 240 44 T440 40 V70 H0 Z" fill="var(--acc)" opacity="0.07"/></svg>
-    <div class="lbl">Today's P&amp;L</div>
+    <div class="lbl">Match P&amp;L</div>
     <div class="big n" id="tdNet">₹0</div>
-    <div class="sub">Won − lost, just for today</div>
+    <div class="sub" id="tdSub">Is match ka won − lost</div>
   </div>
-  <div class="trio">
-    <div class="mini"><div class="chipic y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div><div class="v" id="tdDep">₹0</div><div class="k">Deposit</div></div>
-    <div class="mini"><div class="chipic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14" stroke-linecap="round"/></svg></div><div class="v" id="tdWd">₹0</div><div class="k">Withdraw</div></div>
-    <div class="mini"><div class="chipic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div class="v" id="tdTrades">0</div><div class="k">Trades</div></div>
+  <div class="statcard">
+    <div class="c"><div class="k">Won</div><div class="v g" id="tdWon">0</div></div>
+    <div class="c"><div class="k">Lost</div><div class="v r" id="tdLost">0</div></div>
+    <div class="c"><div class="k">Win Rate</div><div class="v" id="tdRate">0%</div></div>
   </div>
   <div class="balbar"><div class="bl">Balance left<small>Abhi account mein bacha</small></div><div class="bv" id="tdBal">₹0</div></div>
   <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add Trade</button>
-  <div class="sectionh"><div class="t">Today's activity</div></div>
+  <div class="sectionh"><div class="t">Today's matches</div></div>
+  <div id="todayMatches"></div>
+  <div class="sectionh"><div class="t">Match activity</div></div>
   <div id="todayList"></div>
 </section>
 
@@ -402,7 +429,11 @@
 <!-- ADD TRADE -->
 <section class="scr" id="s-addtrade">
   <div class="hdr c"><div class="back" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Add Trade</h1><div style="width:38px"></div></div>
-  <div class="wl" style="margin-top:8px">
+  <div class="matchbar" onclick="openMatchPicker()" style="margin-top:10px">
+    <div><div class="mb-k">Match</div><div class="mb-n" id="atMatchName">General</div></div>
+    <div class="mb-change">Change ›</div>
+  </div>
+  <div class="wl">
     <button class="win on" id="twWin" onclick="setTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4v4h2M18 9h2v4h-2M8 4h8v5a4 4 0 01-8 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button>
     <button class="loss" id="twLoss" onclick="setTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round"/></svg>Lost</button>
   </div>
@@ -416,6 +447,10 @@
 <!-- HISTORY -->
 <section class="scr" id="s-history">
   <div class="hdr"><h1>History</h1><div class="ico" onclick="exportCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="seg" style="margin-bottom:12px">
+    <button id="hvMatch" class="on" onclick="setHView('match')">By Match</button>
+    <button id="hvAll" onclick="setHView('all')">All</button>
+  </div>
   <div class="filterbar" id="filterBar">
     <button class="on" data-f="all" onclick="setFilter('all')">All</button>
     <button data-f="win" onclick="setFilter('win')">Profit</button>
@@ -515,6 +550,26 @@ const $=id=>document.getElementById(id);
 const DEF={base:500,red:300};
 let entries=[], cfg={...DEF}, profile={name:'Sachin',email:'local account'};
 let tw='win', filter='all', sort='new', backTo='today', sb=null, user=null, authM='login';
+let activeMatch=null, hview='match';
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dispDate(s){if(!s)return'';const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
+function mName(e){return e.match||'(no match)';}
+function mMdate(e){return e.mdate||'';}
+function loadActive(){try{activeMatch=JSON.parse(localStorage.getItem('gr_active')||'null');}catch(e){activeMatch=null;}if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};}
+function saveActive(){try{localStorage.setItem('gr_active',JSON.stringify(activeMatch));}catch(e){}}
+function matchList(){const seen={},arr=[];for(let i=entries.length-1;i>=0;i--){const e=entries[i];if(e.type!=='win'&&e.type!=='loss')continue;const k=mName(e)+'|'+mMdate(e);if(seen[k])continue;seen[k]=1;arr.push({name:mName(e),mdate:mMdate(e)});}return arr;}
+function matchEntries(name,mdate){return entries.filter(e=>(e.type==='win'||e.type==='loss')&&mName(e)===name&&mMdate(e)===mdate);}
+function matchNet(list){return list.reduce((a,e)=>a+(e.type==='win'?e.amount:-e.amount),0);}
+function pickMatch(enc,mdate){activeMatch={name:decodeURIComponent(enc),mdate};saveActive();closeSheet();render();updateAtMatch();toast('Match: '+activeMatch.name);}
+function updateAtMatch(){const n=activeMatch?activeMatch.name:'General';if($('atMatchName'))$('atMatchName').textContent=n;if($('tdMatchName'))$('tdMatchName').textContent=n;}
+function openMatchPicker(){
+  const ms=matchList();
+  const items=ms.map(m=>{const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="mpick" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mpn">${m.name.replace(/</g,'&lt;')}</div><div class="mpd">${dispDate(m.mdate)||'—'}</div></div>${act?'<span class="mpok">✓ active</span>':''}</div>`;}).join('');
+  $('sheet').innerHTML=`<h2>Choose Match</h2>${items||'<div class="empty" style="padding:18px">Abhi koi match nahi</div>'}<div class="hr2"></div><div class="field"><label>New match name</label><input id="nmName" type="text" placeholder="e.g. IND vs AUS" autocapitalize="words"></div><div class="field"><label>Match date</label><input id="nmDate" type="date"></div><button class="btn b-acc" onclick="createMatch()">+ Create &amp; select</button>`;
+  openSheet();setTimeout(()=>{const d=$('nmDate');if(d)d.value=(activeMatch&&activeMatch.mdate)||todayStr();$('nmName').focus();},60);
+}
+function createMatch(){const n=$('nmName').value.trim();if(!n){toast('Match ka naam daal');return;}const d=$('nmDate').value||todayStr();activeMatch={name:n,mdate:d};saveActive();closeSheet();render();updateAtMatch();toast('Match "'+n+'" ready');}
+function setHView(v){hview=v;$('hvMatch').classList.toggle('on',v==='match');$('hvAll').classList.toggle('on',v==='all');$('filterBar').style.display=v==='all'?'flex':'none';document.querySelector('.sortrow').style.display=v==='all'?'flex':'none';renderHistory();}
 
 /* ---------- theme ---------- */
 function setTheme(t){localStorage.setItem('gr_theme',t);applyTheme();}
@@ -535,7 +590,7 @@ async function dataLoad(){
     let data,error;
     try{({data,error}=await sb.from('entries').select('*').order('created_at',{ascending:true}));}catch(e){error=e;}
     if(error){try{entries=JSON.parse(localStorage.getItem('gr_cache')||'[]');}catch(e){entries=[];}setTimeout(()=>toast('Offline — saved data dikha raha'),800);return;}
-    entries=(data||[]).map(r=>({id:r.id,type:r.type,amount:+r.amount,note:r.note||'',ts:new Date(r.created_at).getTime()}));
+    entries=(data||[]).map(r=>({id:r.id,type:r.type,amount:+r.amount,note:r.note||'',ts:new Date(r.created_at).getTime(),match:r.match||'',mdate:r.mdate||''}));
     localStorage.setItem('gr_cache',JSON.stringify(entries));
   }else{
     try{entries=JSON.parse(localStorage.getItem(CLOUD?'gr_cache':'gr_local')||'[]');}catch(e){entries=[];}
@@ -543,7 +598,7 @@ async function dataLoad(){
 }
 async function dataAdd(e){
   if(CLOUD && user){
-    const {data,error}=await sb.from('entries').insert({type:e.type,amount:e.amount,note:e.note,created_at:new Date(e.ts).toISOString()}).select().single();
+    const {data,error}=await sb.from('entries').insert({type:e.type,amount:e.amount,note:e.note,created_at:new Date(e.ts).toISOString(),match:e.match||'',mdate:e.mdate||null}).select().single();
     if(error){toast('Save error: '+error.message);return false;}
     e.id=data.id;entries.push(e);entries.sort((a,b)=>a.ts-b.ts);localStorage.setItem('gr_cache',JSON.stringify(entries));
   }else{
@@ -591,14 +646,19 @@ function row(e,withDel){const t=e.type;
 
 function render(){
   const all=totals();
-  // today
-  const tl=entries.filter(e=>e.ts>=startOfToday());
-  const tt=totals(tl);
+  // today (match-wise)
+  if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};
   $('todayDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-  const tn=$('tdNet');tn.textContent=F(tt.net);tn.className='big '+(tt.net>0?'g':tt.net<0?'r':'n');
-  $('tdDep').textContent=F(tt.dep);$('tdWd').textContent=F(tt.wd);$('tdTrades').textContent=trades(tl).length;
+  updateAtMatch();
+  const am=activeMatch, amT=matchEntries(am.name,am.mdate);
+  const amNet=matchNet(amT), amW=amT.filter(e=>e.type==='win').length, amL=amT.length-amW;
+  const tn=$('tdNet');tn.textContent=F(amNet);tn.className='big '+(amNet>0?'g':amNet<0?'r':'n');
+  $('tdSub').textContent=am.name+' · '+(dispDate(am.mdate)||'today');
+  $('tdWon').textContent=amW;$('tdLost').textContent=amL;$('tdRate').textContent=(amT.length?Math.round(amW/amT.length*100):0)+'%';
   const bb=$('tdBal');bb.textContent=F(all.bal);bb.className='bv'+(all.bal<0?' r':'');
-  $('todayList').innerHTML=tl.length?('<div class="led">'+[...tl].reverse().map(e=>row(e,true)).join('')+'</div>'):'<div class="empty">Aaj abhi kuch nahi.<br>Deposit ya trade add kar.</div>';
+  const tstr=todayStr(), tms=matchList().filter(m=>m.mdate===tstr);
+  $('todayMatches').innerHTML=tms.length?tms.map(m=>{const me=matchEntries(m.name,m.mdate),net=matchNet(me),act=am.name===m.name&&am.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">live</span>':''}</div><div class="mr-d">${me.length} trades</div></div><div class="mr-net ${net<0?'r':'g'}">${F(net)}</div></div>`;}).join(''):'<div class="empty" style="padding:16px">Aaj koi match nahi. Upar "Change" se naya match bana.</div>';
+  $('todayList').innerHTML=amT.length?('<div class="led">'+[...amT].reverse().map(e=>row(e,true)).join('')+'</div>'):'<div class="empty">Is match mein abhi koi trade nahi.</div>';
 
   // dashboard
   const dn=$('dashNet');dn.textContent=F(all.net);dn.className='big '+(all.net>0?'g':all.net<0?'r':'n');
@@ -629,6 +689,14 @@ function renderHistory(){
   const net=w.reduce((a,e)=>a+e.amount,0)-l.reduce((a,e)=>a+e.amount,0);
   $('hiRate').textContent=(st.length?Math.round(w.length/st.length*100):0)+'%';
   $('hiNet').textContent=F(net);$('hiNetCard').className='plc '+(net<0?'r':'g');
+  if(hview==='match'){
+    const ms=matchList();
+    if(!ms.length){$('historyList').innerHTML='<div class="empty">Abhi koi match nahi</div>';return;}
+    let h='';
+    for(const m of ms){const me=matchEntries(m.name,m.mdate),nw=me.filter(e=>e.type==='win').length,nl=me.length-nw,mnet=matchNet(me);
+      h+=`<div class="mcard"><div class="mc-head"><div><div class="mc-n">${m.name.replace(/</g,'&lt;')}</div><div class="mc-d">${dispDate(m.mdate)||'—'} · ${nw}W ${nl}L</div></div><div class="mc-net ${mnet<0?'r':'g'}">${F(mnet)}</div></div><div class="led">${[...me].reverse().map(e=>row(e,true)).join('')}</div></div>`;}
+    $('historyList').innerHTML=h;return;
+  }
   let list=entries.filter(e=>filter==='all'?1:e.type===filter);
   if(sort==='hi')list=[...list].sort((a,b)=>b.amount-a.amount);
   else if(sort==='lo')list=[...list].sort((a,b)=>a.amount-b.amount);
@@ -648,11 +716,12 @@ function renderHistory(){
 function go(v){
   if(v==='addtrade'){backTo=document.querySelector('.scr.on')?document.querySelector('.scr.on').id.slice(2):'today';if(backTo==='addtrade')backTo='today';
     tw='win';$('twWin').classList.add('on');$('twLoss').classList.remove('on');$('tAmt').value='';$('tNote').value='';
-    const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('tWhen').value=d.toISOString().slice(0,16);updHint();}
+    const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('tWhen').value=d.toISOString().slice(0,16);updHint();updateAtMatch();}
   document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s-'+v).classList.add('on');
   const nav={today:'today',dash:'dash',history:'history',settings:'settings',updates:'settings',addtrade:backTo};
   document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));const nid='n-'+(nav[v]||'today');if($(nid))$(nid).classList.add('on');
   if(v==='updates')renderChangelog();
+  if(v==='history')setHView(hview);
   window.scrollTo(0,0);render();
 }
 function back(){go(backTo);}
@@ -666,7 +735,8 @@ async function saveTrade(){
   const v=parseFloat($('tAmt').value);if(!v||v<=0){$('tAmt').focus();return;}
   const ts=$('tWhen').value?new Date($('tWhen').value).getTime():Date.now();
   const btn=$('saveTradeBtn');btn.innerHTML='<span class="spinner"></span>';
-  const ok=await dataAdd({type:tw,amount:Math.abs(v),note:$('tNote').value.trim(),ts});
+  if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};
+  const ok=await dataAdd({type:tw,amount:Math.abs(v),note:$('tNote').value.trim(),ts,match:activeMatch.name,mdate:activeMatch.mdate});
   btn.innerHTML='Save Trade';
   if(ok){go(backTo);toast(tw==='win'?'Trade won saved':'Trade lost saved');}
 }
@@ -679,7 +749,7 @@ function openMoney(type){
 async function saveMoney(type){
   const v=parseFloat($('mAmt').value);if(!v||v<=0){$('mAmt').focus();return;}
   $('mBtn').innerHTML='<span class="spinner"></span>';
-  const ok=await dataAdd({type,amount:Math.abs(v),note:'',ts:Date.now()});
+  const ok=await dataAdd({type,amount:Math.abs(v),note:'',ts:Date.now(),match:'',mdate:todayStr()});
   if(ok){closeSheet();render();toast(type==='deposit'?'Deposit saved':'Withdraw saved');}
 }
 async function delEntry(id){if(!confirm('Ye entry delete karun?'))return;await dataDel(id);render();toast('Deleted');}
@@ -690,8 +760,8 @@ function editCfg(key,label){const v=prompt(label+' (₹)',cfg[key]);if(v===null)
 async function resetAll(){if(!confirm('Sari history mita doon? Ye wapas nahi aayegi.'))return;await dataClear();render();toast('Reset done');}
 function exportCSV(){
   if(!entries.length){toast('Kuch data nahi');return;}
-  const sorted=[...entries].sort((a,b)=>a.ts-b.ts);let r=0;const rows=[['Date','Type','Amount','RunningNet','Note']];
-  for(const e of sorted){if(e.type==='win')r+=e.amount;else if(e.type==='loss')r-=e.amount;rows.push([timeStr(e.ts),e.type,e.amount,r,(e.note||'').replace(/,/g,' ')]);}
+  const sorted=[...entries].sort((a,b)=>a.ts-b.ts);let r=0;const rows=[['Date','Type','Amount','RunningNet','Match','MatchDate','Note']];
+  for(const e of sorted){if(e.type==='win')r+=e.amount;else if(e.type==='loss')r-=e.amount;rows.push([timeStr(e.ts),e.type,e.amount,r,(e.match||'').replace(/,/g,' '),e.mdate||'',(e.note||'').replace(/,/g,' ')]);}
   const csv=rows.map(x=>x.join(',')).join('\n');
   (async()=>{try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:'guardrail-history.csv',data:csv});toast('Exported');return;}}catch(e){}
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='guardrail-history.csv';a.click();toast('Exported');})();
@@ -800,7 +870,7 @@ const splashStart=Date.now();
 function hideSplash(){const wait=Math.max(0,1050-(Date.now()-splashStart));setTimeout(()=>{const s=$('splash');if(!s)return;s.classList.add('gone');setTimeout(()=>s.remove(),500);},wait);}
 
 async function boot(){
-  applyTheme();loadPrefs();
+  applyTheme();loadPrefs();loadActive();
   const isRecovery=/type=recovery/.test(location.hash+location.search);
   try{
     if(CLOUD){
