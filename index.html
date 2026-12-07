@@ -249,6 +249,12 @@
 
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card)}
   .pad{padding:18px}
+  .recov-k{font-size:12px;font-weight:700;color:var(--muted)}
+  .recov-big{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .recov-big.up{color:var(--up-ink)} .recov-big.down{color:var(--down-ink)}
+  .recov-sub{font-size:12px;color:var(--faint);font-weight:500;margin-top:6px;line-height:1.5}
+  .recbar{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;margin-top:14px}
+  .recbar-fill{height:100%;border-radius:999px;background:var(--up);width:0;transition:width .45s cubic-bezier(.2,.8,.2,1)}
 
   /* ---------- add trade ---------- */
   .wl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
@@ -441,6 +447,12 @@
     <div class="ct"><span class="ctl">Net over trades</span><b id="dTrend" class="tnum">₹0</b></div>
     <div id="dashChart"></div>
   </div>
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="recov-k">Loss recovery</div>
+    <div class="recov-big flat" id="rcBig">₹0</div>
+    <div class="recov-sub" id="rcSub">Add trades to track how you climb back.</div>
+    <div class="recbar"><div class="recbar-fill" id="rcBar"></div></div>
+  </div>
   <div class="split2">
     <div class="splitc g"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Total profit</div><div class="v tnum" id="dProfit">₹0</div></div>
     <div class="splitc r"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Total loss</div><div class="v tnum" id="dLost">₹0</div></div>
@@ -452,8 +464,13 @@
   </div>
   <div class="trio">
     <div class="mini"><div class="v tnum" style="color:var(--down-ink)" id="dBig">₹0</div><div class="k">Biggest loss</div></div>
-    <div class="mini"><div class="v" id="dStreak">0</div><div class="k">Best streak</div></div>
+    <div class="mini"><div class="v" id="dStreak">0</div><div class="k" id="dStreakK">Best streak</div></div>
     <div class="mini"><div class="v tnum" id="dAvg">₹0</div><div class="k">Avg trade</div></div>
+  </div>
+  <div class="trio">
+    <div class="mini"><div class="v tnum" id="dWeek">₹0</div><div class="k">This week</div></div>
+    <div class="mini"><div class="v tnum" id="dMonth">₹0</div><div class="k">This month</div></div>
+    <div class="mini"><div class="v tnum" id="dRoi">0%</div><div class="k">ROI</div></div>
   </div>
   <div class="sectionh"><div class="t">Recent</div><div class="v" onclick="go('history')">All trades <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   <div id="recentList"></div>
@@ -560,7 +577,7 @@
   <a id="n-today" class="on" onclick="go('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg>Today</a>
   <a id="n-dash" onclick="go('dash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="3" y="17" width="8" height="4" rx="1.5"/></svg>Dashboard</a>
   <a id="n-history" onclick="go('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round"/></svg>History</a>
-  <a id="n-settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.6 1.6 0 00.3 1.8 2 2 0 11-2.8 2.8 1.6 1.6 0 00-2.7.7 2 2 0 01-3.8 0 1.6 1.6 0 00-2.7-.7 2 2 0 11-2.8-2.8 1.6 1.6 0 00-1-2.7 2 2 0 010-3.8 1.6 1.6 0 001-2.7 2 2 0 112.8-2.8 1.6 1.6 0 002.7-.7 2 2 0 013.8 0 1.6 1.6 0 002.7.7 2 2 0 112.8 2.8 1.6 1.6 0 001 2.7 2 2 0 010 3.8 1.6 1.6 0 00-1 2.7z" stroke-linecap="round" stroke-linejoin="round"/></svg>Settings</a>
+  <a id="n-settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.32 3.3a1 1 0 011.36 0l1 .93a1 1 0 00.86.25l1.33-.26a1 1 0 011.17.75l.33 1.32a1 1 0 00.53.64l1.22.6a1 1 0 01.56 1.24l-.42 1.3a1 1 0 000 .86l.42 1.3a1 1 0 01-.56 1.24l-1.22.6a1 1 0 00-.53.64l-.33 1.32a1 1 0 01-1.17.75l-1.33-.26a1 1 0 00-.86.25l-1 .93a1 1 0 01-1.36 0l-1-.93a1 1 0 00-.86-.25l-1.33.26a1 1 0 01-1.17-.75l-.33-1.32a1 1 0 00-.53-.64l-1.22-.6a1 1 0 01-.56-1.24l.42-1.3a1 1 0 000-.86l-.42-1.3a1 1 0 01.56-1.24l1.22-.6a1 1 0 00.53-.64l.33-1.32a1 1 0 011.17-.75l1.33.26a1 1 0 00.86-.25z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
 </nav>
 </div>
 
@@ -731,6 +748,17 @@ const trades=list=>(list||entries).filter(e=>e.type==='win'||e.type==='loss');
 const lastTrade=()=>{for(let i=entries.length-1;i>=0;i--){if(entries[i].type==='win'||entries[i].type==='loss')return entries[i];}return null;};
 function suggestStake(){const l=lastTrade(),t=totals();let s=(l&&l.type==='loss')?cfg.red:cfg.base;if(t.bal>0)s=Math.min(s,t.bal);return s;}
 function netSeries(list){const s=[];let r=0;for(const e of list){if(e.type==='win'){r+=e.amount;s.push(r);}else if(e.type==='loss'){r-=e.amount;s.push(r);}}return s;}
+function tradeNetSince(cut){return trades().filter(e=>e.ts>=cut).reduce((a,e)=>a+(e.type==='win'?e.amount:-e.amount),0);}
+function calWeekNet(){const d=new Date();const off=(d.getDay()+6)%7;d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return tradeNetSince(d.getTime());}
+function calMonthNet(){const d=new Date();return tradeNetSince(new Date(d.getFullYear(),d.getMonth(),1).getTime());}
+function recovery(ser){
+  if(!ser.length)return null;
+  const s=[0,...ser];const peak=Math.max(...s);const cur=s[s.length-1];
+  const pi=s.indexOf(peak);const trough=Math.min(...s.slice(pi));
+  const ddown=Math.max(0,peak-cur);const span=peak-trough;
+  const pct=span>0?Math.max(0,Math.min(100,Math.round((cur-trough)/span*100))):100;
+  return {peak,cur,trough,ddown,pct};
+}
 
 function chart(el,series){
   const w=320,h=148,pad=12,bottom=16;
@@ -798,10 +826,27 @@ function render(){
   const profit=w.reduce((a,e)=>a+e.amount,0),lost=l.reduce((a,e)=>a+e.amount,0);
   $('dProfit').textContent=F(profit);$('dLost').textContent=F(lost);
   $('dBig').textContent=F(l.length?Math.max(...l.map(e=>e.amount)):0);
-  let best=0,cur=0;for(const e of st){if(e.type==='win'){cur++;best=Math.max(best,cur);}else cur=0;}
-  $('dStreak').textContent=best;$('dAvg').textContent=F(st.length?Math.round((profit-lost)/st.length):0);
+  let best=0,run=0;for(const e of st){if(e.type==='win'){run++;best=Math.max(best,run);}else run=0;}
+  let cs=0,ct=null;for(let i=st.length-1;i>=0;i--){if(ct===null)ct=st[i].type;if(st[i].type===ct)cs++;else break;}
+  const sk=$('dStreak');sk.textContent=st.length?((ct==='win'?'W':'L')+cs):'0';sk.style.color=st.length?(ct==='win'?'var(--up-ink)':'var(--down-ink)'):'';
+  $('dStreakK').textContent='Streak · best '+best;
+  $('dAvg').textContent=F(st.length?Math.round((profit-lost)/st.length):0);
   $('dTrend').textContent=F(all.net);$('dTrend').style.color=all.net<0?'var(--down-ink)':'var(--up-ink)';
-  chart($('dashChart'),netSeries(st));
+  const ser=netSeries(st);chart($('dashChart'),ser);
+  // period P&L + ROI
+  const wk=calWeekNet(),mo=calMonthNet();
+  const setNum=(id,v)=>{const el=$(id);el.textContent=F(v);el.style.color=v>0?'var(--up-ink)':v<0?'var(--down-ink)':'';};
+  setNum('dWeek',wk);setNum('dMonth',mo);
+  const roi=all.dep>0?Math.round(all.real/all.dep*100):0;const re=$('dRoi');re.textContent=(roi>0?'+':'')+roi+'%';re.style.color=roi>0?'var(--up-ink)':roi<0?'var(--down-ink)':'';
+  // loss recovery
+  const rc=recovery(ser),rb=$('rcBig');
+  if(!rc){rb.textContent='₹0';rb.className='recov-big flat';$('rcSub').textContent='Add trades to track how you climb back.';$('rcBar').style.width='0%';}
+  else{
+    if(rc.ddown<=0){rb.textContent='At your peak';rb.className='recov-big up';$('rcBar').style.width='100%';
+      $('rcSub').textContent='No drawdown right now. Peak '+F(rc.peak)+'.'+(all.real<0?' '+F(-all.real)+' to break even overall.':'');}
+    else{rb.textContent=F(rc.ddown)+' to recover';rb.className='recov-big down';$('rcBar').style.width=rc.pct+'%';
+      $('rcSub').textContent='Below your peak of '+F(rc.peak)+' · now '+F(rc.cur)+' · '+rc.pct+'% back'+(all.real<0?' · '+F(-all.real)+' to break even':'');}
+  }
   $('recentList').innerHTML=st.length?('<div class="led">'+st.slice(-4).reverse().map(e=>row(e)).join('')+'</div>'):'<div class="empty">No trades yet. Add your first from Today.</div>';
 
   renderHistory();
