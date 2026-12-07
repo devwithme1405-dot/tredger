@@ -110,7 +110,7 @@
   .hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 20px;margin-bottom:14px;box-shadow:var(--sh-hero);overflow:hidden}
   .hero .hlbl{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
   .hero .hlbl .q{width:15px;height:15px;color:var(--faint);cursor:pointer}
-  .hero .big{font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:10px;display:flex;align-items:baseline;gap:2px}
+  .hero .big{font-size:clamp(30px,10.5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:10px;display:flex;align-items:baseline;gap:2px;max-width:100%;overflow-wrap:anywhere}
   .hero .big.up{color:var(--up-ink)} .hero .big.down{color:var(--down-ink)} .hero .big.flat{color:var(--ink)}
   .hero .hsub{font-size:12.5px;color:var(--faint);margin-top:10px;font-weight:500}
   .hero .spark{position:absolute;right:16px;top:18px;width:96px;height:40px;opacity:.9}
@@ -466,11 +466,6 @@
   <div class="chartbox">
     <div class="ct"><span class="ctl">Net over trades</span><b id="dTrend" class="tnum">₹0</b></div>
     <div id="dashChart"></div>
-  </div>
-  <div class="card pad" style="margin-bottom:14px">
-    <div class="heathead"><div class="recov-k">Daily P&amp;L</div><div class="heatnav"><button id="heatPrev" onclick="heatShift(-1)">‹</button><span id="heatLabel"></span><button id="heatNext" onclick="heatShift(1)">›</button></div></div>
-    <div class="heatgrid" id="heatGrid"></div>
-    <div class="heatleg"><span>Loss</span><i class="lg dn"></i><i class="lg n"></i><i class="lg up"></i><span>Win</span></div>
   </div>
   <div class="card pad" style="margin-bottom:14px">
     <div class="recov-k" style="margin-bottom:12px">Monthly P&amp;L</div>
@@ -859,7 +854,7 @@ function render(){
   if(st.length){rv.textContent=(all.net>=0?'You’re '+F(all.net)+' in profit':'You’re down '+F(-all.net))+' over '+st.length+' trade'+(st.length===1?'':'s')+'.';rv.className='reality-net '+(all.net>0?'up':all.net<0?'down':'flat');}
   else{rv.textContent='No trades logged yet.';rv.className='reality-net flat';}
   $('rlMeta').textContent=st.length?('Won '+F(profit)+' · lost '+F(lost)+' · '+Math.round(w.length/st.length*100)+'% win'+(first?' · since '+dispDate(tsDay(first))+', '+new Date(first).getFullYear():'')):'Add your first trade to see this.';
-  renderHeatmap();renderMonthly();
+  renderMonthly();
   $('recentList').innerHTML=st.length?('<div class="led">'+st.slice(-4).reverse().map(e=>row(e)).join('')+'</div>'):'<div class="empty">No trades yet. Add your first from Today.</div>';
 
   renderHistory();
