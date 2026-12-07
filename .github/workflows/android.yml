@@ -42,16 +42,19 @@ jobs:
           echo "Bubblewrap config:" && cat "$HOME/.bubblewrap/config.json"
 
       - name: Decode signing keystore
-        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > tredger.keystore
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > tredger.keystore
 
       - name: Bump version code to build number
-        run: sed -i 's/"appVersionCode": *[0-9]*/"appVersionCode": ${{ github.run_number }}/' twa-manifest.json
+        run: |
+          sed -i 's/"appVersionCode": *[0-9]*/"appVersionCode": ${{ github.run_number }}/' twa-manifest.json
 
       - name: Build APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: bubblewrap build --skipPwaValidation
+        run: |
+          bubblewrap build --skipPwaValidation
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
