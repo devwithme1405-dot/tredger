@@ -26,19 +26,27 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Accept Android SDK licenses
+      - name: Set up Android SDK (layout Bubblewrap 1.28 expects)
         run: |
-          yes | sdkmanager --licenses || true
+          set -eux
+          SDK="$HOME/android-sdk"
+          mkdir -p "$SDK/cmdline-tools"
+          curl -fsSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q /tmp/cmdtools.zip -d "$SDK/cmdline-tools"
+          mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+          ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SM" --sdk_root="$SDK" --licenses || true
+          "$SM" --sdk_root="$SDK" "platform-tools" "build-tools;36.1.0" "platforms;android-36" "platforms;android-35" "platforms;android-34"
+          echo "TREDGER_SDK=$SDK" >> "$GITHUB_ENV"
 
       - name: Install Bubblewrap CLI
         run: npm install -g @bubblewrap/cli
 
-      - name: Point Bubblewrap at the preinstalled JDK + SDK
+      - name: Point Bubblewrap at the JDK + SDK
         run: |
-          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          echo "Using JDK=$JAVA_HOME  SDK=$SDK"
           mkdir -p "$HOME/.bubblewrap"
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > "$HOME/.bubblewrap/config.json"
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$TREDGER_SDK" > "$HOME/.bubblewrap/config.json"
           cat "$HOME/.bubblewrap/config.json"
 
       - name: Decode signing keystore
