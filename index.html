@@ -71,7 +71,7 @@
     font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;transition:background .3s,color .3s}
   .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
   :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
-  .app{max-width:460px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom));position:relative}
+  .app{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom));position:relative}
   .scr{padding:0 20px 24px;display:none}
   .scr.on{display:block;animation:fade .22s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -255,6 +255,26 @@
   .recov-sub{font-size:12px;color:var(--faint);font-weight:500;margin-top:6px;line-height:1.5}
   .recbar{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;margin-top:14px}
   .recbar-fill{height:100%;border-radius:999px;background:var(--up);width:0;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .reality-net{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.3}
+  .reality-net.up{color:var(--up-ink)} .reality-net.down{color:var(--down-ink)} .reality-net.flat{color:var(--ink)}
+  .heathead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .heatnav{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;color:var(--ink)}
+  .heatnav button{border:1px solid var(--line2);background:var(--surface);color:var(--ink);width:28px;height:28px;border-radius:8px;font-size:16px;cursor:pointer;line-height:1;padding:0}
+  .heatnav button:disabled{opacity:.3;cursor:default}
+  .heatgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .hwd{font-size:10px;font-weight:700;color:var(--faint);text-align:center;padding-bottom:2px}
+  .hcell{aspect-ratio:1;border-radius:7px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer}
+  .hcell.empty{background:none;border:none;cursor:default} .hcell.fut{opacity:.35;cursor:default}
+  .heatleg{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:13px;font-size:10.5px;color:var(--faint);font-weight:700}
+  .heatleg .lg{width:15px;height:15px;border-radius:4px;border:1px solid var(--line)}
+  .heatleg .lg.dn{background:var(--down)} .heatleg .lg.n{background:var(--surface2)} .heatleg .lg.up{background:var(--up)}
+  .mrow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .mrow:last-child{margin-bottom:0}
+  .mrow-l{font-size:12.5px;font-weight:700;color:var(--muted);width:54px;flex:0 0 auto}
+  .mrow-bar{flex:1;height:8px;background:var(--sunken);border-radius:999px;overflow:hidden}
+  .mrow-fill{height:100%;border-radius:999px} .mrow-fill.up{background:var(--up)} .mrow-fill.down{background:var(--down)}
+  .mrow-v{font-size:12.5px;font-weight:800;width:74px;text-align:right;flex:0 0 auto;letter-spacing:-.02em}
+  .mrow-v.up{color:var(--up-ink)} .mrow-v.down{color:var(--down-ink)}
 
   /* ---------- add trade ---------- */
   .wl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
@@ -282,7 +302,7 @@
   .sheetmsg b{color:var(--ink)}
 
   /* ---------- auth ---------- */
-  .auth{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 24px calc(28px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+  .auth{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 24px calc(28px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
   .authchart{position:absolute;bottom:0;left:0;width:100%;height:160px;z-index:1;pointer-events:none;opacity:.5}
   .authinner{position:relative;z-index:2;width:100%}
   .brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
@@ -397,8 +417,8 @@
   <div class="hdr">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>Overview</h1>
-    <button class="mchip" onclick="openMoney('deposit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit</button>
-    <button class="mchip" onclick="openMoney('withdraw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10m0 0l-4 4m4-4l4 4M5 4h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Withdraw</button>
+    <button class="ico" onclick="openMoney('deposit')" title="Add deposit" aria-label="Add deposit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ico" onclick="openMoney('withdraw')" title="Withdraw" aria-label="Withdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10m0 0l-4 4m4-4l4 4M5 4h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="daysel">
     <button class="dnav" onclick="shiftDay(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -434,24 +454,27 @@
     <div class="av" id="dashAv" onclick="go('settings')">SK</div>
   </div>
   <div class="hero">
-    <div class="hlbl">Net position<svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" onclick="explainNet()"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div>
+    <div class="hlbl">Net profit<svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" onclick="explainNet()"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div>
     <div class="big flat" id="dashNet">₹0</div>
-    <div class="hsub">What you've taken out plus what's left, minus what you put in.</div>
+    <div class="hsub">Everything you've won, minus everything you've lost.</div>
   </div>
-  <div class="trio">
-    <div class="mini"><div class="v" id="dDep">₹0</div><div class="k">Deposited</div></div>
-    <div class="mini"><div class="v" id="dWd">₹0</div><div class="k">Withdrawn</div></div>
-    <div class="mini"><div class="v" id="dBal">₹0</div><div class="k">Playable</div></div>
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="recov-k">Lifetime</div>
+    <div class="reality-net flat" id="rlVerdict">No trades logged yet.</div>
+    <div class="recov-sub" id="rlMeta">Add your first trade to see this.</div>
   </div>
   <div class="chartbox">
     <div class="ct"><span class="ctl">Net over trades</span><b id="dTrend" class="tnum">₹0</b></div>
     <div id="dashChart"></div>
   </div>
   <div class="card pad" style="margin-bottom:14px">
-    <div class="recov-k">Loss recovery</div>
-    <div class="recov-big flat" id="rcBig">₹0</div>
-    <div class="recov-sub" id="rcSub">Add trades to track how you climb back.</div>
-    <div class="recbar"><div class="recbar-fill" id="rcBar"></div></div>
+    <div class="heathead"><div class="recov-k">Daily P&amp;L</div><div class="heatnav"><button id="heatPrev" onclick="heatShift(-1)">‹</button><span id="heatLabel"></span><button id="heatNext" onclick="heatShift(1)">›</button></div></div>
+    <div class="heatgrid" id="heatGrid"></div>
+    <div class="heatleg"><span>Loss</span><i class="lg dn"></i><i class="lg n"></i><i class="lg up"></i><span>Win</span></div>
+  </div>
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="recov-k" style="margin-bottom:12px">Monthly P&amp;L</div>
+    <div id="monthList"></div>
   </div>
   <div class="split2">
     <div class="splitc g"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Total profit</div><div class="v tnum" id="dProfit">₹0</div></div>
@@ -466,11 +489,6 @@
     <div class="mini"><div class="v tnum" style="color:var(--down-ink)" id="dBig">₹0</div><div class="k">Biggest loss</div></div>
     <div class="mini"><div class="v" id="dStreak">0</div><div class="k" id="dStreakK">Best streak</div></div>
     <div class="mini"><div class="v tnum" id="dAvg">₹0</div><div class="k">Avg trade</div></div>
-  </div>
-  <div class="trio">
-    <div class="mini"><div class="v tnum" id="dWeek">₹0</div><div class="k">This week</div></div>
-    <div class="mini"><div class="v tnum" id="dMonth">₹0</div><div class="k">This month</div></div>
-    <div class="mini"><div class="v tnum" id="dRoi">0%</div><div class="k">ROI</div></div>
   </div>
   <div class="sectionh"><div class="t">Recent</div><div class="v" onclick="go('history')">All trades <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   <div id="recentList"></div>
@@ -547,6 +565,8 @@
     <div class="gt">Data</div>
     <div class="list">
       <div class="set" onclick="exportCSV()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M8 13h8M8 17h5"/><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">Export history</div><div class="d">Download a CSV of everything</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="exportBackup()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n">Back up data</div><div class="d">Save a full JSON backup</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="pickImport()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 3h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n">Import / restore</div><div class="d">Load entries from a backup file</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
       <div class="set" onclick="resetAll()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a2 2 0 002 2h8a2 2 0 002-2l1-13M9 7V4h6v3"/></svg></div><div class="sl"><div class="n" style="color:var(--down-ink)">Reset everything</div><div class="d">Delete all entries permanently</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
       <div class="set hide" id="changePwRow" onclick="openChangePw()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></div><div class="sl"><div class="n">Change password</div><div class="d">While logged in, no email needed</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
       <div class="set hide" id="logoutRow" onclick="logout()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n" style="color:var(--down-ink)">Log out</div></div></div>
@@ -559,6 +579,7 @@
       <div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Version</div></div><div class="sv" id="verLbl">v1.1.0</div></div>
     </div>
   </div>
+  <input type="file" id="importFile" accept=".json,application/json" class="hide" onchange="doImport(this)">
 </section>
 
 <!-- UPDATES -->
@@ -577,7 +598,7 @@
   <a id="n-today" class="on" onclick="go('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg>Today</a>
   <a id="n-dash" onclick="go('dash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="3" y="17" width="8" height="4" rx="1.5"/></svg>Dashboard</a>
   <a id="n-history" onclick="go('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round"/></svg>History</a>
-  <a id="n-settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.32 3.3a1 1 0 011.36 0l1 .93a1 1 0 00.86.25l1.33-.26a1 1 0 011.17.75l.33 1.32a1 1 0 00.53.64l1.22.6a1 1 0 01.56 1.24l-.42 1.3a1 1 0 000 .86l.42 1.3a1 1 0 01-.56 1.24l-1.22.6a1 1 0 00-.53.64l-.33 1.32a1 1 0 01-1.17.75l-1.33-.26a1 1 0 00-.86.25l-1 .93a1 1 0 01-1.36 0l-1-.93a1 1 0 00-.86-.25l-1.33.26a1 1 0 01-1.17-.75l-.33-1.32a1 1 0 00-.53-.64l-1.22-.6a1 1 0 01-.56-1.24l.42-1.3a1 1 0 000-.86l-.42-1.3a1 1 0 01.56-1.24l1.22-.6a1 1 0 00.53-.64l.33-1.32a1 1 0 011.17-.75l1.33.26a1 1 0 00.86-.25z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+  <a id="n-settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.49.49 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 00-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 110-7.2 3.6 3.6 0 010 7.2z"/></svg>Settings</a>
 </nav>
 </div>
 
@@ -598,7 +619,7 @@ const $=id=>document.getElementById(id);
 const DEF={base:500,red:300};
 let entries=[], cfg={...DEF}, profile={name:'Sachin',email:'local account'};
 let tw='win', filter='all', sort='new', backTo='today', sb=null, user=null, authM='login';
-let activeMatch=null, hview='match', viewDay=null;
+let activeMatch=null, hview='match', viewDay=null, heatMonth=null;
 
 /* ---------- line icons ---------- */
 const IC={
@@ -818,9 +839,8 @@ function render(){
   const dayAll=entries.filter(e=>eDay(e)===vd);
   $('todayList').innerHTML=dayAll.length?('<div class="led">'+[...dayAll].sort((a,b)=>b.ts-a.ts).map(e=>row(e)).join('')+'</div>'):'<div class="empty">No activity on this day yet.</div>';
 
-  // dashboard
-  const dn=$('dashNet');dn.textContent=F(all.real);dn.className=bigClass(all.real);
-  $('dDep').textContent=F(all.dep);$('dWd').textContent=F(all.wd);$('dBal').textContent=F(all.bal);
+  // dashboard — profit first
+  const dn=$('dashNet');dn.textContent=F(all.net);dn.className=bigClass(all.net);
   const st=trades(),w=st.filter(e=>e.type==='win'),l=st.filter(e=>e.type==='loss');
   $('dWin').textContent=w.length;$('dLoss').textContent=l.length;$('dRate').textContent=(st.length?Math.round(w.length/st.length*100):0)+'%';
   const profit=w.reduce((a,e)=>a+e.amount,0),lost=l.reduce((a,e)=>a+e.amount,0);
@@ -832,21 +852,14 @@ function render(){
   $('dStreakK').textContent='Streak · best '+best;
   $('dAvg').textContent=F(st.length?Math.round((profit-lost)/st.length):0);
   $('dTrend').textContent=F(all.net);$('dTrend').style.color=all.net<0?'var(--down-ink)':'var(--up-ink)';
-  const ser=netSeries(st);chart($('dashChart'),ser);
-  // period P&L + ROI
-  const wk=calWeekNet(),mo=calMonthNet();
-  const setNum=(id,v)=>{const el=$(id);el.textContent=F(v);el.style.color=v>0?'var(--up-ink)':v<0?'var(--down-ink)':'';};
-  setNum('dWeek',wk);setNum('dMonth',mo);
-  const roi=all.dep>0?Math.round(all.real/all.dep*100):0;const re=$('dRoi');re.textContent=(roi>0?'+':'')+roi+'%';re.style.color=roi>0?'var(--up-ink)':roi<0?'var(--down-ink)':'';
-  // loss recovery
-  const rc=recovery(ser),rb=$('rcBig');
-  if(!rc){rb.textContent='₹0';rb.className='recov-big flat';$('rcSub').textContent='Add trades to track how you climb back.';$('rcBar').style.width='0%';}
-  else{
-    if(rc.ddown<=0){rb.textContent='At your peak';rb.className='recov-big up';$('rcBar').style.width='100%';
-      $('rcSub').textContent='No drawdown right now. Peak '+F(rc.peak)+'.'+(all.real<0?' '+F(-all.real)+' to break even overall.':'');}
-    else{rb.textContent=F(rc.ddown)+' to recover';rb.className='recov-big down';$('rcBar').style.width=rc.pct+'%';
-      $('rcSub').textContent='Below your peak of '+F(rc.peak)+' · now '+F(rc.cur)+' · '+rc.pct+'% back'+(all.real<0?' · '+F(-all.real)+' to break even':'');}
-  }
+  chart($('dashChart'),netSeries(st));
+  // lifetime (profit first)
+  const first=entries.length?Math.min(...entries.map(e=>e.ts)):null;
+  const rv=$('rlVerdict');
+  if(st.length){rv.textContent=(all.net>=0?'You’re '+F(all.net)+' in profit':'You’re down '+F(-all.net))+' over '+st.length+' trade'+(st.length===1?'':'s')+'.';rv.className='reality-net '+(all.net>0?'up':all.net<0?'down':'flat');}
+  else{rv.textContent='No trades logged yet.';rv.className='reality-net flat';}
+  $('rlMeta').textContent=st.length?('Won '+F(profit)+' · lost '+F(lost)+' · '+Math.round(w.length/st.length*100)+'% win'+(first?' · since '+dispDate(tsDay(first))+', '+new Date(first).getFullYear():'')):'Add your first trade to see this.';
+  renderHeatmap();renderMonthly();
   $('recentList').innerHTML=st.length?('<div class="led">'+st.slice(-4).reverse().map(e=>row(e)).join('')+'</div>'):'<div class="empty">No trades yet. Add your first from Today.</div>';
 
   renderHistory();
@@ -1004,7 +1017,75 @@ function editCfg(key,label){
 }
 function saveCfg(key){const n=parseFloat($('cfgInp').value);if(isNaN(n)||n<0){toast('Enter a valid amount');return;}cfg[key]=n;savePrefs();closeSheet();render();toast('Saved');}
 function resetAll(){confirmSheet({title:'Reset everything?',msg:'All your entries will be permanently deleted. This cannot be undone.',ok:'Reset',danger:true,onOk:async()=>{await dataClear();closeSheet();render();toast('Everything reset');}});}
-function explainNet(){confirmSheet({title:'How net position works',msg:'Net position = (withdrawn + current playable) − deposited. It is the real money you are up or down, including any manual balance corrections.',ok:'Got it',cancel:'Close'});}
+function explainNet(){confirmSheet({title:'How net profit works',msg:'Net profit = everything you have won minus everything you have lost. Deposits and withdrawals do not change it — they only move your playable balance.',ok:'Got it',cancel:'Close'});}
+
+/* ---------- heatmap + monthly ---------- */
+function dayNetMap(){const map={};for(const e of entries){if(e.type!=='win'&&e.type!=='loss')continue;const d=eDay(e);map[d]=(map[d]||0)+(e.type==='win'?e.amount:-e.amount);}return map;}
+function heatShift(n){if(!heatMonth){const d=new Date();heatMonth={y:d.getFullYear(),m:d.getMonth()};}let m=heatMonth.m+n,y=heatMonth.y;if(m<0){m=11;y--;}if(m>11){m=0;y++;}const now=new Date();if(y>now.getFullYear()||(y===now.getFullYear()&&m>now.getMonth()))return;heatMonth={y,m};renderHeatmap();}
+function renderHeatmap(){
+  if(!$('heatGrid'))return;
+  if(!heatMonth){const d=new Date();heatMonth={y:d.getFullYear(),m:d.getMonth()};}
+  const {y,m}=heatMonth,now=new Date();
+  $('heatLabel').textContent=new Date(y,m,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  $('heatNext').disabled=(y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth()));
+  const map=dayNetMap(),dim=new Date(y,m+1,0).getDate();let mx=0;
+  for(let d=1;d<=dim;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');mx=Math.max(mx,Math.abs(map[ds]||0));}
+  const offset=(new Date(y,m,1).getDay()+6)%7;
+  let h=['M','T','W','T','F','S','S'].map(x=>`<div class="hwd">${x}</div>`).join('');
+  for(let i=0;i<offset;i++)h+='<div class="hcell empty"></div>';
+  for(let d=1;d<=dim;d++){
+    const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),v=map[ds]||0;let style='';
+    if(v!==0&&mx>0){const pct=Math.round(20+Math.abs(v)/mx*70),base=v>0?'var(--up)':'var(--down)';style=`background:color-mix(in srgb, ${base} ${pct}%, var(--surface));color:${pct>52?'#fff':'var(--ink)'};border-color:transparent`;}
+    const fut=new Date(y,m,d)>now;
+    h+=`<div class="hcell${fut?' fut':''}" style="${style}" onclick="openHeatDay('${ds}')">${d}</div>`;
+  }
+  $('heatGrid').innerHTML=h;
+}
+function openHeatDay(ds){if(ds>todayStr())return;viewDay=ds;go('today');}
+function renderMonthly(){
+  if(!$('monthList'))return;
+  const map={};for(const e of trades()){const d=new Date(e.ts),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');map[k]=(map[k]||0)+(e.type==='win'?e.amount:-e.amount);}
+  const keys=Object.keys(map).sort().reverse().slice(0,6);
+  if(!keys.length){$('monthList').innerHTML='<div class="recov-sub">No months to show yet.</div>';return;}
+  const mx=Math.max(...keys.map(k=>Math.abs(map[k])),1);
+  $('monthList').innerHTML=keys.map(k=>{const v=map[k],p=k.split('-'),lbl=new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'}),wd=Math.round(Math.abs(v)/mx*100),up=v>=0;return `<div class="mrow"><div class="mrow-l">${lbl}</div><div class="mrow-bar"><div class="mrow-fill ${up?'up':'down'}" style="width:${wd}%"></div></div><div class="mrow-v ${up?'up':'down'} tnum">${F(v)}</div></div>`;}).join('');
+}
+
+/* ---------- backup / restore ---------- */
+function exportBackup(){
+  if(!entries.length){toast('Nothing to back up yet');return;}
+  const data={app:'tredger',version:APP_VERSION,exportedAt:new Date().toISOString(),entries:entries.map(e=>({type:e.type,amount:e.amount,note:e.note||'',ts:e.ts,match:e.match||'',mdate:e.mdate||''}))};
+  const json=JSON.stringify(data,null,2),file='tredger-backup-'+todayStr()+'.json';
+  (async()=>{try{const blob=new Blob([json],{type:'application/json'});
+    if(navigator.canShare){const f=new File([blob],file,{type:'application/json'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Tredger backup'});toast('Backup exported');return;}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup saved');
+  }catch(e){toast('Export cancelled');}})();
+}
+function pickImport(){const i=$('importFile');i.value='';i.click();}
+function doImport(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let raw;try{const d=JSON.parse(r.result);raw=Array.isArray(d)?d:(d.entries||[]);}catch(e){toast('Invalid backup file');return;}
+    const ok=['win','loss','deposit','withdraw','adjust'];
+    const list=raw.filter(e=>e&&ok.includes(e.type)&&!isNaN(+e.amount)&&e.ts).map(e=>({type:e.type,amount:+e.amount,note:e.note||'',ts:+e.ts,match:e.match||'',mdate:e.mdate||tsDay(+e.ts)}));
+    if(!list.length){toast('No valid entries in file');return;}
+    const ds=list.map(e=>e.ts),from=dispDate(tsDay(Math.min(...ds))),to=dispDate(tsDay(Math.max(...ds)));
+    $('sheet').innerHTML=`<h2>Restore backup</h2><p class="sheetmsg">Found <b>${list.length}</b> entries (${from} – ${to}).<br>Add them to your current data, or replace everything?</p><button class="btn b-acc" id="impMerge" style="margin-bottom:10px">Add to current data</button><button class="btn b-danger" id="impRepl" style="margin-bottom:10px">Replace everything</button><button class="btn b-ghost" onclick="closeSheet()">Cancel</button>`;
+    openSheet();
+    $('impMerge').onclick=()=>applyImport(list,'merge');
+    $('impRepl').onclick=()=>applyImport(list,'replace');
+  };
+  r.readAsText(f);
+}
+async function applyImport(list,mode){
+  closeSheet();toast('Importing…');
+  if(mode==='replace')await dataClear();
+  const sig=e=>e.type+'|'+e.amount+'|'+e.ts+'|'+(e.match||'');
+  const have=new Set(entries.map(sig));let added=0;
+  for(const e of list){if(mode==='merge'&&have.has(sig(e)))continue;await dataAdd({type:e.type,amount:e.amount,note:e.note,ts:e.ts,match:e.match,mdate:e.mdate});have.add(sig(e));added++;}
+  render();toast(added+' entr'+(added===1?'y':'ies')+' imported');
+}
 
 function exportCSV(){
   if(!entries.length){toast('Nothing to export yet');return;}
