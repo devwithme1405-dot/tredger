@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tredger</title>
 <meta name="description" content="Track your trades, deposits and real position.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2563EB">
+<meta name="theme-color" content="#0A0C0F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tredger">
@@ -18,295 +18,319 @@
   @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
   @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
   @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+
+  /* =========================================================
+     TREDGER — design system
+     Philosophy: a private ledger, not a casino.
+     Chrome is monochrome ink + paper. The ONLY colour in the
+     app is the one thing that matters: up (green) or down (red).
+     ========================================================= */
   :root{
-    --bg:#F3F5F9; --bg2:#E9EDF4; --card:#FFFFFF; --card2:#F6F8FC;
-    --ink:#141821; --muted:#5B6474; --faint:#949BAA;
-    --acc:#2563EB; --acc2:#3B82F6; --acc-d:#1D4ED8; --acc-soft:#DBEAFE; --acc-soft2:#EFF4FF;
-    --win:#16A34A; --win-bg:#DCFCE7; --win-soft:#EAFBEF;
-    --loss:#EF4444; --loss-bg:#FEE2E2; --loss-soft:#FDEDED;
-    --yellow:#CA8A04; --yellow-bg:#FEF3C7; --yellow-soft:#FEF9E3;
-    --blue:#EA580C; --blue-bg:#FFE8D6; --blue-soft:#FEF3E9;
-    --line:#E7EAF0; --line2:#DBDFE8;
-    --sh:0 1px 2px rgba(20,24,33,.05),0 12px 30px rgba(37,99,235,.08);
-    --sh-sm:0 1px 3px rgba(20,24,33,.07);
-    --glow:radial-gradient(60% 80% at 50% 120%,rgba(59,130,246,.30),transparent 70%);
+    --bg:#EDEFF2; --surface:#FFFFFF; --surface2:#F5F6F9; --sunken:#EBEDF1;
+    --ink:#0E1116; --ink2:#2B313B; --muted:#616A77; --faint:#99A1AD;
+    --line:#E3E6EB; --line2:#D3D8DF; --hair:#ECEEF2;
+    --btn:#12161C; --btn-ink:#FFFFFF; --btn-press:#282E37;
+    --up:#0B7A4B; --up-ink:#0B7A4B; --up-soft:#E6F3EC; --up-line:#CBE8D8;
+    --down:#C23A2B; --down-ink:#C23A2B; --down-soft:#FBEBE8; --down-line:#F2D5CF;
+    --chip:#EEF0F3; --chip-ink:#343B45; --chip-line:#E0E3E8;
+    --focus:#12161C;
+    --r-lg:22px; --r-md:16px; --r-sm:12px; --r-chip:10px;
+    --sh-card:0 1px 2px rgba(14,17,22,.04);
+    --sh-hero:0 1px 0 rgba(14,17,22,.03),0 18px 40px -24px rgba(14,17,22,.22);
+    --sh-pop:0 -1px 0 rgba(14,17,22,.04),0 -24px 50px -28px rgba(14,17,22,.3);
   }
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#0B0C0F; --bg2:#101216; --card:#15171C; --card2:#1C1F25;
-    --ink:#F1F3F6; --muted:#9BA2AE; --faint:#6A7079;
-    --acc:#3B82F6; --acc2:#60A5FA; --acc-d:#2563EB; --acc-soft:#13233D; --acc-soft2:#111A29;
-    --win:#34D399; --win-bg:#0F2E20; --win-soft:#122420;
-    --loss:#F87171; --loss-bg:#3A1A1D; --loss-soft:#271619;
-    --yellow:#FBBF24; --yellow-bg:#332810; --yellow-soft:#241E12;
-    --blue:#FB923C; --blue-bg:#3A2410; --blue-soft:#2A1C12;
-    --line:#23262D; --line2:#2D313A;
-    --sh:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5);
-    --sh-sm:0 1px 3px rgba(0,0,0,.4);
-    --glow:radial-gradient(60% 80% at 50% 120%,rgba(59,130,246,.35),transparent 70%);
+    --bg:#090B0E; --surface:#13161B; --surface2:#171B21; --sunken:#0F1216;
+    --ink:#ECEEF1; --ink2:#C3C8CF; --muted:#8B939E; --faint:#5C636D;
+    --line:#242830; --line2:#2E333C; --hair:#1C2026;
+    --btn:#F0F2F5; --btn-ink:#0C0F13; --btn-press:#C9CDD3;
+    --up:#2FB97E; --up-ink:#45C98F; --up-soft:#0E2A1F; --up-line:#1C3B2D;
+    --down:#E96557; --down-ink:#F07A6D; --down-soft:#2A1512; --down-line:#3D201B;
+    --chip:#1C2128; --chip-ink:#C3C8CF; --chip-line:#272C34;
+    --focus:#F0F2F5;
+    --sh-card:0 1px 2px rgba(0,0,0,.4);
+    --sh-hero:0 1px 0 rgba(255,255,255,.03),0 24px 50px -26px rgba(0,0,0,.7);
+    --sh-pop:0 -24px 60px -30px rgba(0,0,0,.8);
   }}
   [data-theme="dark"]{
-    --bg:#0B0C0F; --bg2:#101216; --card:#15171C; --card2:#1C1F25;
-    --ink:#F1F3F6; --muted:#9BA2AE; --faint:#6A7079;
-    --acc:#3B82F6; --acc2:#60A5FA; --acc-d:#2563EB; --acc-soft:#13233D; --acc-soft2:#111A29;
-    --win:#34D399; --win-bg:#0F2E20; --win-soft:#122420;
-    --loss:#F87171; --loss-bg:#3A1A1D; --loss-soft:#271619;
-    --yellow:#FBBF24; --yellow-bg:#332810; --yellow-soft:#241E12;
-    --blue:#FB923C; --blue-bg:#3A2410; --blue-soft:#2A1C12;
-    --line:#23262D; --line2:#2D313A;
-    --sh:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.5);
-    --sh-sm:0 1px 3px rgba(0,0,0,.4);
-    --glow:radial-gradient(60% 80% at 50% 120%,rgba(59,130,246,.35),transparent 70%);
+    --bg:#090B0E; --surface:#13161B; --surface2:#171B21; --sunken:#0F1216;
+    --ink:#ECEEF1; --ink2:#C3C8CF; --muted:#8B939E; --faint:#5C636D;
+    --line:#242830; --line2:#2E333C; --hair:#1C2026;
+    --btn:#F0F2F5; --btn-ink:#0C0F13; --btn-press:#C9CDD3;
+    --up:#2FB97E; --up-ink:#45C98F; --up-soft:#0E2A1F; --up-line:#1C3B2D;
+    --down:#E96557; --down-ink:#F07A6D; --down-soft:#2A1512; --down-line:#3D201B;
+    --chip:#1C2128; --chip-ink:#C3C8CF; --chip-line:#272C34;
+    --focus:#F0F2F5;
+    --sh-card:0 1px 2px rgba(0,0,0,.4);
+    --sh-hero:0 1px 0 rgba(255,255,255,.03),0 24px 50px -26px rgba(0,0,0,.7);
+    --sh-pop:0 -24px 60px -30px rgba(0,0,0,.8);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
-    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;transition:background .25s,color .25s}
-  .app{max-width:440px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));position:relative}
-  .scr{padding:0 18px 20px;display:none;animation:fade .2s ease}
-  .scr.on{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;transition:background .3s,color .3s}
+  .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+  .app{max-width:460px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom));position:relative}
+  .scr{padding:0 20px 24px;display:none}
+  .scr.on{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  .tabular{font-variant-numeric:tabular-nums}
 
-  /* header */
-  .hdr{display:flex;align-items:center;gap:11px;padding:18px 2px 10px}
-  .hdr .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc2),var(--acc-d));display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.4);flex:0 0 auto}
-  .hdr .logo svg{width:20px;height:20px;stroke-width:2.2}
-  .hdr h1{font-size:21px;font-weight:800;margin:0;flex:1;letter-spacing:-.02em}
-  .hdr.c h1{text-align:center;font-size:18px}
-  .hdr .ico{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);cursor:pointer;flex:0 0 auto}
+  /* ---------- header ---------- */
+  .hdr{display:flex;align-items:center;gap:12px;padding:20px 2px 6px;min-height:64px}
+  .hdr .logo{width:34px;height:34px;border-radius:10px;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink);flex:0 0 auto}
+  .hdr .logo svg{width:18px;height:18px;stroke-width:2.4}
+  .hdr h1{font-size:19px;font-weight:800;margin:0;flex:1;letter-spacing:-.02em}
+  .hdr.c{justify-content:space-between}
+  .hdr.c h1{text-align:center;font-size:17px;flex:1}
+  .hdr .ico{width:38px;height:38px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);cursor:pointer;flex:0 0 auto}
   .hdr .ico svg{width:18px;height:18px;stroke-width:2}
-  .hdr .av{width:38px;height:38px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto;cursor:pointer}
-  .hdr .back{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;color:var(--ink)}
+  .hdr .av{width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto;cursor:pointer;letter-spacing:.02em}
+  .hdr .back{width:38px;height:38px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;color:var(--ink)}
   .hdr .back svg{width:20px;height:20px;stroke-width:2}
-  .chip{border:none;border-radius:11px;padding:9px 12px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:5px;flex:0 0 auto}
-  .chip:active{transform:translateY(1px)} .chip svg{width:14px;height:14px;stroke-width:2.6}
-  .chip.dep{background:var(--yellow-bg);color:var(--yellow)} .chip.wd{background:var(--blue-bg);color:var(--blue)}
+  .mchip{border:1px solid var(--chip-line);background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:8px 13px 8px 10px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .mchip:active{transform:translateY(1px)} .mchip svg{width:15px;height:15px;stroke-width:2.4}
 
-  .pagetitle{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 2px 2px}
-  .pagesub{font-size:13px;color:var(--muted);margin:0 2px 16px}
+  .eyebrow{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.01em}
+  .screenh{font-size:27px;font-weight:800;letter-spacing:-.03em;margin:2px 2px 2px}
 
-  /* net hero */
-  .hero{position:relative;border-radius:24px;padding:26px 20px 30px;margin-bottom:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-align:center}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-40%;height:90%;background:var(--glow);pointer-events:none}
-  .hero .wave{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:.9}
-  .hero .lbl{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;position:relative}
-  .hero .lbl svg{width:14px;height:14px;opacity:.6}
-  .hero .big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:6px;position:relative}
-  .hero .big.g{color:var(--win)} .hero .big.r{color:var(--loss)} .hero .big.n{color:var(--acc)}
-  .hero .sub{font-size:12.5px;color:var(--faint);margin-top:6px;position:relative}
-
-  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-  .mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;box-shadow:var(--sh-sm);text-align:center}
-  .mini .chipic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin:0 auto 8px}
-  .mini .chipic svg{width:17px;height:17px;stroke-width:2.2}
-  .mini .chipic.y{background:var(--yellow-bg);color:var(--yellow)} .mini .chipic.b{background:var(--blue-bg);color:var(--blue)} .mini .chipic.p{background:var(--acc-soft);color:var(--acc)}
-  .mini .v{font-size:17px;font-weight:800}
-  .mini .k{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
-
-  .balbar{display:flex;align-items:center;justify-content:space-between;background:var(--acc-soft2);border:1px solid var(--acc-soft);border-radius:16px;padding:14px 18px;margin-bottom:14px;box-shadow:var(--sh-sm)}
-  .balbar .bl{font-size:13px;font-weight:700;color:var(--muted)}
-  .balbar .bl small{display:block;font-size:11px;font-weight:500;color:var(--faint);margin-top:1px}
-  .balbar .bv{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
-  .balbar .bv.r{color:var(--loss)}
-  .matchbar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:14px;box-shadow:var(--sh-sm);cursor:pointer}
-  .matchbar .mb-k{font-size:11px;font-weight:600;color:var(--faint)}
-  .matchbar .mb-n{font-size:16px;font-weight:800;margin-top:1px}
-  .matchbar .mb-change{font-size:13px;font-weight:700;color:var(--acc);flex:0 0 auto}
-  .matchrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px;box-shadow:var(--sh-sm);cursor:pointer}
-  .matchrow.act{border-color:var(--acc);background:var(--acc-soft2)}
-  .matchrow .mr-n{font-size:14px;font-weight:700}
-  .matchrow .mr-live{font-size:10px;font-weight:700;color:#fff;background:var(--acc);padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
-  .matchrow .mr-d{font-size:11px;color:var(--faint);margin-top:1px}
-  .matchrow .mr-net{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-  .matchrow .mr-net.g{color:var(--win)} .matchrow .mr-net.r{color:var(--loss)}
-  .mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm);margin-bottom:12px;overflow:hidden}
-  .mcard .mc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .mcard .mc-n{font-size:15px;font-weight:800}
-  .mcard .mc-d{font-size:12px;color:var(--faint);margin-top:2px}
-  .mcard .mc-net{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
-  .mcard .mc-net.g{color:var(--win)} .mcard .mc-net.r{color:var(--loss)}
-  .mpick{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid var(--line2);border-radius:12px;margin-bottom:8px;cursor:pointer}
-  .mpick .mpn{font-size:14px;font-weight:700} .mpick .mpd{font-size:12px;color:var(--faint);margin-top:1px}
-  .mpick .mpok{font-size:12px;font-weight:700;color:var(--acc);flex:0 0 auto}
-  .hr2{height:1px;background:var(--line);margin:16px 0}
-  .led .rchev{width:16px;height:16px;color:var(--faint);stroke-width:2;flex:0 0 auto}
-  .rmatch{font-size:11px;font-weight:600;color:var(--acc);background:var(--acc-soft2);padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
-  .led .item{cursor:pointer}
-  .daysel{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:14px;box-shadow:var(--sh-sm);position:relative}
-  .daysel .dnav{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;flex:0 0 auto;line-height:1}
-  .daysel .dnav:disabled{opacity:.3;cursor:default}
-  .daysel .dmid{flex:1;text-align:center;cursor:pointer}
-  .daysel .dlabel{font-size:15px;font-weight:800}
-  .daysel .dsub{font-size:11.5px;color:var(--faint);margin-top:1px}
+  /* ---------- day selector ---------- */
+  .daysel{display:flex;align-items:center;gap:6px;margin:14px 0 16px;position:relative}
+  .daysel .dnav{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:0 0 auto;display:grid;place-items:center}
+  .daysel .dnav svg{width:18px;height:18px;stroke-width:2.4}
+  .daysel .dnav:disabled{opacity:.32;cursor:default}
+  .daysel .dmid{flex:1;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px}
+  .daysel .dlabel{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .daysel .dlabel svg{width:15px;height:15px;stroke-width:2;color:var(--faint)}
+  .daysel .dsub{font-size:11.5px;color:var(--faint);font-weight:600}
   .dhidden{position:absolute;opacity:0;width:1px;height:1px;bottom:0;left:50%;pointer-events:none}
-  .addrow{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;font-size:13px;color:var(--muted)}
+
+  /* ---------- hero (the number is the hero) ---------- */
+  .hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 20px;margin-bottom:14px;box-shadow:var(--sh-hero);overflow:hidden}
+  .hero .hlbl{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .hero .hlbl .q{width:15px;height:15px;color:var(--faint);cursor:pointer}
+  .hero .big{font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:10px;display:flex;align-items:baseline;gap:2px}
+  .hero .big.up{color:var(--up-ink)} .hero .big.down{color:var(--down-ink)} .hero .big.flat{color:var(--ink)}
+  .hero .hsub{font-size:12.5px;color:var(--faint);margin-top:10px;font-weight:500}
+  .hero .spark{position:absolute;right:16px;top:18px;width:96px;height:40px;opacity:.9}
+  .delta{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;padding:3px 8px;border-radius:999px;vertical-align:middle}
+  .delta.up{color:var(--up-ink);background:var(--up-soft)} .delta.down{color:var(--down-ink);background:var(--down-soft)}
+  .delta svg{width:12px;height:12px;stroke-width:3}
+
+  /* ---------- stat strip ---------- */
+  .statstrip{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:14px;box-shadow:var(--sh-card);overflow:hidden}
+  .statstrip .c{flex:1;padding:14px 6px;text-align:center;position:relative}
+  .statstrip .c+.c::before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:var(--line)}
+  .statstrip .k{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.01em}
+  .statstrip .v{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .statstrip .v.up{color:var(--up-ink)} .statstrip .v.down{color:var(--down-ink)}
+
+  /* ---------- balance strip ---------- */
+  .balbar{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-bottom:18px;cursor:pointer}
+  .balbar .bl{font-size:13px;font-weight:800;color:var(--ink)}
+  .balbar .bl small{display:block;font-size:11px;font-weight:600;color:var(--faint);margin-top:2px}
+  .balbar .right{display:flex;align-items:center;gap:10px}
+  .balbar .bv{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .balbar .bv.down{color:var(--down-ink)}
+  .balbar .pencil{width:16px;height:16px;color:var(--faint);stroke-width:2}
+
+  /* ---------- section header ---------- */
+  .sectionh{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}
+  .sectionh .t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .sectionh .v{font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:3px}
+  .sectionh .v svg{width:15px;height:15px;stroke-width:2.2}
+
+  /* ---------- match rows ---------- */
+  .matchrow{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 15px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh-card)}
+  .matchrow.act{border-color:var(--ink2);box-shadow:inset 0 0 0 1px var(--ink2)}
+  .matchrow .mr-n{font-size:14.5px;font-weight:700;display:flex;align-items:center}
+  .matchrow .mr-live{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--btn-ink);background:var(--btn);padding:2px 7px;border-radius:999px;margin-left:8px}
+  .matchrow .mr-d{font-size:11.5px;color:var(--faint);margin-top:2px;font-weight:600}
+  .matchrow .mr-net{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .matchrow .mr-net.up{color:var(--up-ink)} .matchrow .mr-net.down{color:var(--down-ink)}
+
+  /* match cards (history by-match) */
+  .mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);margin-bottom:12px;overflow:hidden}
+  .mcard .mc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--surface2);border-bottom:1px solid var(--line)}
+  .mcard .mc-n{font-size:15px;font-weight:800}
+  .mcard .mc-d{font-size:11.5px;color:var(--faint);margin-top:2px;font-weight:600}
+  .mcard .mc-net{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .mcard .mc-net.up{color:var(--up-ink)} .mcard .mc-net.down{color:var(--down-ink)}
+
+  .addrow{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;font-size:13px;color:var(--muted);font-weight:600}
   .addrow b{color:var(--ink);font-weight:800}
-  .addrow .ar-ch{border:none;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:13px;padding:7px 14px;border-radius:10px;cursor:pointer}
-  .led .dot.adjust{background:var(--acc-soft2);color:var(--acc)}
-  .led .amt.adjust{color:var(--acc)}
-  .balbar{cursor:pointer}
-  .balbar .bedit{font-size:11px;font-weight:700;color:var(--acc);margin-top:3px}
-  .statcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
-  .statcard .c{padding:15px 8px;text-align:center}
-  .statcard .c + .c{border-left:1px solid var(--line)}
-  .statcard .k{font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
-  .statcard .v{font-size:19px;font-weight:800}
-  .statcard .v.g{color:var(--win)} .statcard .v.r{color:var(--loss)}
+  .addrow .ar-ch{border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-weight:700;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer}
 
-  .btn{border:none;border-radius:15px;padding:16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+  /* ---------- chart ---------- */
+  .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 14px 12px;box-shadow:var(--sh-card);margin-bottom:14px}
+  .chartbox .ct{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 14px}
+  .chartbox .ct .ctl{font-size:13px;font-weight:700;color:var(--muted)}
+  .chartbox .ct b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  svg.chart{display:block;width:100%;height:148px}
+  .chart-empty{height:148px;display:grid;place-items:center;color:var(--faint);font-size:13px;text-align:center;padding:0 20px}
+
+  /* ---------- big split (profit/loss) ---------- */
+  .split2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .splitc{border-radius:var(--r-md);padding:15px 16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-card)}
+  .splitc .k{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+  .splitc .k svg{width:13px;height:13px;stroke-width:2.4}
+  .splitc .v{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .splitc.g .v{color:var(--up-ink)} .splitc.g .k{color:var(--up-ink)}
+  .splitc.r .v{color:var(--down-ink)} .splitc.r .k{color:var(--down-ink)}
+
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 10px;text-align:center;box-shadow:var(--sh-card)}
+  .mini .v{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .mini .k{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px}
+
+  /* ---------- buttons ---------- */
+  .btn{border:none;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;letter-spacing:-.01em}
   .btn:active{transform:translateY(1px)} .btn svg{width:18px;height:18px;stroke-width:2.6}
-  .b-acc{background:linear-gradient(135deg,var(--acc2),var(--acc-d));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.35)}
-  .b-dep{background:var(--yellow-bg);color:var(--yellow)} .b-wd{background:var(--blue-bg);color:var(--blue)}
-  .b-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
-  .b-soft{background:var(--acc-soft);color:var(--acc)}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .b-acc{background:var(--btn);color:var(--btn-ink)}
+  .b-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line2)}
+  .b-danger{background:var(--down-soft);color:var(--down-ink);border:1px solid var(--down-line)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 
-  .chartbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px 10px;box-shadow:var(--sh-sm);margin-bottom:14px}
-  .chartbox .ct{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted);padding:0 4px 12px}
-  .chartbox .ct b{font-size:14px;color:var(--ink)}
-  svg.chart{display:block;width:100%;height:150px}
-  .chart-empty{height:150px;display:grid;place-items:center;color:var(--faint);font-size:13px}
-
-  .sectionh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
-  .sectionh .t{font-size:16px;font-weight:800}
-  .sectionh .v{font-size:13px;font-weight:700;color:var(--acc);cursor:pointer;display:flex;align-items:center;gap:3px}
-  .sectionh .v svg{width:14px;height:14px;stroke-width:2.4}
-
-  /* ledger */
-  .led{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);overflow:hidden}
-  .led .item{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+  /* ---------- ledger list ---------- */
+  .led{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);overflow:hidden}
+  .led .item{display:flex;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid var(--hair);cursor:pointer}
   .led .item:last-child{border:none}
-  .led .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;font-size:16px;font-weight:800}
-  .led .dot.win{background:var(--win-bg);color:var(--win)} .led .dot.loss{background:var(--loss-bg);color:var(--loss)}
-  .led .dot.deposit{background:var(--yellow-bg);color:var(--yellow)} .led .dot.withdraw{background:var(--blue-bg);color:var(--blue)}
+  .led .item:active{background:var(--surface2)}
+  .led .dot{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;border:1px solid transparent}
+  .led .dot svg{width:18px;height:18px;stroke-width:2.2}
+  .led .dot.win{background:var(--up-soft);color:var(--up-ink);border-color:var(--up-line)}
+  .led .dot.loss{background:var(--down-soft);color:var(--down-ink);border-color:var(--down-line)}
+  .led .dot.deposit,.led .dot.withdraw,.led .dot.adjust{background:var(--chip);color:var(--chip-ink);border-color:var(--chip-line)}
   .led .mid{flex:1;min-width:0}
-  .led .tt{font-size:14.5px;font-weight:700} .led .tm{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .led .tt{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:0}
+  .led .tm{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;margin-top:1px}
   .led .rt{display:flex;align-items:center;gap:8px}
-  .led .amt{text-align:right;font-weight:800;font-size:14.5px}
-  .led .amt.win{color:var(--win)} .led .amt.loss{color:var(--loss)} .led .amt.deposit{color:var(--yellow)} .led .amt.withdraw{color:var(--blue)}
-  .led .del{color:var(--faint);cursor:pointer;padding:4px} .led .del svg{width:16px;height:16px}
-  .empty{background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:center;color:var(--faint);font-size:14px;padding:44px 16px;box-shadow:var(--sh-sm);line-height:1.6}
-  .datehdr{font-size:13px;font-weight:700;color:var(--muted);margin:16px 2px 8px}
+  .led .amt{text-align:right;font-weight:800;font-size:14.5px;letter-spacing:-.02em;white-space:nowrap}
+  .led .amt.win{color:var(--up-ink)} .led .amt.loss{color:var(--down-ink)} .led .amt.deposit,.led .amt.withdraw,.led .amt.adjust{color:var(--ink)}
+  .led .rchev{width:16px;height:16px;color:var(--faint);stroke-width:2;flex:0 0 auto}
+  .rmatch{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--chip);border:1px solid var(--chip-line);padding:1px 7px;border-radius:999px;margin-left:7px}
+  .pend{font-size:10px;font-weight:700;color:var(--muted);margin-left:7px;opacity:.8}
+  .empty{background:var(--surface);border:1px dashed var(--line2);border-radius:var(--r-md);text-align:center;color:var(--faint);font-size:13.5px;padding:38px 18px;line-height:1.6}
+  .datehdr{font-size:12px;font-weight:800;color:var(--muted);margin:18px 2px 8px;letter-spacing:.01em}
 
-  .filterbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+  /* ---------- segmented control (shared) ---------- */
+  .seg{display:flex;background:var(--sunken);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+  .seg button{flex:1;border:none;background:none;padding:10px;border-radius:9px;font:inherit;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;transition:.15s}
+  .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-card)}
+
+  .filterbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
   .filterbar::-webkit-scrollbar{display:none}
-  .filterbar button{border:1px solid var(--line2);background:var(--card);border-radius:30px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}
-  .filterbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-  .sortrow{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-  .sortrow .lb{font-size:12.5px;color:var(--muted);font-weight:600}
-  select{flex:1;background:var(--card);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:10px 12px;font:inherit;font-size:13.5px;font-weight:600;outline:none}
+  .filterbar button{border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}
+  .filterbar button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+  .sortrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .sortrow .lb{font-size:12.5px;color:var(--muted);font-weight:700}
+  select{flex:1;background:var(--surface);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:11px 12px;font:inherit;font-size:13.5px;font-weight:600;outline:none}
 
-  .pl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .plc{border-radius:16px;padding:15px;text-align:center;border:1px solid var(--line);box-shadow:var(--sh-sm)}
-  .plc.g{background:var(--win-soft);border-color:var(--win-bg)} .plc.r{background:var(--loss-soft);border-color:var(--loss-bg)} .plc.a{background:var(--card)}
-  .plc .k{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
-  .plc .v{font-size:21px;font-weight:800} .plc.g .v{color:var(--win)} .plc.r .v{color:var(--loss)}
-
-  /* settings */
-  .grp{margin-bottom:16px}
-  .grp .gt{font-size:13px;font-weight:700;color:var(--muted);margin:0 2px 8px}
-  .list{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);overflow:hidden}
-  .set{display:flex;align-items:center;gap:13px;padding:15px;border-bottom:1px solid var(--line);cursor:pointer}
+  /* ---------- settings ---------- */
+  .grp{margin-bottom:18px}
+  .grp .gt{font-size:12px;font-weight:800;color:var(--muted);margin:0 2px 9px;letter-spacing:.02em}
+  .list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);overflow:hidden}
+  .set{display:flex;align-items:center;gap:13px;padding:15px;border-bottom:1px solid var(--hair);cursor:pointer}
   .set:last-child{border:none}
-  .set .si{width:36px;height:36px;border-radius:11px;background:var(--acc-soft2);display:grid;place-items:center;color:var(--acc);flex:0 0 auto}
-  .set .si svg{width:18px;height:18px;stroke-width:2} .set .si.red{background:var(--loss-soft);color:var(--loss)}
-  .set .sl{flex:1}.set .sl .n{font-size:14.5px;font-weight:700}.set .sl .d{font-size:12px;color:var(--faint);margin-top:1px}
+  .set:active{background:var(--surface2)}
+  .set .si{width:34px;height:34px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--chip-ink);flex:0 0 auto}
+  .set .si svg{width:17px;height:17px;stroke-width:2} .set .si.red{background:var(--down-soft);color:var(--down-ink)}
+  .set .sl{flex:1}.set .sl .n{font-size:14.5px;font-weight:700}.set .sl .d{font-size:11.5px;color:var(--faint);margin-top:1px;font-weight:500}
   .set .sv{font-size:14px;font-weight:800;color:var(--ink)}
-  .set .chev{color:var(--faint)}.set .chev svg{width:16px;height:16px}
-  .profile{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px}
-  .profile .pav{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc-d));color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:0 0 auto}
-  .profile .pi{flex:1;min-width:0}.profile .pn{font-size:17px;font-weight:800}.profile .pe{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
-  .profile .edit{color:var(--acc);font-weight:700;font-size:13px;cursor:pointer}
-  /* theme seg */
-  .themeseg{display:flex;background:var(--card2);border-radius:11px;padding:3px;gap:3px}
-  .themeseg button{border:none;background:none;padding:7px 12px;border-radius:9px;font:inherit;font-weight:700;font-size:12.5px;color:var(--muted);cursor:pointer}
-  .themeseg button.on{background:var(--acc);color:#fff}
+  .set .chev{color:var(--faint)}.set .chev svg{width:16px;height:16px;stroke-width:2}
+  .profile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);padding:17px;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .profile .pav{width:52px;height:52px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto}
+  .profile .pi{flex:1;min-width:0}.profile .pn{font-size:17px;font-weight:800}.profile .pe{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .profile .edit{color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;border:1px solid var(--line2);padding:7px 13px;border-radius:999px}
+  .themeseg{display:flex;background:var(--sunken);border-radius:10px;padding:3px;gap:3px}
+  .themeseg button{border:none;background:none;padding:7px 12px;border-radius:8px;font:inherit;font-weight:700;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .themeseg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-card)}
 
-  /* add trade */
-  .wl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-  .wl button{border-radius:14px;padding:16px;font:inherit;font-weight:700;font-size:15px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--card);box-shadow:var(--sh-sm);color:var(--muted)}
-  .wl button svg{width:18px;height:18px}
-  .wl button.win.on{background:var(--win-bg);border-color:var(--win);color:var(--win)}
-  .wl button.loss.on{background:var(--loss-bg);border-color:var(--loss);color:var(--loss)}
-  label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 8px}
-  input,textarea{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:14px;color:var(--ink);padding:15px;font:inherit;font-size:16px;outline:none}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card)}
+  .pad{padding:18px}
+
+  /* ---------- add trade ---------- */
+  .wl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .wl button{border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:15px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--surface);color:var(--muted)}
+  .wl button svg{width:18px;height:18px;stroke-width:2.4}
+  .wl button.win.on{background:var(--up-soft);border-color:var(--up);color:var(--up-ink)}
+  .wl button.loss.on{background:var(--down-soft);border-color:var(--down);color:var(--down-ink)}
+  label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 8px}
+  input,textarea{width:100%;background:var(--surface);border:1px solid var(--line2);border-radius:13px;color:var(--ink);padding:14px;font:inherit;font-size:16px;outline:none;transition:border-color .15s}
   input::placeholder,textarea::placeholder{color:var(--faint)}
-  input:focus,textarea:focus{border-color:var(--acc)}
-  textarea{resize:none;font-size:15px} .field{margin-bottom:18px}
-  .hintbox{background:var(--acc-soft2);border:1px solid var(--acc-soft);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:13px;color:var(--acc);font-weight:700;text-align:center}
-  .hintbox b{font-size:17px}
+  input:focus,textarea:focus{border-color:var(--ink2)}
+  textarea{resize:none;font-size:15px} .field{margin-bottom:16px}
+  .hintbox{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 18px;font-size:13px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .hintbox b{font-size:16px;color:var(--ink);font-weight:800}
 
-  /* overlay sheet */
-  .overlay{position:fixed;inset:0;background:rgba(20,13,30,.5);z-index:40;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
-  .overlay.on{display:flex}
-  .sheet{background:var(--bg);width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .24s ease}
+  /* ---------- overlay sheet ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,10,13,.52);z-index:40;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .overlay.on{display:flex;animation:ov .2s ease}
+  @keyframes ov{from{opacity:0}to{opacity:1}}
+  .sheet{background:var(--surface);width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;box-shadow:var(--sh-pop);animation:up .26s cubic-bezier(.2,.8,.2,1)}
   @keyframes up{from{transform:translateY(100%)}to{transform:none}}
-  .sheet h2{font-size:18px;font-weight:800;margin:2px 0 16px;text-align:center}
+  .sheet::before{content:"";display:block;width:38px;height:4px;border-radius:999px;background:var(--line2);margin:0 auto 14px}
+  .sheet h2{font-size:18px;font-weight:800;margin:4px 0 16px;text-align:center;letter-spacing:-.02em}
+  .sheetmsg{font-size:13.5px;color:var(--muted);line-height:1.6;text-align:center;margin:0 0 18px}
+  .sheetmsg b{color:var(--ink)}
 
-  /* auth */
-  .auth{max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
-  .auth .brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
-  .auth .brand .lg{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--acc2),var(--acc-d));display:grid;place-items:center;color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.4);margin-bottom:14px}
-  .auth .brand .lg svg{width:30px;height:30px;stroke-width:2.2}
-  .auth .brand h1{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em}
-  .auth .brand p{font-size:13.5px;color:var(--muted);margin:4px 0 0}
-  .authcard{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:22px}
-  .authcard .ttl{font-size:18px;font-weight:800;margin:0 0 4px}
-  .authcard .hint{font-size:13px;color:var(--muted);margin:0 0 18px}
-  .authcard .err{background:var(--loss-bg);color:var(--loss);border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:14px;display:none}
-  .authcard .ok{background:var(--win-bg);color:var(--win);border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:14px;display:none}
-  .authlink{text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px}
-  .authlink a{color:var(--acc);font-weight:700;cursor:pointer;text-decoration:none}
-  .forgot{text-align:right;font-size:12.5px;color:var(--acc);font-weight:600;cursor:pointer;margin:-8px 0 16px}
-  .localnote{text-align:center;font-size:12px;color:var(--faint);margin-top:18px;line-height:1.5}
-  /* new login screen */
-  .auth{position:relative;overflow:hidden}
+  /* ---------- auth ---------- */
+  .auth{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 24px calc(28px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+  .authchart{position:absolute;bottom:0;left:0;width:100%;height:160px;z-index:1;pointer-events:none;opacity:.5}
   .authinner{position:relative;z-index:2;width:100%}
-  .authwave{position:absolute;top:0;left:0;width:100%;height:150px;z-index:1;pointer-events:none;opacity:.9}
-  .authchart{position:absolute;bottom:0;left:0;width:100%;height:150px;z-index:1;pointer-events:none}
-  .brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
-  .brandrow .lg{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--acc2),var(--acc-d));display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.35)}
-  .brandrow .lg svg{width:26px;height:26px;stroke-width:2.2}
-  .brandrow h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.02em}
-  .authseg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:5px;gap:5px;margin:0 0 18px;box-shadow:var(--sh-sm)}
-  .authseg button{flex:1;border:none;background:none;padding:12px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;transition:.15s}
-  .authseg button.on{background:linear-gradient(135deg,var(--acc2),var(--acc-d));color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
-  .ifield{position:relative;margin-bottom:13px}
+  .brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+  .brandrow .lg{width:44px;height:44px;border-radius:13px;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink)}
+  .brandrow .lg svg{width:24px;height:24px;stroke-width:2.4}
+  .brandrow h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.03em}
+  .brand p{font-size:13.5px;color:var(--muted);margin:0;font-weight:500}
+  .authcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-hero);padding:22px}
+  .authseg{display:flex;background:var(--sunken);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px;margin:0 0 20px}
+  .authseg button{flex:1;border:none;background:none;padding:12px;border-radius:10px;font:inherit;font-weight:800;font-size:14.5px;color:var(--muted);cursor:pointer;transition:.15s}
+  .authseg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-card)}
+  .authcard .ttl{font-size:19px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+  .authcard .hint{font-size:13px;color:var(--muted);margin:0 0 18px;font-weight:500}
+  .authcard .err{background:var(--down-soft);color:var(--down-ink);border:1px solid var(--down-line);border-radius:11px;padding:11px 13px;font-size:12.5px;font-weight:700;margin-bottom:14px;display:none}
+  .authcard .ok{background:var(--up-soft);color:var(--up-ink);border:1px solid var(--up-line);border-radius:11px;padding:11px 13px;font-size:12.5px;font-weight:700;margin-bottom:14px;display:none}
+  .ifield{position:relative;margin-bottom:12px}
   .ifield .ii{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--faint);width:19px;height:19px;pointer-events:none}
   .ifield .ii svg{width:19px;height:19px;stroke-width:2}
-  .ifield input{height:54px;border-radius:14px;padding:0 46px;font-size:15px;font-weight:500}
-  .ifield .eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--faint);cursor:pointer;width:20px;height:20px}
+  .ifield input{height:54px;border-radius:13px;padding:0 46px;font-size:15px;font-weight:500}
+  .ifield .eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--faint);cursor:pointer;width:20px;height:20px}
   .ifield .eye svg{width:20px;height:20px;stroke-width:2}
-  .auth .forgot{text-align:right;font-size:13px;color:var(--acc);font-weight:700;cursor:pointer;margin:2px 2px 16px}
+  .forgot{text-align:right;font-size:13px;color:var(--ink);font-weight:700;cursor:pointer;margin:2px 2px 16px}
+  .authlink{text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px;font-weight:500}
+  .authlink a{color:var(--ink);font-weight:800;cursor:pointer;text-decoration:none;border-bottom:1.5px solid var(--line2)}
 
-  nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;max-width:440px;margin:0 auto;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
-  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--faint);cursor:pointer;font-size:11px;font-weight:700;padding:3px}
-  nav a svg{width:22px;height:22px;stroke-width:2} nav a.on{color:var(--acc)}
+  /* ---------- bottom nav ---------- */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;max-width:460px;margin:0 auto;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}
+  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--faint);cursor:pointer;font-size:10.5px;font-weight:700;padding:3px}
+  nav a svg{width:22px;height:22px;stroke-width:2} nav a.on{color:var(--ink)}
   .hide{display:none!important}
-  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
-  .toast.on{opacity:1}
-  .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+
+  .toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88%;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .toast.on{opacity:1} .toast.act{pointer-events:auto}
+  .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+  [data-theme="dark"] .spinner, :root:not([data-theme="light"]) .spinner{border-color:rgba(0,0,0,.25);border-top-color:#000}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* splash / opening animation */
-  .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-    background:radial-gradient(130% 90% at 50% 25%,#1C2533 0%,#0D1117 55%,#050709 100%);color:#fff;transition:opacity .5s ease}
+  /* ---------- splash ---------- */
+  .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#0A0C0F;color:#fff;transition:opacity .5s ease}
   .splash.gone{opacity:0;pointer-events:none}
-  .splash .tile{width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);display:grid;place-items:center;
-    box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(4px);
-    animation:tileIn .6s cubic-bezier(.2,.9,.3,1.3) both}
-  .splash .tile svg{width:52px;height:52px}
-  .splash .tile .draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .55s ease .15s forwards}
-  .splash .tile .arrow{opacity:0;animation:pop .3s ease .6s forwards}
-  .splash .tile .base{opacity:0;animation:fadein .3s ease .7s forwards}
-  .splash .word{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:22px;opacity:0;transform:translateY(10px);animation:rise .4s ease .7s forwards}
-  .splash .tag{font-size:13.5px;font-weight:500;opacity:0;color:rgba(255,255,255,.85);margin-top:6px;animation:fadein .4s ease .9s forwards}
-  .splash .load{position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));width:64px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;animation:fadein .3s ease 1s forwards}
+  .splash .tile{width:92px;height:92px;border-radius:26px;background:#15181E;border:1px solid #23272F;display:grid;place-items:center;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:tileIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+  .splash .tile svg{width:48px;height:48px}
+  .splash .tile .draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s ease .15s forwards}
+  .splash .tile .arrow{opacity:0;animation:pop .3s ease .62s forwards}
+  .splash .word{font-size:32px;font-weight:800;letter-spacing:-.03em;margin-top:22px;opacity:0;transform:translateY(10px);animation:rise .4s ease .72s forwards}
+  .splash .tag{font-size:13px;font-weight:500;opacity:0;color:rgba(255,255,255,.7);margin-top:7px;animation:fadein .4s ease .92s forwards}
+  .splash .load{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom));width:60px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;animation:fadein .3s ease 1s forwards}
   .splash .load::after{content:"";position:absolute;inset:0;width:40%;background:#fff;border-radius:3px;animation:slide 1s ease-in-out .8s infinite}
-  @keyframes tileIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+  @keyframes tileIn{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
   @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+  @keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
   @keyframes rise{to{opacity:1;transform:none}}
   @keyframes fadein{to{opacity:1}}
   @keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
@@ -318,46 +342,43 @@
 <!-- ============ SPLASH ============ -->
 <div class="splash" id="splash">
   <div class="tile">
-    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
       <path class="draw" d="M10 31 L19 22 L25 27 L37 14"/>
       <path class="arrow" d="M29 14 H37 V22"/>
-      <path class="base" d="M11 39 H37" stroke-opacity="0.55" stroke-width="2.6"/>
     </svg>
   </div>
   <div class="word">Tredger</div>
-  <div class="tag">Trade. Track. Know your real position.</div>
+  <div class="tag">Know your real position.</div>
   <div class="load"></div>
 </div>
 
 <!-- ============ AUTH ============ -->
 <div class="auth hide" id="authView">
-  <svg class="authwave" viewBox="0 0 440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 70 Q110 28 220 58 T440 48 V0 H0 Z" fill="var(--acc)" opacity="0.07"/><path d="M0 92 Q130 50 260 78 T440 66 V0 H0 Z" fill="var(--acc)" opacity="0.05"/></svg>
-  <svg class="authchart" viewBox="0 0 440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 112 Q120 82 240 96 T440 66 V150 H0 Z" fill="var(--acc)" opacity="0.08"/>
-    <g fill="var(--acc)" opacity="0.38"><rect x="250" y="112" width="7" height="24" rx="2"/><rect x="266" y="104" width="7" height="26" rx="2"/><rect x="282" y="108" width="7" height="20" rx="2"/><rect x="298" y="96" width="7" height="28" rx="2"/><rect x="314" y="100" width="7" height="22" rx="2"/><rect x="330" y="86" width="7" height="30" rx="2"/><rect x="346" y="92" width="7" height="24" rx="2"/><rect x="362" y="76" width="7" height="30" rx="2"/><rect x="378" y="68" width="7" height="34" rx="2"/><rect x="394" y="58" width="7" height="30" rx="2"/></g>
-    <circle cx="411" cy="54" r="5" fill="var(--acc)"/>
+  <svg class="authchart" viewBox="0 0 440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 120 Q110 90 220 104 T440 72 V160 H0 Z" fill="var(--ink)" opacity="0.05"/>
+    <path d="M0 120 Q110 90 220 104 T440 72" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0.14"/>
   </svg>
   <div class="authinner">
     <div class="brand">
       <div class="brandrow"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Tredger</h1></div>
-      <p>Track Trades. Manage Stake. Grow Your Gains.</p>
+      <p>The honest ledger for every trade.</p>
     </div>
     <div class="authseg">
-      <button id="segLogin" class="on" onclick="authMode('login')">Login</button>
-      <button id="segSignup" onclick="authMode('signup')">Sign Up</button>
+      <button id="segLogin" class="on" onclick="authMode('login')">Log in</button>
+      <button id="segSignup" onclick="authMode('signup')">Sign up</button>
     </div>
     <div class="authcard">
-      <div class="ttl" id="authTtl">Welcome Back</div>
-      <div class="hint" id="authHint">Login to continue tracking your trades.</div>
+      <div class="ttl" id="authTtl">Welcome back</div>
+      <div class="hint" id="authHint">Log in to pick up where you left off.</div>
       <div class="err" id="authErr"></div>
       <div class="ok" id="authOk"></div>
       <div id="fName" class="ifield hide"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></span><input id="aName" type="text" placeholder="Full name"></div>
       <div id="fEmail" class="ifield"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></span><input id="aEmail" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
       <div id="fPass" class="ifield"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></span><input id="aPass" type="password" placeholder="Password" autocomplete="current-password"><span class="eye" onclick="togglePw('aPass',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
       <div id="fPass2" class="ifield hide"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></span><input id="aPass2" type="password" placeholder="Confirm password"><span class="eye" onclick="togglePw('aPass2',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
-      <div class="forgot" id="forgotLink" onclick="forgotInfo()">Forgot Password?</div>
-      <button class="btn b-acc" id="authBtn" onclick="authSubmit()">Login</button>
-      <div class="authlink hide" id="authSwitch">Already have an account? <a onclick="authMode('login')">Login</a></div>
+      <div class="forgot" id="forgotLink" onclick="forgotInfo()">Forgot password?</div>
+      <button class="btn b-acc" id="authBtn" onclick="authSubmit()">Log in</button>
+      <div class="authlink hide" id="authSwitch">Already have an account? <a onclick="authMode('login')">Log in</a></div>
     </div>
   </div>
 </div>
@@ -369,33 +390,32 @@
 <section class="scr on" id="s-today">
   <div class="hdr">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1>Tredger</h1>
-    <button class="chip dep" onclick="openMoney('deposit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Dep</button>
-    <button class="chip wd" onclick="openMoney('withdraw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14" stroke-linecap="round"/></svg>W/D</button>
+    <h1>Overview</h1>
+    <button class="mchip" onclick="openMoney('deposit')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Deposit</button>
+    <button class="mchip" onclick="openMoney('withdraw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10m0 0l-4 4m4-4l4 4M5 4h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Withdraw</button>
   </div>
-  <div class="pagetitle" style="margin-bottom:12px">Overview</div>
   <div class="daysel">
-    <button class="dnav" onclick="shiftDay(-1)">‹</button>
-    <div class="dmid" onclick="pickDay()"><div class="dlabel" id="dayLabel">Today</div><div class="dsub" id="daySub"></div></div>
-    <button class="dnav" id="dnext" onclick="shiftDay(1)">›</button>
+    <button class="dnav" onclick="shiftDay(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dmid" onclick="pickDay()"><div class="dlabel" id="dayLabel">Today <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div><div class="dsub" id="daySub"></div></div>
+    <button class="dnav" id="dnext" onclick="shiftDay(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <input type="date" id="dayInput" class="dhidden" onchange="setViewDay(this.value)">
   </div>
   <div class="hero">
-    <svg class="wave" viewBox="0 0 440 70" preserveAspectRatio="none"><path d="M0 40 Q110 10 220 36 T440 30 V70 H0 Z" fill="var(--acc)" opacity="0.08"/><path d="M0 48 Q120 22 240 44 T440 40 V70 H0 Z" fill="var(--acc)" opacity="0.07"/></svg>
-    <div class="lbl">Total — <span id="dayWord">today</span></div>
-    <div class="big n" id="tdNet">₹0</div>
-    <div class="sub" id="tdSub">Is din ka poora P&amp;L — saare match</div>
+    <svg class="spark" id="todaySpark" viewBox="0 0 96 40" preserveAspectRatio="none"></svg>
+    <div class="hlbl">Net P&amp;L · <span id="dayWord">today</span></div>
+    <div class="big flat" id="tdNet">₹0</div>
+    <div class="hsub" id="tdSub">All matches on this day, wins minus losses.</div>
   </div>
-  <div class="statcard">
-    <div class="c"><div class="k">Won</div><div class="v g" id="tdWon">0</div></div>
-    <div class="c"><div class="k">Lost</div><div class="v r" id="tdLost">0</div></div>
-    <div class="c"><div class="k">Win Rate</div><div class="v" id="tdRate">0%</div></div>
+  <div class="statstrip">
+    <div class="c"><div class="k">Won</div><div class="v up" id="tdWon">0</div></div>
+    <div class="c"><div class="k">Lost</div><div class="v down" id="tdLost">0</div></div>
+    <div class="c"><div class="k">Win rate</div><div class="v" id="tdRate">0%</div></div>
   </div>
-  <div class="balbar" onclick="openBalanceEdit()"><div class="bl">Balance left<small>Abhi account mein bacha</small><div class="bedit">Tap to correct ›</div></div><div class="bv" id="tdBal">₹0</div></div>
+  <div class="balbar" onclick="openBalanceEdit()"><div class="bl">Balance left<small>Tap to correct against your real balance</small></div><div class="right"><div class="bv" id="tdBal">₹0</div><svg class="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20h4L18 10l-4-4L4 16v4zM13 7l4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   <div class="sectionh"><div class="t">Matches</div></div>
   <div id="todayMatches"></div>
-  <div class="addrow"><div>Adding to: <b id="atNow">General</b></div><button class="ar-ch" onclick="openMatchPicker()">Change</button></div>
-  <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add Trade</button>
+  <div class="addrow"><div>Adding to <b id="atNow">General</b></div><button class="ar-ch" onclick="openMatchPicker()">Change match</button></div>
+  <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Add trade</button>
   <div class="sectionh"><div class="t">Activity</div></div>
   <div id="todayList"></div>
 </section>
@@ -405,70 +425,64 @@
   <div class="hdr">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>Dashboard</h1>
-    <div class="ico" onclick="toast('No new notifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 01-3.4 0" stroke-linecap="round"/></svg></div>
     <div class="av" id="dashAv" onclick="go('settings')">SK</div>
   </div>
   <div class="hero">
-    <svg class="wave" viewBox="0 0 440 70" preserveAspectRatio="none"><path d="M0 40 Q110 10 220 36 T440 30 V70 H0 Z" fill="var(--acc)" opacity="0.08"/><path d="M0 48 Q120 22 240 44 T440 40 V70 H0 Z" fill="var(--acc)" opacity="0.07"/></svg>
-    <div class="lbl">Net Position <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div>
-    <div class="big n" id="dashNet">₹0</div>
-    <div class="sub">(Withdraw + Playable) − Deposit</div>
+    <div class="hlbl">Net position<svg class="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" onclick="explainNet()"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div>
+    <div class="big flat" id="dashNet">₹0</div>
+    <div class="hsub">What you've taken out plus what's left, minus what you put in.</div>
   </div>
   <div class="trio">
-    <div class="mini"><div class="chipic y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h3.5a1.5 1.5 0 010 3h-3M10 13.5h3.5" stroke-linecap="round"/></svg></div><div class="v" id="dDep">₹0</div><div class="k">Deposit</div></div>
-    <div class="mini"><div class="chipic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="v" id="dWd">₹0</div><div class="k">Withdraw</div></div>
-    <div class="mini"><div class="chipic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div class="v" id="dBal">₹0</div><div class="k">Playable</div></div>
-  </div>
-  <div class="statcard">
-    <div class="c"><div class="k">Wins</div><div class="v g" id="dWin">0</div></div>
-    <div class="c"><div class="k">Losses</div><div class="v r" id="dLoss">0</div></div>
-    <div class="c"><div class="k">Win Rate</div><div class="v" id="dRate">0%</div></div>
+    <div class="mini"><div class="v" id="dDep">₹0</div><div class="k">Deposited</div></div>
+    <div class="mini"><div class="v" id="dWd">₹0</div><div class="k">Withdrawn</div></div>
+    <div class="mini"><div class="v" id="dBal">₹0</div><div class="k">Playable</div></div>
   </div>
   <div class="chartbox">
-    <div class="ct"><span>Net over trades</span><b id="dTrend">₹0</b></div>
+    <div class="ct"><span class="ctl">Net over trades</span><b id="dTrend" class="tnum">₹0</b></div>
     <div id="dashChart"></div>
   </div>
-  <div class="pl2">
-    <div class="plc g"><div class="k">Total Profit</div><div class="v" id="dProfit">₹0</div></div>
-    <div class="plc r"><div class="k">Total Loss</div><div class="v" id="dLost">₹0</div></div>
+  <div class="split2">
+    <div class="splitc g"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Total profit</div><div class="v tnum" id="dProfit">₹0</div></div>
+    <div class="splitc r"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Total loss</div><div class="v tnum" id="dLost">₹0</div></div>
+  </div>
+  <div class="statstrip">
+    <div class="c"><div class="k">Wins</div><div class="v up" id="dWin">0</div></div>
+    <div class="c"><div class="k">Losses</div><div class="v down" id="dLoss">0</div></div>
+    <div class="c"><div class="k">Win rate</div><div class="v" id="dRate">0%</div></div>
   </div>
   <div class="trio">
-    <div class="mini"><div class="v" style="color:var(--loss)" id="dBig">₹0</div><div class="k">Biggest Loss</div></div>
-    <div class="mini"><div class="v" id="dStreak">0</div><div class="k">Best Streak</div></div>
-    <div class="mini"><div class="v" id="dAvg">₹0</div><div class="k">Avg Trade</div></div>
+    <div class="mini"><div class="v tnum" style="color:var(--down-ink)" id="dBig">₹0</div><div class="k">Biggest loss</div></div>
+    <div class="mini"><div class="v" id="dStreak">0</div><div class="k">Best streak</div></div>
+    <div class="mini"><div class="v tnum" id="dAvg">₹0</div><div class="k">Avg trade</div></div>
   </div>
-  <div class="pair">
-    <button class="btn b-acc" onclick="go('addtrade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Trade</button>
-    <button class="btn b-dep" onclick="openMoney('deposit')">Deposit</button>
-  </div>
-  <div class="sectionh"><div class="t">Recent</div><div class="v" onclick="go('history')">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="sectionh"><div class="t">Recent</div><div class="v" onclick="go('history')">All trades <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   <div id="recentList"></div>
 </section>
 
 <!-- ADD TRADE -->
 <section class="scr" id="s-addtrade">
-  <div class="hdr c"><div class="back" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Add Trade</h1><div style="width:38px"></div></div>
-  <div class="matchbar" onclick="openMatchPicker()" style="margin-top:10px">
-    <div><div class="mb-k">Match</div><div class="mb-n" id="atMatchName">General</div></div>
-    <div class="mb-change">Change ›</div>
+  <div class="hdr c"><div class="back" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Add trade</h1><div style="width:38px"></div></div>
+  <div class="balbar" onclick="openMatchPicker()" style="margin-top:12px;cursor:pointer">
+    <div class="bl">Match<small id="atMatchName">General</small></div>
+    <div class="right"><span style="font-size:13px;font-weight:700;color:var(--muted)">Change</span><svg class="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div>
   </div>
   <div class="wl">
-    <button class="win on" id="twWin" onclick="setTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4v4h2M18 9h2v4h-2M8 4h8v5a4 4 0 01-8 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button>
-    <button class="loss" id="twLoss" onclick="setTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round"/></svg>Lost</button>
+    <button class="win on" id="twWin" onclick="setTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button>
+    <button class="loss" id="twLoss" onclick="setTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Lost</button>
   </div>
   <div class="field"><label>Amount (₹)</label><input id="tAmt" type="number" inputmode="decimal" placeholder="500" oninput="updHint()"></div>
-  <div class="field"><label>Date &amp; Time</label><input id="tWhen" type="datetime-local"></div>
-  <div class="field"><label>Note (optional)</label><textarea id="tNote" rows="3" placeholder="e.g. match / odds, cashout"></textarea></div>
-  <div class="hintbox" id="stakeHint">Suggested stake: <b>₹500</b></div>
-  <button class="btn b-acc" id="saveTradeBtn" onclick="saveTrade()">Save Trade</button>
+  <div class="field"><label>Date &amp; time</label><input id="tWhen" type="datetime-local"></div>
+  <div class="field"><label>Note (optional)</label><textarea id="tNote" rows="3" placeholder="Odds, cashout, anything worth remembering"></textarea></div>
+  <div class="hintbox" id="stakeHint">Suggested stake <b>₹500</b></div>
+  <button class="btn b-acc" id="saveTradeBtn" onclick="saveTrade()">Save trade</button>
 </section>
 
 <!-- HISTORY -->
 <section class="scr" id="s-history">
   <div class="hdr"><h1>History</h1><div class="ico" onclick="exportCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-  <div class="seg" style="margin-bottom:12px">
-    <button id="hvMatch" class="on" onclick="setHView('match')">By Match</button>
-    <button id="hvAll" onclick="setHView('all')">All</button>
+  <div class="seg">
+    <button id="hvMatch" class="on" onclick="setHView('match')">By match</button>
+    <button id="hvAll" onclick="setHView('all')">All entries</button>
   </div>
   <div class="filterbar" id="filterBar">
     <button class="on" data-f="all" onclick="setFilter('all')">All</button>
@@ -482,13 +496,13 @@
     <select id="sortSel" onchange="setSort(this.value)">
       <option value="new">Newest first</option>
       <option value="old">Oldest first</option>
-      <option value="hi">Amount: high → low</option>
-      <option value="lo">Amount: low → high</option>
+      <option value="hi">Amount: high to low</option>
+      <option value="lo">Amount: low to high</option>
     </select>
   </div>
-  <div class="pl2">
-    <div class="plc a"><div class="k">Win Rate</div><div class="v" id="hiRate">0%</div></div>
-    <div class="plc g" id="hiNetCard"><div class="k">Net P/L</div><div class="v" id="hiNet">₹0</div></div>
+  <div class="split2">
+    <div class="splitc"><div class="k">Win rate</div><div class="v" id="hiRate">0%</div></div>
+    <div class="splitc g" id="hiNetCard"><div class="k">Net P&amp;L</div><div class="v tnum" id="hiNet">₹0</div></div>
   </div>
   <div id="historyList"></div>
 </section>
@@ -506,27 +520,26 @@
     <div class="list"><div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6L5 5M18 6l1-1M6 18l-1 1M18 18l1 1"/><circle cx="12" cy="12" r="4"/></svg></div><div class="sl"><div class="n">Theme</div></div><div class="themeseg" id="themeSeg"><button data-t="system" onclick="setTheme('system')">Auto</button><button data-t="light" onclick="setTheme('light')">Light</button><button data-t="dark" onclick="setTheme('dark')">Dark</button></div></div></div>
   </div>
   <div class="grp">
-    <div class="gt">Trading</div>
+    <div class="gt">Staking</div>
     <div class="list">
-      <div class="set" onclick="editCfg('base','Base Stake')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12V7H4v10h8"/><circle cx="12" cy="12" r="2"/></svg></div><div class="sl"><div class="n">Base Stake</div><div class="d">Normal suggested amount</div></div><div class="sv" id="cBase">₹500</div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
-      <div class="set" onclick="editCfg('red','Stake After a Loss')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m0 0l5-5m-5 5l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n">Stake After a Loss</div><div class="d">Loss ke baad chhota stake</div></div><div class="sv" id="cRed">₹300</div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="editCfg('base','Base stake')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 12V7H4v10h8"/><circle cx="12" cy="12" r="2"/></svg></div><div class="sl"><div class="n">Base stake</div><div class="d">Your normal suggested amount</div></div><div class="sv tnum" id="cBase">₹500</div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="editCfg('red','Stake after a loss')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m0 0l5-5m-5 5l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n">Stake after a loss</div><div class="d">Smaller amount to stay in control</div></div><div class="sv tnum" id="cRed">₹300</div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
     </div>
   </div>
   <div class="grp">
     <div class="gt">Data</div>
     <div class="list">
-      <div class="set" onclick="exportCSV()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M8 13h8M8 17h5"/><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">Export History (CSV)</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
-      <div class="set" onclick="resetAll()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a2 2 0 002 2h8a2 2 0 002-2l1-13M9 7V4h6v3"/></svg></div><div class="sl"><div class="n" style="color:var(--loss)">Reset Everything</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
-      <div class="set hide" id="changePwRow" onclick="openChangePw()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></div><div class="sl"><div class="n">Change Password</div><div class="d">Logged-in rehte hue, bina email</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
-      <div class="set hide" id="logoutRow" onclick="logout()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n" style="color:var(--loss)">Log out</div></div></div>
+      <div class="set" onclick="exportCSV()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M8 13h8M8 17h5"/><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">Export history</div><div class="d">Download a CSV of everything</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="resetAll()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13a2 2 0 002 2h8a2 2 0 002-2l1-13M9 7V4h6v3"/></svg></div><div class="sl"><div class="n" style="color:var(--down-ink)">Reset everything</div><div class="d">Delete all entries permanently</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set hide" id="changePwRow" onclick="openChangePw()"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg></div><div class="sl"><div class="n">Change password</div><div class="d">While logged in, no email needed</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set hide" id="logoutRow" onclick="logout()"><div class="si red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sl"><div class="n" style="color:var(--down-ink)">Log out</div></div></div>
     </div>
   </div>
   <div class="grp">
-    <div class="gt">App Info</div>
+    <div class="gt">App</div>
     <div class="list">
-      <div class="set" onclick="go('updates')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a2 2 0 002 2h10a2 2 0 002-2" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Updates <span id="updDot" style="display:none;width:8px;height:8px;border-radius:50%;background:var(--loss);margin-left:3px;vertical-align:middle"></span></div><div class="d">Changelog & check for updates</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
-      <div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Version</div></div><div class="sv" id="verLbl">v1.0.0</div></div>
-      <div class="set" onclick="toast('Tredger — simple, honest trade tracker.')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3v5h5M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><div class="sl"><div class="n">About Tredger</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" onclick="go('updates')"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17a2 2 0 002 2h10a2 2 0 002-2" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Updates <span id="updDot" style="display:none;width:7px;height:7px;border-radius:50%;background:var(--down-ink);margin-left:3px;vertical-align:middle"></span></div><div class="d">Changelog and check for updates</div></div><div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>
+      <div class="set" style="cursor:default"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1" stroke-linecap="round"/></svg></div><div class="sl"><div class="n">Version</div></div><div class="sv" id="verLbl">v1.1.0</div></div>
     </div>
   </div>
 </section>
@@ -535,10 +548,10 @@
 <section class="scr" id="s-updates">
   <div class="hdr c"><div class="back" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Updates</h1><div style="width:38px"></div></div>
   <div id="updBanner"></div>
-  <div class="card pad" style="text-align:center;margin-bottom:16px">
-    <div style="font-size:13px;color:var(--muted)">Current version</div>
-    <div style="font-size:28px;font-weight:800;margin:4px 0">v<span id="updVer">1.0.0</span></div>
-    <button class="btn b-ghost" id="updCheck" onclick="checkUpdate()" style="margin-top:6px">Check for updates</button>
+  <div class="card pad" style="text-align:center;margin-bottom:18px">
+    <div style="font-size:12.5px;color:var(--muted);font-weight:600">Current version</div>
+    <div style="font-size:28px;font-weight:800;margin:4px 0;letter-spacing:-.02em">v<span id="updVer">1.1.0</span></div>
+    <button class="btn b-ghost" id="updCheck" onclick="checkUpdate()" style="margin-top:8px">Check for updates</button>
   </div>
   <div class="grp"><div class="gt">What's new</div><div id="changelog"></div></div>
 </section>
@@ -556,12 +569,11 @@
 
 <script>
 /* ============================================================
-   CONFIG — paste your Supabase project values to turn on
-   cloud login + database sync. Leave BOTH empty to run in
-   local-only mode (no login, data saved on this device).
+   CONFIG — Supabase keys turn on cloud login + sync.
+   Leave BOTH empty for local-only mode (no login).
    ============================================================ */
-const SB_URL  = "https://vhhulikcjbwyotxsuvjc.supabase.co";      // e.g. https://xxxx.supabase.co
-const SB_ANON = "sb_publishable_wqVXTPhQ2M_xtaelZ7G6Fg_7bLuAmYH";     // your anon public key
+const SB_URL  = "https://vhhulikcjbwyotxsuvjc.supabase.co";
+const SB_ANON = "sb_publishable_wqVXTPhQ2M_xtaelZ7G6Fg_7bLuAmYH";
 const CLOUD = !!(SB_URL && SB_ANON);
 
 const F=n=>(n<0?'−₹':'₹')+Math.abs(Math.round(n*100)/100).toLocaleString('en-IN');
@@ -570,6 +582,17 @@ const DEF={base:500,red:300};
 let entries=[], cfg={...DEF}, profile={name:'Sachin',email:'local account'};
 let tw='win', filter='all', sort='new', backTo='today', sb=null, user=null, authM='login';
 let activeMatch=null, hview='match', viewDay=null;
+
+/* ---------- line icons ---------- */
+const IC={
+  win:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  loss:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  deposit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  withdraw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10m0 0l-4 4m4-4l4 4M5 4h14" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  adjust:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 8h9M18 8h1M5 16h1M10 16h9" stroke-linecap="round"/><circle cx="16" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg>'
+};
+
+/* ---------- date helpers ---------- */
 function tsDay(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function eDay(e){return e.mdate||tsDay(e.ts);}
 function yesterStr(){const d=new Date();d.setDate(d.getDate()-1);return tsDay(d.getTime());}
@@ -581,21 +604,23 @@ function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 function dispDate(s){if(!s)return'';const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
 function mName(e){return e.match||'(no match)';}
 function mMdate(e){return e.mdate||'';}
+
+/* ---------- active match ---------- */
 function loadActive(){try{activeMatch=JSON.parse(localStorage.getItem('gr_active')||'null');}catch(e){activeMatch=null;}if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};}
 function saveActive(){try{localStorage.setItem('gr_active',JSON.stringify(activeMatch));}catch(e){}}
 function matchList(){const seen={},arr=[];for(let i=entries.length-1;i>=0;i--){const e=entries[i];if(e.type!=='win'&&e.type!=='loss')continue;const k=mName(e)+'|'+mMdate(e);if(seen[k])continue;seen[k]=1;arr.push({name:mName(e),mdate:mMdate(e)});}return arr;}
 function matchEntries(name,mdate){return entries.filter(e=>(e.type==='win'||e.type==='loss')&&mName(e)===name&&mMdate(e)===mdate);}
 function matchNet(list){return list.reduce((a,e)=>a+(e.type==='win'?e.amount:-e.amount),0);}
-function pickMatch(enc,mdate){activeMatch={name:decodeURIComponent(enc),mdate};saveActive();closeSheet();render();updateAtMatch();toast('Match: '+activeMatch.name);}
+function pickMatch(enc,mdate){activeMatch={name:decodeURIComponent(enc),mdate};saveActive();closeSheet();render();updateAtMatch();toast('Match set: '+activeMatch.name);}
 function updateAtMatch(){const n=activeMatch?activeMatch.name:'General';if($('atMatchName'))$('atMatchName').textContent=n;if($('atNow'))$('atNow').textContent=n;}
 function openMatchPicker(){
   const ms=matchList();
-  const items=ms.map(m=>{const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="mpick" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mpn">${m.name.replace(/</g,'&lt;')}</div><div class="mpd">${dispDate(m.mdate)||'—'}</div></div>${act?'<span class="mpok">✓ active</span>':''}</div>`;}).join('');
-  $('sheet').innerHTML=`<h2>Choose Match</h2>${items||'<div class="empty" style="padding:18px">Abhi koi match nahi</div>'}<div class="hr2"></div><div class="field"><label>New match name</label><input id="nmName" type="text" placeholder="e.g. IND vs AUS" autocapitalize="words"></div><div class="field"><label>Match date</label><input id="nmDate" type="date"></div><button class="btn b-acc" onclick="createMatch()">+ Create &amp; select</button>`;
+  const items=ms.map(m=>{const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">active</span>':''}</div><div class="mr-d">${dispDate(m.mdate)||'—'}</div></div></div>`;}).join('');
+  $('sheet').innerHTML=`<h2>Choose match</h2>${items||'<div class="empty">No matches yet. Create your first below.</div>'}<div class="sectionh" style="margin-top:18px"><div class="t">New match</div></div><div class="field"><label>Match name</label><input id="nmName" type="text" placeholder="e.g. IND vs AUS" autocapitalize="words"></div><div class="field"><label>Match date</label><input id="nmDate" type="date"></div><button class="btn b-acc" onclick="createMatch()">Create &amp; select</button>`;
   openSheet();setTimeout(()=>{const d=$('nmDate');if(d)d.value=(activeMatch&&activeMatch.mdate)||todayStr();$('nmName').focus();},60);
 }
-function createMatch(){const n=$('nmName').value.trim();if(!n){toast('Match ka naam daal');return;}const d=$('nmDate').value||todayStr();activeMatch={name:n,mdate:d};saveActive();closeSheet();render();updateAtMatch();toast('Match "'+n+'" ready');}
-function setHView(v){hview=v;$('hvMatch').classList.toggle('on',v==='match');$('hvAll').classList.toggle('on',v==='all');$('filterBar').style.display=v==='all'?'flex':'none';document.querySelector('.sortrow').style.display=v==='all'?'flex':'none';renderHistory();}
+function createMatch(){const n=$('nmName').value.trim();if(!n){toast('Enter a match name');return;}const d=$('nmDate').value||todayStr();activeMatch={name:n,mdate:d};saveActive();closeSheet();render();updateAtMatch();toast('Match "'+n+'" ready');}
+function setHView(v){hview=v;$('hvMatch').classList.toggle('on',v==='match');$('hvAll').classList.toggle('on',v==='all');$('filterBar').style.display=v==='all'?'flex':'none';document.querySelector('#s-history .sortrow').style.display=v==='all'?'flex':'none';renderHistory();}
 
 /* ---------- theme ---------- */
 function setTheme(t){localStorage.setItem('gr_theme',t);applyTheme();}
@@ -604,109 +629,169 @@ function applyTheme(){
   if(t==='system')document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',t);
   document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const dark=t==='dark'||(t==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?'#090B0E':'#EDEFF2');
 }
 
-/* ---------- local prefs (always device-level) ---------- */
+/* ---------- prefs ---------- */
 function loadPrefs(){try{cfg={...DEF,...JSON.parse(localStorage.getItem('gr_cfg')||'{}')};}catch(e){cfg={...DEF};}}
 function savePrefs(){localStorage.setItem('gr_cfg',JSON.stringify(cfg));}
 
-/* ---------- data layer (cloud or local) ---------- */
+/* ---------- offline sync queue ---------- */
+const QKEY='gr_queue';
+function qGet(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]');}catch(e){return[];}}
+function qSet(a){try{localStorage.setItem(QKEY,JSON.stringify(a));}catch(e){}}
+function qAdd(op){const a=qGet();a.push(op);qSet(a);}
+async function flushQueue(){
+  if(!(CLOUD&&user))return;
+  const a=qGet();if(!a.length)return;
+  const rest=[];let did=0;
+  for(const op of a){
+    try{
+      if(op.k==='add'){
+        const {data,error}=await sb.from('entries').insert({type:op.e.type,amount:op.e.amount,note:op.e.note||'',created_at:new Date(op.e.ts).toISOString(),match:op.e.match||'',mdate:op.e.mdate||null}).select().single();
+        if(error)throw error;
+        const ex=entries.find(x=>String(x.id)===String(op.tmp));if(ex){ex.id=data.id;delete ex.pending;}
+        did++;
+      }else if(op.k==='del'){
+        if(!String(op.id).startsWith('p')){const {error}=await sb.from('entries').delete().eq('id',op.id);if(error)throw error;}
+        did++;
+      }else if(op.k==='upd'){
+        if(!String(op.id).startsWith('p')){const {error}=await sb.from('entries').update(op.upd).eq('id',op.id);if(error)throw error;}
+        did++;
+      }
+    }catch(e){rest.push(op);}
+  }
+  qSet(rest);
+  try{localStorage.setItem('gr_cache',JSON.stringify(entries));}catch(e){}
+  if(did&&!rest.length){render();toast('Synced to cloud');}
+}
+
+/* ---------- data layer ---------- */
 async function dataLoad(){
   if(CLOUD && user){
+    await flushQueue();
     let data,error;
     try{({data,error}=await sb.from('entries').select('*').order('created_at',{ascending:true}));}catch(e){error=e;}
-    if(error){try{entries=JSON.parse(localStorage.getItem('gr_cache')||'[]');}catch(e){entries=[];}setTimeout(()=>toast('Offline — saved data dikha raha'),800);return;}
+    if(error){try{entries=JSON.parse(localStorage.getItem('gr_cache')||'[]');}catch(e){entries=[];}setTimeout(()=>toast('Offline — showing saved data'),800);return;}
     entries=(data||[]).map(r=>({id:r.id,type:r.type,amount:+r.amount,note:r.note||'',ts:new Date(r.created_at).getTime(),match:r.match||'',mdate:r.mdate||''}));
+    // keep any still-unsynced offline adds visible
+    const pend=qGet().filter(o=>o.k==='add').map(o=>({...o.e,pending:true}));
+    for(const p of pend){if(!entries.some(x=>String(x.id)===String(p.id)))entries.push(p);}
+    entries.sort((a,b)=>a.ts-b.ts);
     localStorage.setItem('gr_cache',JSON.stringify(entries));
   }else{
     try{entries=JSON.parse(localStorage.getItem(CLOUD?'gr_cache':'gr_local')||'[]');}catch(e){entries=[];}
   }
 }
+function persist(){localStorage.setItem(CLOUD?'gr_cache':'gr_local',JSON.stringify(entries));}
 async function dataAdd(e){
   if(CLOUD && user){
-    const {data,error}=await sb.from('entries').insert({type:e.type,amount:e.amount,note:e.note,created_at:new Date(e.ts).toISOString(),match:e.match||'',mdate:e.mdate||null}).select().single();
-    if(error){toast('Save error: '+error.message);return false;}
-    e.id=data.id;entries.push(e);entries.sort((a,b)=>a.ts-b.ts);localStorage.setItem('gr_cache',JSON.stringify(entries));
+    try{
+      const {data,error}=await sb.from('entries').insert({type:e.type,amount:e.amount,note:e.note,created_at:new Date(e.ts).toISOString(),match:e.match||'',mdate:e.mdate||null}).select().single();
+      if(error)throw error;
+      e.id=data.id;
+    }catch(err){
+      e.id='p'+Date.now()+Math.random().toString(36).slice(2,5);e.pending=true;
+      qAdd({k:'add',tmp:e.id,e:{type:e.type,amount:e.amount,note:e.note,ts:e.ts,match:e.match,mdate:e.mdate}});
+      setTimeout(()=>toast('Saved offline — will sync when online'),300);
+    }
+    entries.push(e);entries.sort((a,b)=>a.ts-b.ts);persist();
   }else{
-    e.id='l'+Date.now()+Math.random().toString(36).slice(2,5);entries.push(e);entries.sort((a,b)=>a.ts-b.ts);localStorage.setItem('gr_local',JSON.stringify(entries));
+    e.id='l'+Date.now()+Math.random().toString(36).slice(2,5);entries.push(e);entries.sort((a,b)=>a.ts-b.ts);persist();
   }
   return true;
 }
 async function dataDel(id){
-  entries=entries.filter(e=>e.id!==id);
-  if(CLOUD && user){await sb.from('entries').delete().eq('id',id);localStorage.setItem('gr_cache',JSON.stringify(entries));}
-  else localStorage.setItem('gr_local',JSON.stringify(entries));
+  entries=entries.filter(e=>String(e.id)!==String(id));persist();
+  if(CLOUD && user){
+    if(String(id).startsWith('p')){qSet(qGet().filter(op=>op.tmp!==id));}
+    else{try{const {error}=await sb.from('entries').delete().eq('id',id);if(error)throw error;}catch(e){qAdd({k:'del',id});}}
+  }
 }
 async function dataUpdate(id,patch){
   const e=entries.find(x=>String(x.id)===String(id));if(!e)return false;
+  Object.assign(e,patch);entries.sort((a,b)=>a.ts-b.ts);persist();
   if(CLOUD && user){
-    const upd={type:patch.type,amount:patch.amount,note:(patch.note!==undefined?patch.note:e.note)||'',created_at:new Date(patch.ts).toISOString(),match:(patch.match!==undefined?patch.match:e.match)||'',mdate:((patch.mdate!==undefined?patch.mdate:e.mdate)||null)};
-    const {error}=await sb.from('entries').update(upd).eq('id',id);
-    if(error){toast('Update error: '+error.message);return false;}
+    const upd={type:e.type,amount:e.amount,note:e.note||'',created_at:new Date(e.ts).toISOString(),match:e.match||'',mdate:e.mdate||null};
+    if(String(id).startsWith('p')){const q=qGet();const op=q.find(o=>o.tmp===id);if(op){op.e={...op.e,type:e.type,amount:e.amount,note:e.note,ts:e.ts,match:e.match,mdate:e.mdate};qSet(q);}}
+    else{try{const {error}=await sb.from('entries').update(upd).eq('id',id);if(error)throw error;}catch(err){const q=qGet().filter(o=>!(o.k==='upd'&&String(o.id)===String(id)));q.push({k:'upd',id,upd});qSet(q);}}
   }
-  Object.assign(e,patch);
-  entries.sort((a,b)=>a.ts-b.ts);
-  localStorage.setItem(CLOUD?'gr_cache':'gr_local',JSON.stringify(entries));
   return true;
 }
 async function dataClear(){
-  if(CLOUD && user){await sb.from('entries').delete().eq('user_id',user.id);localStorage.removeItem('gr_cache');}
+  if(CLOUD && user){try{await sb.from('entries').delete().eq('user_id',user.id);}catch(e){}localStorage.removeItem('gr_cache');qSet([]);}
   else localStorage.removeItem('gr_local');
   entries=[];
 }
 
 /* ---------- computed ---------- */
-function startOfToday(){const d=new Date();d.setHours(0,0,0,0);return d.getTime();}
-function totals(list){list=list||entries;let dep=0,wd=0,tn=0,adj=0;for(const e of list){if(e.type==='deposit')dep+=e.amount;else if(e.type==='withdraw')wd+=e.amount;else if(e.type==='win')tn+=e.amount;else if(e.type==='loss')tn-=e.amount;else if(e.type==='adjust')adj+=e.amount;}return{dep,wd,bal:dep-wd+tn+adj,net:tn,adj};}
+function totals(list){list=list||entries;let dep=0,wd=0,tn=0,adj=0;for(const e of list){if(e.type==='deposit')dep+=e.amount;else if(e.type==='withdraw')wd+=e.amount;else if(e.type==='win')tn+=e.amount;else if(e.type==='loss')tn-=e.amount;else if(e.type==='adjust')adj+=e.amount;}return{dep,wd,bal:dep-wd+tn+adj,net:tn,adj,real:tn+adj};}
 const trades=list=>(list||entries).filter(e=>e.type==='win'||e.type==='loss');
 const lastTrade=()=>{for(let i=entries.length-1;i>=0;i--){if(entries[i].type==='win'||entries[i].type==='loss')return entries[i];}return null;};
 function suggestStake(){const l=lastTrade(),t=totals();let s=(l&&l.type==='loss')?cfg.red:cfg.base;if(t.bal>0)s=Math.min(s,t.bal);return s;}
 function netSeries(list){const s=[];let r=0;for(const e of list){if(e.type==='win'){r+=e.amount;s.push(r);}else if(e.type==='loss'){r-=e.amount;s.push(r);}}return s;}
 
 function chart(el,series){
-  const h=150,w=320,pad=10;
-  if(!series||series.length<2){el.innerHTML='<div class="chart-empty">Thode trades ke baad trend yahan</div>';return;}
+  const w=320,h=148,pad=12,bottom=16;
+  if(!series||series.length<2){el.innerHTML='<div class="chart-empty">Your net trend shows up here after a few trades.</div>';return;}
   const n=series.length,min=Math.min(...series,0),max=Math.max(...series,0),rng=(max-min)||1;
+  const x=i=>pad+i*(w-2*pad)/(n-1),y=v=>h-bottom-((v-min)/rng)*(h-pad-bottom);
+  let d='';series.forEach((v,i)=>{d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';});
+  const area=d+`L ${x(n-1).toFixed(1)} ${(h-bottom).toFixed(1)} L ${x(0).toFixed(1)} ${(h-bottom).toFixed(1)} Z`;
+  const up=series[n-1]>=0,col=up?'var(--up)':'var(--down)',gid=up?'gcUp':'gcDn';
+  el.innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.16"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" y1="${y(0).toFixed(1)}" x2="${w}" y2="${y(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="2 4"/>
+    <path d="${area}" fill="url(#${gid})"/>
+    <path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(n-1).toFixed(1)}" cy="${y(series[n-1]).toFixed(1)}" r="3.2" fill="${col}"/>
+  </svg>`;
+}
+function spark(el,series){
+  const w=96,h=40,pad=3;
+  if(!series||series.length<2){el.innerHTML='';return;}
+  const n=series.length,min=Math.min(...series),max=Math.max(...series),rng=(max-min)||1;
   const x=i=>pad+i*(w-2*pad)/(n-1),y=v=>h-pad-((v-min)/rng)*(h-2*pad);
   let d='';series.forEach((v,i)=>{d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';});
-  const a=d+`L ${x(n-1).toFixed(1)} ${h-pad} L ${x(0).toFixed(1)} ${h-pad} Z`;
-  const up=series[n-1]>=0,col=up?'var(--win)':'var(--loss)',fill=up?'rgba(22,163,74,.14)':'rgba(239,68,68,.14)';
-  el.innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><line x1="0" y1="${y(0).toFixed(1)}" x2="${w}" y2="${y(0).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/><path d="${a}" fill="${fill}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(n-1).toFixed(1)}" cy="${y(series[n-1]).toFixed(1)}" r="4" fill="${col}"/></svg>`;
+  const up=series[n-1]>=series[0],col=up?'var(--up)':'var(--down)';
+  el.innerHTML=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>`;
 }
 
 /* ---------- render ---------- */
-const TITLES={win:'Trade Won',loss:'Trade Lost',deposit:'Deposit',withdraw:'Withdraw',adjust:'Balance adjusted'};
-const SYM={win:'🏆',loss:'✕',deposit:'₹',withdraw:'↑',adjust:'⚖'};
+const TITLES={win:'Trade won',loss:'Trade lost',deposit:'Deposit',withdraw:'Withdraw',adjust:'Balance adjusted'};
 const SGN={win:'+',loss:'−',deposit:'+',withdraw:'−',adjust:'+'};
 function timeStr(ts){return new Date(ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
 function row(e){const t=e.type;const tag=(t==='win'||t==='loss')&&e.match?` <span class="rmatch">${e.match.replace(/</g,'&lt;')}</span>`:'';
+  const pend=e.pending?' <span class="pend">• syncing</span>':'';
   const sgn=t==='adjust'?(e.amount>=0?'+':'−'):SGN[t];
   const amt=t==='adjust'?F(Math.abs(e.amount)):F(e.amount);
-  return `<div class="item" onclick="openEdit('${e.id}')"><div class="dot ${t}">${SYM[t]}</div><div class="mid"><div class="tt">${TITLES[t]}${tag}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t}">${sgn}${amt}</div><svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>`;}
+  return `<div class="item" onclick="openEdit('${e.id}')"><div class="dot ${t}">${IC[t]}</div><div class="mid"><div class="tt">${TITLES[t]}${tag}${pend}</div><div class="tm">${timeStr(e.ts)}${e.note?' · '+e.note.replace(/</g,'&lt;'):''}</div></div><div class="rt"><div class="amt ${t} tnum">${sgn}${amt}</div><svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6" stroke-linecap="round"/></svg></div></div>`;}
+function bigClass(v){return 'big '+(v>0?'up':v<0?'down':'flat');}
 
 function render(){
   const all=totals();
-  // day view (match-wise + whole-day total, any day)
   if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};
   if(!viewDay)viewDay=todayStr();
   const vd=viewDay;
-  $('dayLabel').textContent=dayFriendly(vd);
+  $('dayLabel').innerHTML=dayFriendly(vd)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg>';
   $('daySub').textContent=dispDate(vd)+', '+vd.slice(0,4);
   $('dayWord').textContent=dayFriendly(vd).toLowerCase();
   $('dnext').disabled=(vd>=todayStr());
   updateAtMatch();
   const dayTr=entries.filter(e=>(e.type==='win'||e.type==='loss')&&eDay(e)===vd);
   const dNet=matchNet(dayTr), dW=dayTr.filter(e=>e.type==='win').length, dL=dayTr.length-dW;
-  const tn=$('tdNet');tn.textContent=F(dNet);tn.className='big '+(dNet>0?'g':dNet<0?'r':'n');
+  const tn=$('tdNet');tn.textContent=F(dNet);tn.className=bigClass(dNet);
   $('tdWon').textContent=dW;$('tdLost').textContent=dL;$('tdRate').textContent=(dayTr.length?Math.round(dW/dayTr.length*100):0)+'%';
-  const bb=$('tdBal');bb.textContent=F(all.bal);bb.className='bv'+(all.bal<0?' r':'');
+  const bb=$('tdBal');bb.textContent=F(all.bal);bb.className='bv tnum'+(all.bal<0?' down':'');
+  spark($('todaySpark'),netSeries([...dayTr].sort((a,b)=>a.ts-b.ts)));
   const dms=matchList().filter(m=>m.mdate===vd);
-  $('todayMatches').innerHTML=dms.length?dms.map(m=>{const me=matchEntries(m.name,m.mdate),net=matchNet(me),act=activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">live</span>':''}</div><div class="mr-d">${me.length} trades</div></div><div class="mr-net ${net<0?'r':'g'}">${F(net)}</div></div>`;}).join(''):'<div class="empty" style="padding:16px">Is din koi match nahi.</div>';
+  $('todayMatches').innerHTML=dms.length?dms.map(m=>{const me=matchEntries(m.name,m.mdate),net=matchNet(me),act=activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">live</span>':''}</div><div class="mr-d">${me.length} trade${me.length===1?'':'s'}</div></div><div class="mr-net ${net<0?'down':'up'} tnum">${F(net)}</div></div>`;}).join(''):'<div class="empty">No matches on this day yet.</div>';
   const dayAll=entries.filter(e=>eDay(e)===vd);
-  $('todayList').innerHTML=dayAll.length?('<div class="led">'+[...dayAll].sort((a,b)=>b.ts-a.ts).map(e=>row(e)).join('')+'</div>'):'<div class="empty">Is din koi activity nahi.</div>';
+  $('todayList').innerHTML=dayAll.length?('<div class="led">'+[...dayAll].sort((a,b)=>b.ts-a.ts).map(e=>row(e)).join('')+'</div>'):'<div class="empty">No activity on this day yet.</div>';
 
   // dashboard
-  const dn=$('dashNet');dn.textContent=F(all.net);dn.className='big '+(all.net>0?'g':all.net<0?'r':'n');
+  const dn=$('dashNet');dn.textContent=F(all.real);dn.className=bigClass(all.real);
   $('dDep').textContent=F(all.dep);$('dWd').textContent=F(all.wd);$('dBal').textContent=F(all.bal);
   const st=trades(),w=st.filter(e=>e.type==='win'),l=st.filter(e=>e.type==='loss');
   $('dWin').textContent=w.length;$('dLoss').textContent=l.length;$('dRate').textContent=(st.length?Math.round(w.length/st.length*100):0)+'%';
@@ -715,31 +800,29 @@ function render(){
   $('dBig').textContent=F(l.length?Math.max(...l.map(e=>e.amount)):0);
   let best=0,cur=0;for(const e of st){if(e.type==='win'){cur++;best=Math.max(best,cur);}else cur=0;}
   $('dStreak').textContent=best;$('dAvg').textContent=F(st.length?Math.round((profit-lost)/st.length):0);
-  $('dTrend').textContent=F(all.net);$('dTrend').style.color=all.net<0?'var(--loss)':'var(--win)';
-  chart($('dashChart'),netSeries(entries));
-  $('recentList').innerHTML=st.length?('<div class="led">'+st.slice(-3).reverse().map(e=>row(e,false)).join('')+'</div>'):'<div class="empty">Abhi koi trade nahi</div>';
+  $('dTrend').textContent=F(all.net);$('dTrend').style.color=all.net<0?'var(--down-ink)':'var(--up-ink)';
+  chart($('dashChart'),netSeries(st));
+  $('recentList').innerHTML=st.length?('<div class="led">'+st.slice(-4).reverse().map(e=>row(e)).join('')+'</div>'):'<div class="empty">No trades yet. Add your first from Today.</div>';
 
-  // history
   renderHistory();
 
-  // settings
   $('cBase').textContent=F(cfg.base);$('cRed').textContent=F(cfg.red);
   const initials=(profile.name||'U').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'U';
   $('pAv').textContent=initials;$('dashAv').textContent=initials;
   $('pName').textContent=profile.name||'User';$('pEmail').textContent=profile.username?('@'+profile.username):'local account';
-  $('stakeHint').innerHTML='Suggested stake: <b>'+F(suggestStake())+'</b>';
+  $('stakeHint').innerHTML='Suggested stake <b>'+F(suggestStake())+'</b>';
 }
 function renderHistory(){
   const st=trades(),w=st.filter(e=>e.type==='win'),l=st.filter(e=>e.type==='loss');
   const net=w.reduce((a,e)=>a+e.amount,0)-l.reduce((a,e)=>a+e.amount,0);
   $('hiRate').textContent=(st.length?Math.round(w.length/st.length*100):0)+'%';
-  $('hiNet').textContent=F(net);$('hiNetCard').className='plc '+(net<0?'r':'g');
+  $('hiNet').textContent=F(net);$('hiNetCard').className='splitc '+(net<0?'r':'g');
   if(hview==='match'){
     const ms=matchList();
-    if(!ms.length){$('historyList').innerHTML='<div class="empty">Abhi koi match nahi</div>';return;}
+    if(!ms.length){$('historyList').innerHTML='<div class="empty">No matches yet.</div>';return;}
     let h='';
     for(const m of ms){const me=matchEntries(m.name,m.mdate),nw=me.filter(e=>e.type==='win').length,nl=me.length-nw,mnet=matchNet(me);
-      h+=`<div class="mcard"><div class="mc-head"><div><div class="mc-n">${m.name.replace(/</g,'&lt;')}</div><div class="mc-d">${dispDate(m.mdate)||'—'} · ${nw}W ${nl}L</div></div><div class="mc-net ${mnet<0?'r':'g'}">${F(mnet)}</div></div><div class="led">${[...me].reverse().map(e=>row(e,true)).join('')}</div></div>`;}
+      h+=`<div class="mcard"><div class="mc-head"><div><div class="mc-n">${m.name.replace(/</g,'&lt;')}</div><div class="mc-d">${dispDate(m.mdate)||'—'} · ${nw}W ${nl}L</div></div><div class="mc-net ${mnet<0?'down':'up'} tnum">${F(mnet)}</div></div><div class="led">${[...me].reverse().map(e=>row(e)).join('')}</div></div>`;}
     $('historyList').innerHTML=h;return;
   }
   let list=entries.filter(e=>filter==='all'?1:e.type===filter);
@@ -747,13 +830,13 @@ function renderHistory(){
   else if(sort==='lo')list=[...list].sort((a,b)=>a.amount-b.amount);
   else if(sort==='old')list=[...list].sort((a,b)=>a.ts-b.ts);
   else list=[...list].sort((a,b)=>b.ts-a.ts);
-  if(!list.length){$('historyList').innerHTML='<div class="empty">Koi entry nahi is filter mein</div>';return;}
+  if(!list.length){$('historyList').innerHTML='<div class="empty">Nothing matches this filter yet.</div>';return;}
   if(sort==='new'||sort==='old'){
     const groups={};for(const e of list){const d=new Date(e.ts).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});(groups[d]=groups[d]||[]).push(e);}
-    let h='';for(const d in groups)h+=`<div class="datehdr">${d}</div><div class="led">${groups[d].map(e=>row(e,true)).join('')}</div>`;
+    let h='';for(const d in groups)h+=`<div class="datehdr">${d}</div><div class="led">${groups[d].map(e=>row(e)).join('')}</div>`;
     $('historyList').innerHTML=h;
   }else{
-    $('historyList').innerHTML='<div class="led">'+list.map(e=>row(e,true)).join('')+'</div>';
+    $('historyList').innerHTML='<div class="led">'+list.map(e=>row(e)).join('')+'</div>';
   }
 }
 
@@ -776,41 +859,52 @@ function setSort(s){sort=s;renderHistory();}
 
 /* ---------- actions ---------- */
 function setTW(x){tw=x;$('twWin').classList.toggle('on',x==='win');$('twLoss').classList.toggle('on',x==='loss');}
-function updHint(){$('stakeHint').innerHTML='Suggested stake: <b>'+F(suggestStake())+'</b>';}
+function updHint(){$('stakeHint').innerHTML='Suggested stake <b>'+F(suggestStake())+'</b>';}
 async function saveTrade(){
-  const v=parseFloat($('tAmt').value);if(!v||v<=0){$('tAmt').focus();return;}
+  const v=parseFloat($('tAmt').value);if(!v||v<=0){$('tAmt').focus();toast('Enter an amount');return;}
   const ts=$('tWhen').value?new Date($('tWhen').value).getTime():Date.now();
   const btn=$('saveTradeBtn');btn.innerHTML='<span class="spinner"></span>';
   if(!activeMatch)activeMatch={name:'General',mdate:todayStr()};
   const ok=await dataAdd({type:tw,amount:Math.abs(v),note:$('tNote').value.trim(),ts,match:activeMatch.name,mdate:activeMatch.mdate});
-  btn.innerHTML='Save Trade';
+  btn.innerHTML='Save trade';
   if(ok){go(backTo);toast(tw==='win'?'Trade won saved':'Trade lost saved');}
 }
 function openMoney(type){
-  $('sheet').innerHTML=`<h2>${type==='deposit'?'Add Deposit':'Add Withdraw'}</h2>
+  $('sheet').innerHTML=`<h2>${type==='deposit'?'Add deposit':'Add withdrawal'}</h2>
     <div class="field"><label>Amount (₹)</label><input id="mAmt" type="number" inputmode="decimal" placeholder="0"></div>
-    <div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn ${type==='deposit'?'b-dep':'b-wd'}" id="mBtn" onclick="saveMoney('${type}')">${type==='deposit'?'Add Deposit':'Withdraw'}</button></div>`;
+    <div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="mBtn" onclick="saveMoney('${type}')">${type==='deposit'?'Add deposit':'Withdraw'}</button></div>`;
   openSheet();setTimeout(()=>$('mAmt').focus(),250);
 }
 async function saveMoney(type){
-  const v=parseFloat($('mAmt').value);if(!v||v<=0){$('mAmt').focus();return;}
+  const v=parseFloat($('mAmt').value);if(!v||v<=0){$('mAmt').focus();toast('Enter an amount');return;}
   $('mBtn').innerHTML='<span class="spinner"></span>';
   const ok=await dataAdd({type,amount:Math.abs(v),note:'',ts:Date.now(),match:'',mdate:todayStr()});
-  if(ok){closeSheet();render();toast(type==='deposit'?'Deposit saved':'Withdraw saved');}
+  if(ok){closeSheet();render();toast(type==='deposit'?'Deposit saved':'Withdrawal saved');}
 }
-async function delEntry(id){if(!confirm('Ye entry delete karun?'))return;await dataDel(id);closeSheet();render();toast('Deleted');}
+let _undo=null,ut;
+async function delEntry(id){
+  const e=entries.find(x=>String(x.id)===String(id));if(!e)return;
+  _undo={type:e.type,amount:e.amount,note:e.note,ts:e.ts,match:e.match,mdate:e.mdate};
+  await dataDel(id);closeSheet();render();toastUndo();
+}
+function toastUndo(){
+  const el=$('toast');el.innerHTML='Entry deleted <span id="undoBtn" style="margin-left:12px;color:#fff;font-weight:800;text-decoration:underline;cursor:pointer">Undo</span>';
+  el.classList.add('on','act');clearTimeout(ut);
+  $('undoBtn').onclick=async()=>{if(_undo){await dataAdd({..._undo});_undo=null;render();}el.classList.remove('on','act');clearTimeout(ut);};
+  ut=setTimeout(()=>{el.classList.remove('on','act');},5000);
+}
 function openBalanceEdit(){
   const cur=totals().bal;
-  $('sheet').innerHTML=`<h2>Correct Balance</h2><p style="font-size:13px;color:var(--muted);text-align:center;margin:0 0 16px;line-height:1.5">Calculated: <b>${F(cur)}</b>.<br>Apna actual balance daal — difference ek adjustment entry ban jayegi (ledger sahi rahega).</p><div class="field"><label>Actual balance (₹)</label><input id="balAmt" type="number" inputmode="decimal" value="${Math.round(cur*100)/100}"></div><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="balBtn" onclick="setBalance()">Set balance</button></div>`;
+  $('sheet').innerHTML=`<h2>Correct balance</h2><p class="sheetmsg">We calculate <b>${F(cur)}</b> from your entries. Enter your real balance — the difference is saved as one adjustment so your ledger stays honest.</p><div class="field"><label>Actual balance (₹)</label><input id="balAmt" type="number" inputmode="decimal" value="${Math.round(cur*100)/100}"></div><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="balBtn" onclick="setBalance()">Set balance</button></div>`;
   openSheet();setTimeout(()=>{const i=$('balAmt');if(i){i.focus();i.select();}},250);
 }
 async function setBalance(){
-  const target=parseFloat($('balAmt').value);if(isNaN(target)){toast('Number daal');return;}
+  const target=parseFloat($('balAmt').value);if(isNaN(target)){toast('Enter a number');return;}
   const cur=totals().bal, delta=Math.round((target-cur)*100)/100;
   if(delta===0){closeSheet();toast('Already correct');return;}
   $('balBtn').innerHTML='<span class="spinner"></span>';
   const ok=await dataAdd({type:'adjust',amount:delta,note:'manual correction',ts:Date.now(),match:'',mdate:todayStr()});
-  if(ok){closeSheet();render();toast('Balance set: '+F(target));}else $('balBtn').innerHTML='Set balance';
+  if(ok){closeSheet();render();toast('Balance set to '+F(target));}else $('balBtn').innerHTML='Set balance';
 }
 let edType='win';
 function edTW(x){edType=x;const w=(x==='win'||x==='deposit');$('edWin').classList.toggle('on',w);$('edLoss').classList.toggle('on',!w);}
@@ -822,52 +916,70 @@ function openEdit(id){
   const esc=v=>(v||'').replace(/"/g,'&quot;');
   let body;
   if(isTrade){
-    body=`<div class="wl"><button class="win${e.type==='win'?' on':''}" id="edWin" onclick="edTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4v4h2M18 9h2v4h-2M8 4h8v5a4 4 0 01-8 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button><button class="loss${e.type==='loss'?' on':''}" id="edLoss" onclick="edTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round"/></svg>Lost</button></div>
+    body=`<div class="wl"><button class="win${e.type==='win'?' on':''}" id="edWin" onclick="edTW('win')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Won</button><button class="loss${e.type==='loss'?' on':''}" id="edLoss" onclick="edTW('loss')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Lost</button></div>
       <div class="field"><label>Amount (₹)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
-      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>
+      <div class="field"><label>Date &amp; time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>
       <div class="pair"><div class="field" style="margin:0"><label>Match name</label><input id="edMatch" type="text" value="${esc(e.match)}"></div><div class="field" style="margin:0"><label>Match date</label><input id="edMdate" type="date" value="${e.mdate||''}"></div></div>
       <div class="field"><label>Note</label><input id="edNote" type="text" value="${esc(e.note)}"></div>`;
   }else if(e.type==='adjust'){
-    body=`<div class="field"><label>Adjustment (₹ — + ya − dono chalega)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
-      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
+    body=`<div class="field"><label>Adjustment (₹ — + or − both work)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
+      <div class="field"><label>Date &amp; time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
   }else{
     body=`<div class="wl"><button class="win${e.type==='deposit'?' on':''}" id="edWin" onclick="edTW('deposit')">Deposit</button><button class="loss${e.type==='withdraw'?' on':''}" id="edLoss" onclick="edTW('withdraw')">Withdraw</button></div>
       <div class="field"><label>Amount (₹)</label><input id="edAmt" type="number" inputmode="decimal" value="${e.amount}"></div>
-      <div class="field"><label>Date &amp; Time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
+      <div class="field"><label>Date &amp; time</label><input id="edWhen" type="datetime-local" value="${dtv}"></div>`;
   }
-  $('sheet').innerHTML=`<h2>Edit entry</h2>${body}<div class="pair" style="margin:4px 0 0"><button class="btn b-ghost" style="color:var(--loss)" onclick="delEntry('${e.id}')">Delete</button><button class="btn b-acc" onclick="saveEdit('${e.id}')">Save</button></div>`;
+  $('sheet').innerHTML=`<h2>Edit entry</h2>${body}<div class="pair" style="margin:4px 0 0"><button class="btn b-danger" onclick="delEntry('${e.id}')">Delete</button><button class="btn b-acc" onclick="saveEdit('${e.id}')">Save</button></div>`;
   openSheet();
 }
 async function saveEdit(id){
   const e=entries.find(x=>String(x.id)===String(id));if(!e)return;
   const raw=parseFloat($('edAmt').value);
   let amt;
-  if(edType==='adjust'){if(isNaN(raw)||raw===0){toast('Non-zero number daal');return;}amt=raw;}
-  else{if(!raw||raw<=0){toast('Sahi amount daal');return;}amt=Math.abs(raw);}
+  if(edType==='adjust'){if(isNaN(raw)||raw===0){toast('Enter a non-zero number');return;}amt=raw;}
+  else{if(!raw||raw<=0){toast('Enter a valid amount');return;}amt=Math.abs(raw);}
   const ts=$('edWhen').value?new Date($('edWhen').value).getTime():e.ts;
   const patch={type:edType,amount:amt,ts};
   if(edType==='win'||edType==='loss'){patch.match=$('edMatch')?$('edMatch').value.trim():(e.match||'');patch.mdate=$('edMdate')?$('edMdate').value||'':(e.mdate||'');patch.note=$('edNote')?$('edNote').value.trim():'';}
-  else{patch.match='';patch.note=(edType==='adjust'?(e.note||''):'');}
+  else{patch.match='';patch.mdate=tsDay(ts);patch.note=(edType==='adjust'?(e.note||''):'');}
   const ok=await dataUpdate(id,patch);
-  if(ok){closeSheet();render();toast('Updated');}
+  if(ok){closeSheet();render();toast('Entry updated');}
 }
 function openSheet(){$('overlay').classList.add('on');document.body.style.overflow='hidden';}
 function closeSheet(){$('overlay').classList.remove('on');document.body.style.overflow='';}
 
-function editCfg(key,label){const v=prompt(label+' (₹)',cfg[key]);if(v===null)return;const n=parseFloat(v);if(isNaN(n)||n<0){toast('Invalid');return;}cfg[key]=n;savePrefs();render();toast('Saved');}
-async function resetAll(){if(!confirm('Sari history mita doon? Ye wapas nahi aayegi.'))return;await dataClear();render();toast('Reset done');}
+/* generic confirm + input sheets (replace native prompt/confirm) */
+function confirmSheet(opt){
+  $('sheet').innerHTML=`<h2>${opt.title}</h2><p class="sheetmsg">${opt.msg}</p><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">${opt.cancel||'Cancel'}</button><button class="btn ${opt.danger?'b-danger':'b-acc'}" id="cfBtn">${opt.ok}</button></div>`;
+  openSheet();$('cfBtn').onclick=async()=>{if(opt.onOk)await opt.onOk();else closeSheet();};
+}
+function editCfg(key,label){
+  $('sheet').innerHTML=`<h2>${label}</h2><div class="field"><label>Amount (₹)</label><input id="cfgInp" type="number" inputmode="decimal" value="${cfg[key]}"></div><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" onclick="saveCfg('${key}')">Save</button></div>`;
+  openSheet();setTimeout(()=>{const i=$('cfgInp');if(i){i.focus();i.select();}},250);
+}
+function saveCfg(key){const n=parseFloat($('cfgInp').value);if(isNaN(n)||n<0){toast('Enter a valid amount');return;}cfg[key]=n;savePrefs();closeSheet();render();toast('Saved');}
+function resetAll(){confirmSheet({title:'Reset everything?',msg:'All your entries will be permanently deleted. This cannot be undone.',ok:'Reset',danger:true,onOk:async()=>{await dataClear();closeSheet();render();toast('Everything reset');}});}
+function explainNet(){confirmSheet({title:'How net position works',msg:'Net position = (withdrawn + current playable) − deposited. It is the real money you are up or down, including any manual balance corrections.',ok:'Got it',cancel:'Close'});}
+
 function exportCSV(){
-  if(!entries.length){toast('Kuch data nahi');return;}
+  if(!entries.length){toast('Nothing to export yet');return;}
   const sorted=[...entries].sort((a,b)=>a.ts-b.ts);let r=0;const rows=[['Date','Type','Amount','RunningNet','Match','MatchDate','Note']];
-  for(const e of sorted){if(e.type==='win')r+=e.amount;else if(e.type==='loss')r-=e.amount;rows.push([timeStr(e.ts),e.type,e.amount,r,(e.match||'').replace(/,/g,' '),e.mdate||'',(e.note||'').replace(/,/g,' ')]);}
+  const clean=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  for(const e of sorted){if(e.type==='win')r+=e.amount;else if(e.type==='loss')r-=e.amount;rows.push([timeStr(e.ts),e.type,e.amount,r,e.match||'',e.mdate||'',e.note||''].map(clean));}
   const csv=rows.map(x=>x.join(',')).join('\n');
-  (async()=>{try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:'guardrail-history.csv',data:csv});toast('Exported');return;}}catch(e){}
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='guardrail-history.csv';a.click();toast('Exported');})();
+  const file='tredger-history.csv';
+  (async()=>{
+    try{
+      const blob=new Blob([csv],{type:'text/csv'});
+      if(navigator.canShare){const f=new File([blob],file,{type:'text/csv'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Tredger history'});toast('Exported');return;}}
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Exported');
+    }catch(e){toast('Export cancelled');}
+  })();
 }
 
 /* ---------- profile ---------- */
 function openProfile(){
-  $('sheet').innerHTML=`<h2>Edit Profile</h2>
+  $('sheet').innerHTML=`<h2>Edit profile</h2>
     ${profile.username?`<div class="field"><label>Username</label><input type="text" value="@${profile.username.replace(/"/g,'&quot;')}" disabled style="opacity:.6"></div>`:''}
     <div class="field"><label>Full name</label><input id="pfName" type="text" value="${(profile.name||'').replace(/"/g,'&quot;')}"></div>
     <div class="field"><label>Phone (optional)</label><input id="pfPhone" type="tel" value="${(profile.phone||'').replace(/"/g,'&quot;')}"></div>
@@ -885,7 +997,7 @@ async function saveProfile(){
   closeSheet();render();toast('Profile saved');
 }
 function openChangePw(){
-  $('sheet').innerHTML=`<h2>Change Password</h2>
+  $('sheet').innerHTML=`<h2>Change password</h2>
     <div class="field"><label>New password</label><input id="cpNew" type="password" placeholder="••••••••"></div>
     <div class="field"><label>Confirm password</label><input id="cpNew2" type="password" placeholder="••••••••"></div>
     <div class="pair" style="margin:0"><button class="btn b-ghost" onclick="closeSheet()">Cancel</button><button class="btn b-acc" id="cpBtn" onclick="saveNewPw()">Update</button></div>`;
@@ -893,18 +1005,18 @@ function openChangePw(){
 }
 async function saveNewPw(){
   const a=$('cpNew').value,b=$('cpNew2').value;
-  if(!a||a.length<6){toast('Password 6+ characters ka ho');return;}
-  if(a!==b){toast('Dono password match nahi karte');return;}
+  if(!a||a.length<6){toast('Use at least 6 characters');return;}
+  if(a!==b){toast('Passwords do not match');return;}
   $('cpBtn').innerHTML='<span class="spinner"></span>';
   const {error}=await sb.auth.updateUser({password:a});
   if(error){$('cpBtn').textContent='Update';toast(error.message);return;}
-  closeSheet();toast('Password update ho gaya');
+  closeSheet();toast('Password updated');
 }
 
 /* ---------- auth ---------- */
 function authMode(m){
   authM=m;$('authErr').style.display='none';$('authOk').style.display='none';
-  const t={login:['Welcome Back','Login to continue tracking your trades.','Login'],signup:['Create Your Account','Start tracking your trades in seconds.','Sign Up'],reset:['Set New Password','Apna naya password daal','Update password']}[m];
+  const t={login:['Welcome back','Log in to pick up where you left off.','Log in'],signup:['Create your account','Start tracking in seconds — no email needed.','Sign up'],reset:['Set a new password','Choose a new password below.','Update password']}[m];
   $('authTtl').textContent=t[0];$('authHint').textContent=t[1];$('authBtn').textContent=t[2];
   $('segLogin').classList.toggle('on',m==='login');
   $('segSignup').classList.toggle('on',m==='signup');
@@ -915,42 +1027,42 @@ function authMode(m){
   $('forgotLink').classList.toggle('hide',m!=='login');
   $('authSwitch').classList.toggle('hide',m!=='signup');
 }
-function togglePw(id,el){const i=$(id);i.type=i.type==='password'?'text':'password';el.style.color=i.type==='text'?'var(--acc)':'var(--faint)';}
+function togglePw(id,el){const i=$(id);i.type=i.type==='password'?'text':'password';el.style.color=i.type==='text'?'var(--ink)':'var(--faint)';}
 function forgotInfo(){
-  $('sheet').innerHTML=`<h2>Forgot Password?</h2><p style="font-size:14px;color:var(--muted);line-height:1.6;text-align:center;margin:2px 0 18px">Login email-free hai, isliye email reset-link abhi off hai.<br><br>Agar login ho pa raha hai → <b>Settings › Change Password</b> se badal le.<br><br>Bilkul locked out ho to recovery-code setup chahiye.</p><button class="btn b-acc" onclick="closeSheet()">Got it</button>`;
+  $('sheet').innerHTML=`<h2>Forgot password?</h2><p class="sheetmsg">Login is email-free, so reset links are off for now.<br><br>If you can still log in, change it from <b>Settings › Change password</b>.<br><br>If you are fully locked out, a recovery code needs to be set up first.</p><button class="btn b-acc" onclick="closeSheet()">Got it</button>`;
   openSheet();
 }
 async function updatePassword(){
   const p=$('aPass').value,err=$('authErr');err.style.display='none';
-  if(!p||p.length<6){err.textContent='Password kam se kam 6 characters ka ho';err.style.display='block';return;}
+  if(!p||p.length<6){err.textContent='Use at least 6 characters';err.style.display='block';return;}
   const btn=$('authBtn');btn.innerHTML='<span class="spinner"></span>';
   const {error}=await sb.auth.updateUser({password:p});
   if(error){err.textContent=error.message;err.style.display='block';btn.textContent='Update password';return;}
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   const {data}=await sb.auth.getSession();
-  if(data.session){await onLogin(data.session.user);toast('Password updated — ab login ho gaye');}
-  else{authMode('login');$('authOk').textContent='Password badal gaya! Ab login kar.';$('authOk').style.display='block';}
+  if(data.session){await onLogin(data.session.user);toast('Password updated — you are logged in');}
+  else{authMode('login');$('authOk').textContent='Password changed. Log in to continue.';$('authOk').style.display='block';}
 }
 async function authSubmit(){
   if(authM==='reset')return updatePassword();
   const uname=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value,name=$('aName').value.trim();
   const err=$('authErr'),ok=$('authOk');err.style.display='none';ok.style.display='none';
-  if(!/^[a-z0-9_.]{3,}$/.test(uname)){err.textContent='Username: 3+ characters, sirf a-z 0-9 _ .';err.style.display='block';return;}
+  if(!/^[a-z0-9_.]{3,}$/.test(uname)){err.textContent='Username: 3+ characters, only a-z 0-9 _ .';err.style.display='block';return;}
   const email=uname+'@tredger.app';
   const btn=$('authBtn'),label=btn.textContent;btn.innerHTML='<span class="spinner"></span>';
   try{
     if(authM==='signup'){
-      if(pass.length<6)throw{message:'Password kam se kam 6 characters ka ho'};
-      if(pass!==$('aPass2').value)throw{message:'Dono password match nahi karte'};
+      if(pass.length<6)throw{message:'Use at least 6 characters'};
+      if(pass!==$('aPass2').value)throw{message:'Passwords do not match'};
       const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name||uname,username:uname}}});
       if(error)throw error;
       if(data.session){await onLogin(data.user);return;}
-      ok.textContent='Account ban gaya! Ab login kar.';ok.style.display='block';authMode('login');
+      ok.textContent='Account created. Log in to continue.';ok.style.display='block';authMode('login');
     }else{
       const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
       if(error)throw error;await onLogin(data.user);return;
     }
-  }catch(e){let m=e.message||'Kuch galat hua';if(/already registered|already exists/i.test(m))m='Ye username already liya hua hai';else if(/Invalid login/i.test(m))m='Username ya password galat';err.textContent=m;err.style.display='block';}
+  }catch(e){let m=e.message||'Something went wrong';if(/already registered|already exists/i.test(m))m='That username is already taken';else if(/Invalid login/i.test(m))m='Wrong username or password';err.textContent=m;err.style.display='block';}
   btn.textContent=label;
 }
 async function onLogin(u){
@@ -961,19 +1073,20 @@ async function onLogin(u){
   $('logoutRow').classList.remove('hide');$('changePwRow').classList.remove('hide');
   await dataLoad();go('today');
 }
-async function logout(){if(!confirm('Log out karun?'))return;await sb.auth.signOut();location.reload();}
+function logout(){confirmSheet({title:'Log out?',msg:'You will need your username and password to sign back in.',ok:'Log out',danger:true,onOk:async()=>{await sb.auth.signOut();location.reload();}});}
 
 /* ---------- boot ---------- */
 const splashStart=Date.now();
 function hideSplash(){const wait=Math.max(0,1050-(Date.now()-splashStart));setTimeout(()=>{const s=$('splash');if(!s)return;s.classList.add('gone');setTimeout(()=>s.remove(),500);},wait);}
-
 async function boot(){
   applyTheme();loadPrefs();loadActive();
+  if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if((localStorage.getItem('gr_theme')||'light')==='system')applyTheme();});}catch(e){}}
+  window.addEventListener('online',flushQueue);
   const isRecovery=/type=recovery/.test(location.hash+location.search);
   try{
     if(CLOUD){
       await new Promise(res=>{const s=document.createElement('script');s.src='supabase.js';s.onload=res;s.onerror=res;document.head.appendChild(s);});
-      if(!window.supabase){await localRun('Cloud library load nahi hui — local mode mein.');return;}
+      if(!window.supabase){await localRun('Cloud library failed to load — running in local mode.');return;}
       sb=window.supabase.createClient(SB_URL,SB_ANON);
       sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('appView').classList.add('hide');$('authView').classList.remove('hide');authMode('reset');}});
       const {data}=await sb.auth.getSession();
@@ -981,7 +1094,7 @@ async function boot(){
       else if(data.session){await onLogin(data.session.user);}
       else{$('authView').classList.remove('hide');authMode('login');}
     }else{
-      await localRun('Local mode — data is saved on this device. Add Supabase keys for login & sync.');
+      await localRun('Local mode — data is saved on this device. Add Supabase keys for login and sync.');
     }
   }finally{ hideSplash(); }
 }
@@ -991,30 +1104,37 @@ async function localRun(note){
   await dataLoad();go('today');
   if(note)setTimeout(()=>toast(note),2300);
 }
-let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400);}
+let tt;function toast(m){const el=$('toast');el.classList.remove('act');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400);}
 
 /* ---------- updates / changelog ---------- */
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.1.0';
 const CHANGELOG=[
+  {v:'1.1.0',date:'7 Dec 2026',notes:[
+    'Full visual redesign — a calmer, sharper ledger',
+    'Net position now includes manual balance corrections',
+    'Trades save offline and sync automatically when back online',
+    'Undo right after deleting an entry',
+    'Cleaner dialogs, line icons and a refined chart'
+  ]},
   {v:'1.0.0',date:'2 Dec 2026',notes:[
-    'Pehla release — Today, Dashboard, History & Settings',
-    'Login, signup & forgot-password (Supabase sync)',
-    'Light & dark theme with switch',
-    'Add trade / deposit / withdraw, history filters & sort',
-    'Installable PWA + opening animation'
+    'First release — Today, Dashboard, History and Settings',
+    'Login, signup and password change (Supabase sync)',
+    'Light and dark theme',
+    'Add trade / deposit / withdraw, history filters and sort',
+    'Installable PWA with opening animation'
   ]}
 ];
 let swReg=null, updateReady=false;
 function renderChangelog(){
   $('updVer').textContent=APP_VERSION;
   $('changelog').innerHTML=CHANGELOG.map(c=>
-    `<div class="card pad" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:800">v${c.v}</div><div style="font-size:12px;color:var(--faint)">${c.date}</div></div><ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.7">${c.notes.map(n=>'<li>'+n.replace(/</g,'&lt;')+'</li>').join('')}</ul></div>`).join('');
+    `<div class="card pad" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-weight:800">v${c.v}</div><div style="font-size:11.5px;color:var(--faint);font-weight:600">${c.date}</div></div><ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.7">${c.notes.map(n=>'<li>'+n.replace(/</g,'&lt;')+'</li>').join('')}</ul></div>`).join('');
   renderUpd();
 }
 function renderUpd(){
   const b=$('updBanner');
   if(b)b.innerHTML=updateReady
-    ?'<div style="background:var(--win-soft);border:1px solid var(--win-bg);border-radius:14px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px"><div style="flex:1;font-size:13.5px;font-weight:700;color:var(--win)">Naya version ready hai</div><button class="btn b-acc" style="width:auto;padding:11px 16px" onclick="applyUpdate()">Update now</button></div>':'';
+    ?'<div style="background:var(--up-soft);border:1px solid var(--up-line);border-radius:14px;padding:14px;margin-bottom:18px;display:flex;align-items:center;gap:12px"><div style="flex:1;font-size:13.5px;font-weight:800;color:var(--up-ink)">A new version is ready</div><button class="btn b-acc" style="width:auto;padding:11px 16px" onclick="applyUpdate()">Update now</button></div>':'';
   const dot=$('updDot');if(dot)dot.style.display=updateReady?'inline-block':'none';
 }
 function applyUpdate(){if(swReg&&swReg.waiting){swReg.waiting.postMessage('skipWaiting');}else location.reload();}
@@ -1031,7 +1151,7 @@ if('serviceWorker' in navigator){
       swReg.addEventListener('updatefound',()=>{
         const nw=swReg.installing;
         if(nw)nw.addEventListener('statechange',()=>{
-          if(nw.state==='installed'&&navigator.serviceWorker.controller){updateReady=true;renderUpd();toast('Naya update available — Settings › Updates');}
+          if(nw.state==='installed'&&navigator.serviceWorker.controller){updateReady=true;renderUpd();toast('Update available — Settings › Updates');}
         });
       });
       let refreshing=false;

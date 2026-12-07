@@ -1,4 +1,4 @@
-const CACHE = 'tredger-v4';
+const CACHE = 'tredger-v5';
 const ASSETS = [
   './','./index.html','./manifest.webmanifest','./supabase.js',
   './icon-192.png','./icon-512.png','./icon-180.png','./icon-maskable-512.png',
@@ -21,10 +21,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // Cross-origin (Supabase API etc.) → always network, untouched.
   if (url.origin !== self.location.origin) return;
-
-  // HTML navigation → stale-while-revalidate: serve cached instantly, refresh in background.
   if (e.request.mode === 'navigate' || e.request.destination === 'document') {
     e.respondWith(
       caches.match('./index.html').then(cached => {
@@ -37,8 +34,6 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-
-  // Static assets (js, fonts, icons, css) → cache-first, update cache in background.
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();
