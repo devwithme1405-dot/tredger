@@ -149,6 +149,10 @@
   .matchrow .mr-d{font-size:11.5px;color:var(--faint);margin-top:2px;font-weight:600}
   .matchrow .mr-net{font-size:15px;font-weight:800;letter-spacing:-.02em}
   .matchrow .mr-net.up{color:var(--up-ink)} .matchrow .mr-net.down{color:var(--down-ink)}
+  .mr-edit{border:1px solid var(--line2);background:var(--surface);color:var(--muted);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;margin-left:10px}
+  .mr-edit svg{width:16px;height:16px;stroke-width:2}
+  .chips{display:flex;gap:8px;margin-top:8px}
+  .chips button{border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer}
 
   /* match cards (history by-match) */
   .mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);margin-bottom:12px;overflow:hidden}
@@ -645,14 +649,48 @@ function matchList(){const seen={},arr=[];for(let i=entries.length-1;i>=0;i--){c
 function matchEntries(name,mdate){return entries.filter(e=>(e.type==='win'||e.type==='loss')&&mName(e)===name&&mMdate(e)===mdate);}
 function matchNet(list){return list.reduce((a,e)=>a+(e.type==='win'?e.amount:-e.amount),0);}
 function pickMatch(enc,mdate){activeMatch={name:decodeURIComponent(enc),mdate};saveActive();closeSheet();render();updateAtMatch();toast('Match set: '+activeMatch.name);}
-function updateAtMatch(){const n=activeMatch?activeMatch.name:'General';if($('atMatchName'))$('atMatchName').textContent=n;if($('atNow'))$('atNow').textContent=n;}
+const escH=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const PENCIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20h4L18 10l-4-4L4 16v4zM13 7l4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function updateAtMatch(){
+  const n=activeMatch?activeMatch.name:'General';
+  const lbl=activeMatch&&activeMatch.mdate?n+' · '+dispDate(activeMatch.mdate):n;
+  if($('atMatchName'))$('atMatchName').textContent=lbl;
+  if($('atNow'))$('atNow').textContent=lbl;
+}
 function openMatchPicker(){
   const ms=matchList();
-  const items=ms.map(m=>{const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;return `<div class="matchrow${act?' act':''}" onclick="pickMatch('${encodeURIComponent(m.name)}','${m.mdate}')"><div><div class="mr-n">${m.name.replace(/</g,'&lt;')}${act?' <span class="mr-live">active</span>':''}</div><div class="mr-d">${dispDate(m.mdate)||'—'}</div></div></div>`;}).join('');
-  $('sheet').innerHTML=`<h2>Choose match</h2>${items||'<div class="empty">No matches yet. Create your first below.</div>'}<div class="sectionh" style="margin-top:18px"><div class="t">New match</div></div><div class="field"><label>Match name</label><input id="nmName" type="text" placeholder="e.g. IND vs AUS" autocapitalize="words"></div><div class="field"><label>Match date</label><input id="nmDate" type="date"></div><button class="btn b-acc" onclick="createMatch()">Create &amp; select</button>`;
-  openSheet();setTimeout(()=>{const d=$('nmDate');if(d)d.value=(activeMatch&&activeMatch.mdate)||todayStr();$('nmName').focus();},60);
+  const items=ms.map(m=>{
+    const act=activeMatch&&activeMatch.name===m.name&&activeMatch.mdate===m.mdate;
+    const k=encodeURIComponent(m.name);
+    return `<div class="matchrow${act?' act':''}"><div style="flex:1;min-width:0" onclick="pickMatch('${k}','${m.mdate}')"><div class="mr-n">${escH(m.name)}${act?' <span class="mr-live">active</span>':''}</div><div class="mr-d">${dispDate(m.mdate)||'—'}</div></div><button class="mr-edit" onclick="editMatch('${k}','${m.mdate}')" aria-label="Edit match">${PENCIL}</button></div>`;
+  }).join('');
+  $('sheet').innerHTML=`<h2>Choose match</h2>${items||'<div class="empty">No matches yet. Create your first below.</div>'}<div class="sectionh" style="margin-top:18px"><div class="t">New match</div></div><div class="field"><label>Match name</label><input id="nmName" type="text" placeholder="e.g. IND vs AUS" autocapitalize="words"></div><div class="field"><label>Match date</label><input id="nmDate" type="date"><div class="chips"><button type="button" onclick="setNmDate(0)">Today</button><button type="button" onclick="setNmDate(-1)">Yesterday</button></div></div><button class="btn b-acc" onclick="createMatch()">Create &amp; select</button>`;
+  openSheet();setTimeout(()=>{if($('nmDate'))$('nmDate').value=todayStr();if($('nmName'))$('nmName').focus();},60);
 }
-function createMatch(){const n=$('nmName').value.trim();if(!n){toast('Enter a match name');return;}const d=$('nmDate').value||todayStr();activeMatch={name:n,mdate:d};saveActive();closeSheet();render();updateAtMatch();toast('Match "'+n+'" ready');}
+function setNmDate(off){const d=new Date();d.setDate(d.getDate()+off);if($('nmDate'))$('nmDate').value=tsDay(d.getTime());}
+function createMatch(){
+  const n=$('nmName').value.trim();if(!n){toast('Enter a match name');return;}
+  const d=$('nmDate').value;if(!d){toast('Pick the match date');return;}
+  activeMatch={name:n,mdate:d};saveActive();
+  viewDay=d>todayStr()?todayStr():d;
+  closeSheet();render();updateAtMatch();toast('Match "'+n+'" · '+dispDate(d));
+}
+function editMatch(enc,mdate){
+  const name=decodeURIComponent(enc),cnt=matchEntries(name,mdate).length;
+  $('sheet').innerHTML=`<h2>Edit match</h2><div class="field"><label>Match name</label><input id="emName" type="text" value="${escH(name)}"></div><div class="field"><label>Match date</label><input id="emDate" type="date" value="${mdate}"></div><p class="sheetmsg">${cnt?'Changes apply to all <b>'+cnt+'</b> trade'+(cnt===1?'':'s')+' in this match.':'No trades in this match yet.'}</p><div class="pair" style="margin:0"><button class="btn b-ghost" onclick="openMatchPicker()">Back</button><button class="btn b-acc" id="emBtn" onclick="saveMatchEdit('${enc}','${mdate}')">Save</button></div>`;
+  openSheet();
+}
+async function saveMatchEdit(enc,oldDate){
+  const oldName=decodeURIComponent(enc);
+  const nn=$('emName').value.trim(),nd=$('emDate').value;
+  if(!nn){toast('Enter a match name');return;}
+  if(!nd){toast('Pick the match date');return;}
+  $('emBtn').innerHTML='<span class="spinner"></span>';
+  for(const e of matchEntries(oldName,oldDate)){await dataUpdate(e.id,{match:nn,mdate:nd});}
+  if(activeMatch&&activeMatch.name===oldName&&activeMatch.mdate===oldDate){activeMatch={name:nn,mdate:nd};saveActive();}
+  if(viewDay===oldDate)viewDay=nd>todayStr()?todayStr():nd;
+  closeSheet();render();toast('Match updated');
+}
 function setHView(v){hview=v;$('hvMatch').classList.toggle('on',v==='match');$('hvAll').classList.toggle('on',v==='all');$('filterBar').style.display=v==='all'?'flex':'none';document.querySelector('#s-history .sortrow').style.display=v==='all'?'flex':'none';renderHistory();}
 
 /* ---------- theme ---------- */
