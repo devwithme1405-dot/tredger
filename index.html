@@ -79,7 +79,7 @@
 
   /* ---------- header ---------- */
   .hdr{display:flex;align-items:center;gap:12px;padding:20px 2px 6px;min-height:64px}
-  .hdr .logo{width:34px;height:34px;border-radius:10px;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink);flex:0 0 auto}
+  .hdr .logo{width:36px;height:36px;border-radius:50%;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink);flex:0 0 auto}
   .hdr .logo svg{width:18px;height:18px;stroke-width:2.4}
   .hdr h1{font-size:19px;font-weight:800;margin:0;flex:1;letter-spacing:-.02em}
   .hdr.c{justify-content:space-between}
@@ -153,6 +153,10 @@
   .mr-edit svg{width:16px;height:16px;stroke-width:2}
   .chips{display:flex;gap:8px;margin-top:8px}
   .chips button{border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer}
+  .bktotal{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:12px;font-weight:800}
+  .bktotal span:first-child{font-size:13px;color:var(--muted)}
+  .bktotal span:last-child{font-size:19px;letter-spacing:-.02em}
+  .bktotal .up{color:var(--up-ink)} .bktotal .down{color:var(--down-ink)}
 
   /* match cards (history by-match) */
   .mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card);margin-bottom:12px;overflow:hidden}
@@ -182,6 +186,8 @@
   .splitc .v{font-size:21px;font-weight:800;letter-spacing:-.02em}
   .splitc.g .v{color:var(--up-ink)} .splitc.g .k{color:var(--up-ink)}
   .splitc.r .v{color:var(--down-ink)} .splitc.r .k{color:var(--down-ink)}
+  .splitc.clk{cursor:pointer} .splitc.clk:active{transform:translateY(1px)}
+  .splitc .k .more{margin-left:auto;color:var(--faint);font-weight:800;font-size:16px;line-height:1}
 
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
   .mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 10px;text-align:center;box-shadow:var(--sh-card)}
@@ -311,7 +317,7 @@
   .authinner{position:relative;z-index:2;width:100%}
   .brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
   .brandrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
-  .brandrow .lg{width:44px;height:44px;border-radius:13px;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink)}
+  .brandrow .lg{width:46px;height:46px;border-radius:50%;background:var(--btn);display:grid;place-items:center;color:var(--btn-ink)}
   .brandrow .lg svg{width:24px;height:24px;stroke-width:2.4}
   .brandrow h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.03em}
   .brand p{font-size:13.5px;color:var(--muted);margin:0;font-weight:500}
@@ -349,7 +355,7 @@
   .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:#0A0C0F;color:#fff;transition:opacity .5s ease}
   .splash.gone{opacity:0;pointer-events:none}
-  .splash .tile{width:92px;height:92px;border-radius:26px;background:#15181E;border:1px solid #23272F;display:grid;place-items:center;
+  .splash .tile{width:96px;height:96px;border-radius:50%;background:#15181E;border:1px solid #23272F;display:grid;place-items:center;
     box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:tileIn .6s cubic-bezier(.2,.9,.3,1.2) both}
   .splash .tile svg{width:48px;height:48px}
   .splash .tile .draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s ease .15s forwards}
@@ -373,8 +379,8 @@
 <div class="splash" id="splash">
   <div class="tile">
     <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <path class="draw" d="M10 31 L19 22 L25 27 L37 14"/>
-      <path class="arrow" d="M29 14 H37 V22"/>
+      <path class="draw" d="M10 30 L18 22 L24 26 L34 14"/>
+      <path class="arrow" d="M30 14 H36 V20"/>
     </svg>
   </div>
   <div class="word">Tredger</div>
@@ -390,7 +396,7 @@
   </svg>
   <div class="authinner">
     <div class="brand">
-      <div class="brandrow"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Tredger</h1></div>
+      <div class="brandrow"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 15l4-4 3 2 5-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h3v3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Tredger</h1></div>
       <p>The honest ledger for every trade.</p>
     </div>
     <div class="authseg">
@@ -419,7 +425,7 @@
 <!-- TODAY -->
 <section class="scr on" id="s-today">
   <div class="hdr">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 15l4-4 3 2 5-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h3v3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>Overview</h1>
     <button class="ico" onclick="openMoney('deposit')" title="Add deposit" aria-label="Add deposit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="ico" onclick="openMoney('withdraw')" title="Withdraw" aria-label="Withdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10m0 0l-4 4m4-4l4 4M5 4h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -453,7 +459,7 @@
 <!-- DASHBOARD -->
 <section class="scr" id="s-dash">
   <div class="hdr">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 3 6-7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 15l4-4 3 2 5-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h3v3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>Dashboard</h1>
     <div class="av" id="dashAv" onclick="go('settings')">SK</div>
   </div>
@@ -476,8 +482,8 @@
     <div id="monthList"></div>
   </div>
   <div class="split2">
-    <div class="splitc g"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Total profit</div><div class="v tnum" id="dProfit">₹0</div></div>
-    <div class="splitc r"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Total loss</div><div class="v tnum" id="dLost">₹0</div></div>
+    <div class="splitc g clk" onclick="breakdown('profit')"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>Total profit<span class="more">›</span></div><div class="v tnum" id="dProfit">₹0</div></div>
+    <div class="splitc r clk" onclick="breakdown('loss')"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7l10 10M17 17H9M17 17V9" stroke-linecap="round" stroke-linejoin="round"/></svg>Total loss<span class="more">›</span></div><div class="v tnum" id="dLost">₹0</div></div>
   </div>
   <div class="statstrip">
     <div class="c"><div class="k">Wins</div><div class="v up" id="dWin">0</div></div>
@@ -690,6 +696,17 @@ async function saveMatchEdit(enc,oldDate){
   if(activeMatch&&activeMatch.name===oldName&&activeMatch.mdate===oldDate){activeMatch={name:nn,mdate:nd};saveActive();}
   if(viewDay===oldDate)viewDay=nd>todayStr()?todayStr():nd;
   closeSheet();render();toast('Match updated');
+}
+function viewMatch(enc,md){activeMatch={name:decodeURIComponent(enc),mdate:md};saveActive();viewDay=md>todayStr()?todayStr():md;closeSheet();go('today');}
+function breakdown(kind){
+  const isP=kind==='profit',want=isP?'win':'loss';
+  const map={};
+  for(const e of entries){if(e.type!==want)continue;const name=e.match||'(no match)',md=e.mdate||'',k=name+'|'+md;const o=map[k]||(map[k]={name,mdate:md,amt:0,n:0});o.amt+=e.amount;o.n++;}
+  const rows=Object.values(map).filter(r=>r.amt>0).sort((a,b)=>b.amt-a.amt);
+  const total=rows.reduce((a,r)=>a+r.amt,0),cls=isP?'up':'down';
+  const list=rows.length?rows.map(r=>`<div class="matchrow" onclick="viewMatch('${encodeURIComponent(r.name)}','${r.mdate}')"><div style="flex:1;min-width:0"><div class="mr-n">${escH(r.name)}</div><div class="mr-d">${dispDate(r.mdate)||'—'} · ${r.n} trade${r.n===1?'':'s'}</div></div><div class="mr-net ${cls} tnum">${F(r.amt)}</div></div>`).join(''):`<div class="empty">No ${isP?'winning':'losing'} trades yet.</div>`;
+  $('sheet').innerHTML=`<h2>${isP?'Profit by match':'Loss by match'}</h2><div class="bktotal"><span>Total ${isP?'profit':'loss'}</span><span class="tnum ${cls}">${F(total)}</span></div>${list}`;
+  openSheet();
 }
 function setHView(v){hview=v;$('hvMatch').classList.toggle('on',v==='match');$('hvAll').classList.toggle('on',v==='all');$('filterBar').style.display=v==='all'?'flex':'none';document.querySelector('#s-history .sortrow').style.display=v==='all'?'flex':'none';renderHistory();}
 
